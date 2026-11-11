@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Атлас трансформаций: 280 компаний</title>
+  <meta name="description" content="Бенчмарк цифровой трансформации 280 компаний Украины, России, Казахстана и Узбекистана: стратегии, кейсы, потоки ценности, риски и качество данных.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0E12" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+  <!-- Bootstrap 5.3.3 grid only (MIT), wrapped in the lowest cascade layer -->
+  <style>@layer vendor { /*BOOTSTRAP_GRID*/ }</style>
+  <style>/*APP_STYLES*/</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="container-xxl topbar__inner">
+      <a class="brand" href="#banking" data-domain="banking" aria-label="Атлас трансформаций — на главную">
+        <span class="brand__mark" aria-hidden="true">BA</span>
+        <span class="d-none d-sm-inline">Атлас трансформаций</span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <label class="visually-hidden" for="search">Поиск по компаниям</label>
+        <svg class="search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search__input" id="search" type="search" autocomplete="off" placeholder="Поиск по 280 компаниям: кэшбэк, QR, рассрочка…">
+        <button class="search__clear" id="search-clear" type="button" aria-label="Очистить поиск" hidden>✕</button>
+      </form>
+      <button class="btn d-none d-md-inline-block" id="copy-checklist" type="button">Скопировать чеклист</button>
+    </div>
+  </header>
+
+  <main id="main" class="container-xxl" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="row g-4 align-items-end">
+        <div class="col-12 col-lg-7">
+          <h1 class="hero__title" id="hero-title">Как <mark class="highlight">280 компаний</mark> четырёх стран перестраивают бизнес</h1>
+          <p class="hero__lead">Украина, Россия, Казахстан и Узбекистан: 14 отраслей по 20 компаний. Для каждой отрасли — что делать, кейсы, потоки ценности и матрица рисков, плюс сверка качества самих данных.</p>
+        </div>
+        <div class="col-12 col-lg-5">
+          <ul class="row g-3 mb-0 list-unstyled" aria-label="Ключевые цифры">
+            <li class="col-6"><div class="stat"><span class="stat__value num d-block" id="stat-companies">280</span><span class="stat__label d-block">компаний в бенчмарке</span></div></li>
+            <li class="col-6"><div class="stat"><span class="stat__value num d-block" id="stat-domains">14</span><span class="stat__label d-block">отраслей, 4 страны</span></div></li>
+            <li class="col-6"><div class="stat stat--alert"><span class="stat__value num d-block" id="stat-template">8 из 14</span><span class="stat__label d-block">отраслей со стратегией-шаблоном</span></div></li>
+            <li class="col-6"><div class="stat"><span class="stat__value num d-block" id="stat-placeholders">7</span><span class="stat__label d-block">ссылок-заглушек вместо сайта</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="d-lg-none mb-3" aria-label="Отрасли">
+      <ul class="domain-strip" id="domain-strip"></ul>
+    </nav>
+
+    <div class="row g-4">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="sidebar" aria-labelledby="nav-title">
+          <h2 class="nav-title" id="nav-title">Отрасли</h2>
+          <ul class="domain-list" id="domain-nav"></ul>
+          <p class="nav-note"><span class="template-dot" aria-hidden="true"></span>стратегия-шаблон, общая для 8 отраслей</p>
+        </nav>
+      </aside>
+
+      <div class="col-12 col-lg-9">
+        <section class="domain-header" id="domain-header" aria-labelledby="domain-title"></section>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Разделы отрасли"></div>
+        <div id="tabpanel" role="tabpanel" tabindex="0"></div>
+        <div class="visually-hidden" id="status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <noscript><p class="empty-state">Для работы атласа нужен JavaScript.</p></noscript>
+  </main>
+
+  <footer class="site-footer container-xxl">
+    <p>Данные — из исходного бенчмарка; факты страхового домена проверены поиском 8 ноября 2026, остальные не проверялись. Сетка — Bootstrap 5.3.3 (только grid).</p>
+  </footer>
+
+  <dialog class="dialog" id="company-dialog" aria-labelledby="dialog-title"></dialog>
+
+  <script type="application/json" id="atlas-data">/*ATLAS_DATA*/</script>
+  <script>/*APP_SCRIPT*/</script>
+</body>
+</html>
