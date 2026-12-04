@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaspi.kz: анализ продуктов, сервисов и бизнес-модели Super App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        kaspi: {
+                            red: '#F14635',
+                            coral: '#FF2A5B',
+                            gold: '#F59E0B',
+                            emerald: '#10B981',
+                            blue: '#0EA5E9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-soft: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        html.dark {
+            --bg-page: #0B0D13;
+            --bg-surface: #131722;
+            --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
+
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .surface-elevated {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+        }
+
+        .glass-nav {
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .flow-node:hover {
+            transform: translateY(-2px);
+        }
+        .flow-node.active-node rect {
+            stroke: #F14635;
+            stroke-width: 2.5px;
+        }
+        .flow-line {
+            transition: all 0.25s ease;
+        }
+
+        .interactive-card {
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(241, 70, 53, 0.5);
+            box-shadow: 0 10px 26px -10px rgba(241, 70, 53, 0.22);
+        }
+        .interactive-card:active {
+            transform: translateY(0);
+        }
+        .interactive-card .detail-hint {
+            opacity: 0.65;
+            transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+        }
+        .interactive-card:hover .detail-hint {
+            opacity: 1;
+            color: #F14635;
+            transform: translateX(2px);
+        }
+
+        dialog#detailModal::backdrop {
+            background: rgba(8, 11, 18, 0.78);
+            backdrop-filter: blur(6px);
+        }
+        dialog#detailModal[open] {
+            animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- Top Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F14635] via-rose-500 to-amber-500 flex items-center justify-center shadow-md shadow-rose-500/25">
+                    <span class="font-display font-black text-white text-base tracking-tighter">KZ</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm tracking-tight">KASPI.KZ SUPER APP</span>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold border border-rose-500/30">12.11.2026</span>
+                    </div>
+                    <p class="text-[11px] text-secondary hidden sm:block">Payments · Marketplace · Fintech — визуальный BA-разбор</p>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-1 text-xs font-medium">
+                <a href="#model" class="px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 hover:text-[#F14635] transition-colors">1. Модель</a>
+                <a href="#products" class="px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 hover:text-[#F14635] transition-colors">2. Продукты</a>
+                <a href="#loyalty" class="px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 hover:text-[#F14635] transition-colors">3. Тарифы B2B & Бонус</a>
+                <a href="#campaigns" class="px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 hover:text-[#F14635] transition-colors">4. Промо & Потоки</a>
+                <a href="#partners" class="px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 hover:text-[#F14635] transition-colors">5. API & Экосистема</a>
+                <a href="#sources" class="px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 hover:text-[#F14635] transition-colors">6. Источники</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="themeToggle" class="p-2 rounded-xl surface-elevated hover:border-rose-500/50 transition-all flex items-center gap-1.5 text-xs font-medium" title="Переключить тему">
+                    <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                    <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16">
+
+        <!-- Compact Visual Hero -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5">
+            <div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2">
+                        <span class="w-2 h-2 rounded-full bg-[#F14635]"></span>
+                        Срез на 12.11.2026 · Фокус на вечной механике без меняющихся цифр · Клик по карточке = детали
+                    </div>
+                    <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">
+                        Kaspi.kz: визуальный разбор Super App и бизнес-модели
+                    </h1>
+                </div>
+
+                <!-- 3 Core Formula Pills -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 lg:w-auto">
+                    <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" data-modal-id="hero-loop" data-modal-group="model">
+                        <i class="ph-fill ph-arrows-in-line-horizontal text-[#F14635] text-xl shrink-0"></i>
+                        <div>
+                            <div class="text-[10px] font-mono uppercase text-tertiary">Замкнутый контур · Детали →</div>
+                            <div class="text-xs font-bold">Gold + QR + Kaspi Pay</div>
+                        </div>
+                    </div>
+                    <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" data-modal-id="hero-bnpl" data-modal-group="model">
+                        <i class="ph-fill ph-lightning text-amber-400 text-xl shrink-0"></i>
+                        <div>
+                            <div class="text-[10px] font-mono uppercase text-tertiary">Двигатель GMV · Детали →</div>
+                            <div class="text-xs font-bold">Рассрочка за 1 минуту</div>
+                        </div>
+                    </div>
+                    <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" data-modal-id="hero-bonus" data-modal-group="model">
+                        <i class="ph-fill ph-gift text-emerald-400 text-xl shrink-0"></i>
+                        <div>
+                            <div class="text-[10px] font-mono uppercase text-tertiary">Лояльность · Детали →</div>
+                            <div class="text-xs font-bold">Бонусы в окнах акций</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: АРХИТЕКТУРА SUPER APP И БИЗНЕС-МОДЕЛЬ -->
+        <section id="model" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-[#F14635] font-semibold">Раздел 1</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Архитектура Super App и потоки ценности</h2>
+                </div>
+                <span class="text-[11px] font-mono text-secondary hidden sm:inline">Клик по узлу схемы или карточке открывает полный BA-разбор</span>
+            </div>
+
+            <!-- Interactive SVG Value Flow (5 Nodes) -->
+            <div class="surface-card rounded-2xl p-4 sm:p-6 mb-4">
+                <div class="w-full overflow-x-auto">
+                    <svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#F14635"/>
+                            </marker>
+                            <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+                            </marker>
+                            <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+                            </marker>
+                            <marker id="arrow-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Flow Lines -->
+                        <!-- Client <-> Kaspi Core -->
+                        <path class="flow-line" d="M 195 115 L 345 115" stroke="#F14635" stroke-width="2" marker-end="url(#arrow-red)"/>
+                        <text x="270" y="105" text-anchor="middle" fill="#F14635" font-size="10" font-family="JetBrains Mono">Депозиты · % по кредитам</text>
+
+                        <path class="flow-line" d="M 345 160 L 195 160" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+                        <text x="270" y="178" text-anchor="middle" fill="#10B981" font-size="10" font-family="JetBrains Mono">Карта, P2P, доставка 0</text>
+
+                        <!-- Core <-> Gov & Interbank (Top) -->
+                        <path class="flow-line" d="M 445 85 L 445 52 L 560 52" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-sky)"/>
+                        <text x="495" y="42" text-anchor="middle" fill="#38BDF8" font-size="10" font-family="JetBrains Mono">Egov · Нацбанк QR</text>
+
+                        <!-- Gov <-> International/Group -->
+                        <path class="flow-line" d="M 745 52 L 845 52 L 845 85" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-sky)"/>
+                        <text x="805" y="42" text-anchor="middle" fill="#38BDF8" font-size="10" font-family="JetBrains Mono">Alipay+ (55 стран)</text>
+
+                        <!-- Core <-> B2B Merchant (Bottom) -->
+                        <path class="flow-line" d="M 445 190 L 445 228 L 560 228" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-amber)"/>
+                        <text x="490" y="246" text-anchor="middle" fill="#F59E0B" font-size="10" font-family="JetBrains Mono">Комиссии QR / Red+ / Shop</text>
+
+                        <!-- B2B <-> Group Assets -->
+                        <path class="flow-line" d="M 745 228 L 845 228 L 845 190" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+                        <text x="805" y="246" text-anchor="middle" fill="#10B981" font-size="10" font-family="JetBrains Mono">Трафик · Кредит в кассе</text>
+
+                        <!-- Direct Core <-> Group Assets -->
+                        <path class="flow-line" d="M 525 138 L 765 138" stroke="#64748B" stroke-dasharray="4 4" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+                        <text x="645" y="130" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono">Экспорт модели Super App</text>
+
+                        <!-- NODE 1: CLIENT SUPER APP -->
+                        <g class="flow-node active-node" data-node="client" transform="translate(20, 88)">
+                            <rect width="170" height="100" rx="14" fill="#131722" stroke="#334155" stroke-width="1.5"/>
+                            <text x="85" y="30" text-anchor="middle" fill="#10B981" font-size="10" font-family="JetBrains Mono" font-weight="700">1. ПОКУПАТЕЛЬ (B2C)</text>
+                            <text x="85" y="52" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">Kaspi.kz Super App</text>
+                            <text x="85" y="72" text-anchor="middle" fill="#94A3B8" font-size="11">Gold · Red+ · Магазин · Travel</text>
+                        </g>
+
+                        <!-- NODE 2: KASPI CORE 3 PLATFORMS -->
+                        <g class="flow-node" data-node="core" transform="translate(350, 88)">
+                            <rect width="175" height="100" rx="14" fill="#131722" stroke="#F14635" stroke-width="2"/>
+                            <text x="87" y="30" text-anchor="middle" fill="#F14635" font-size="10" font-family="JetBrains Mono" font-weight="700">2. ЯДРО: 3 ПЛАТФОРМЫ</text>
+                            <text x="87" y="52" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">Payments · Market · Fintech</text>
+                            <text x="87" y="72" text-anchor="middle" fill="#94A3B8" font-size="11">AI Kasper · Kaspi Жұма</text>
+                        </g>
+
+                        <!-- NODE 3: GOV & INTERBANK -->
+                        <g class="flow-node" data-node="gov" transform="translate(565, 12)">
+                            <rect width="175" height="78" rx="14" fill="#131722" stroke="#38BDF8" stroke-width="1.5"/>
+                            <text x="87" y="25" text-anchor="middle" fill="#38BDF8" font-size="10" font-family="JetBrains Mono" font-weight="700">3. ГОСУСЛУГИ И МЕЖБАНК</text>
+                            <text x="87" y="46" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">Egov · ЦОН · Нацбанк QR</text>
+                            <text x="87" y="64" text-anchor="middle" fill="#94A3B8" font-size="10">Документы · Авто · ИП · Alipay+</text>
+                        </g>
+
+                        <!-- NODE 4: KASPI PAY B2B -->
+                        <g class="flow-node" data-node="b2b" transform="translate(565, 186)">
+                            <rect width="175" height="78" rx="14" fill="#131722" stroke="#F59E0B" stroke-width="1.5"/>
+                            <text x="87" y="25" text-anchor="middle" fill="#F59E0B" font-size="10" font-family="JetBrains Mono" font-weight="700">4. ПРОДАВЕЦ (KASPI PAY)</text>
+                            <text x="87" y="46" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">Smart POS · Магазин · B2B</text>
+                            <text x="87" y="64" text-anchor="middle" fill="#94A3B8" font-size="10">Платит за QR, рассрочку и рекламу</text>
+                        </g>
+
+                        <!-- NODE 5: GROUP & INTERNATIONAL -->
+                        <g class="flow-node" data-node="group" transform="translate(770, 88)">
+                            <rect width="170" height="100" rx="14" fill="#131722" stroke="#334155" stroke-width="1.5"/>
+                            <text x="85" y="30" text-anchor="middle" fill="#A855F7" font-size="10" font-family="JetBrains Mono" font-weight="700">5. ГРУППА И РЫНКИ</text>
+                            <text x="85" y="52" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">Hepsiburada · Kolesa</text>
+                            <text x="85" y="72" text-anchor="middle" fill="#94A3B8" font-size="10">Magnum Daily · Turbo/Tap/Bina</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Dynamic 1-Line Node Detail Bar -->
+                <div id="nodeDetailBox" class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                        <span class="font-semibold text-[#F14635]" id="nodeTitle">1. Покупатель (Kaspi.kz Super App):</span>
+                        <span class="text-secondary" id="nodeDesc">Получает карту, P2P-переводы, оплату услуг, доставку и госуслуги бесплатно; платит процентами только при оформлении кредита.</span>
+                    </div>
+                    <button id="openActiveNodeModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-[#F14635] hover:bg-rose-500/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0">
+                        <i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Compact Pillar Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="surface-card interactive-card rounded-2xl p-4" data-modal-id="model-platforms" data-modal-group="model">
+                    <div class="flex items-center justify-between text-[#F14635] font-mono text-[11px] uppercase mb-1.5">
+                        <span class="flex items-center gap-1.5"><i class="ph-fill ph-stack text-base"></i> 3 платформы</span>
+                        <span class="detail-hint text-[10px]">Подробнее →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mb-2">Маховик Super App</div>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Payments = частота</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Marketplace = трафик</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Fintech = маржа</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">2 приложения (B2C + B2B)</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4" data-modal-id="model-monetization" data-modal-group="model">
+                    <div class="flex items-center justify-between text-emerald-500 font-mono text-[11px] uppercase mb-1.5">
+                        <span class="flex items-center gap-1.5"><i class="ph-fill ph-scales text-base"></i> Кто за что платит</span>
+                        <span class="detail-hint text-[10px]">Подробнее →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mb-2">Асимметричная модель</div>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">B2C базово = 0</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Рассрочку платит продавец</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Take rate + Реклама</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Депозиты = фондирование</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4" data-modal-id="model-ux-pros" data-modal-group="model">
+                    <div class="flex items-center justify-between text-sky-400 font-mono text-[11px] uppercase mb-1.5">
+                        <span class="flex items-center gap-1.5"><i class="ph-fill ph-sparkle text-base"></i> UX и Инновации</span>
+                        <span class="detail-hint text-[10px]">Подробнее →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mb-2">Онлайн в 2–4 шага</div>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Kaspi Alaqan (ладонь)</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">AI-ассистент Kasper</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Межбанковский QR</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Kaspi Гид вместо звонков</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4" data-modal-id="model-ux-gaps" data-modal-group="model">
+                    <div class="flex items-center justify-between text-amber-400 font-mono text-[11px] uppercase mb-1.5">
+                        <span class="flex items-center gap-1.5"><i class="ph-fill ph-warning-circle text-base"></i> Аудит BA: 7 пробелов</span>
+                        <span class="detail-hint text-[10px]">Подробнее →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mb-2">Закрытость и трения</div>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Нет открытого Pay API</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Ставки только в кальк.</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Нет веб-кабинета B2C</span>
+                        <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Высокий тариф в акциях</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ПРОДУКТОВАЯ МАТРИЦА (24 VISUAL CARDS) -->
+        <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-3">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-[#F14635] font-semibold">Раздел 2</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Продуктовая матрица B2C и B2B (24 продукта)</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5" id="productFilters">
+                    <button data-cat="all" class="prod-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F14635] text-white transition-all">Все (24)</button>
+                    <button data-cat="payments" class="prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium surface-elevated text-secondary hover:text-[var(--text-main)] transition-all">Payments B2C (5)</button>
+                    <button data-cat="fintech" class="prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium surface-elevated text-secondary hover:text-[var(--text-main)] transition-all">Fintech B2C (6)</button>
+                    <button data-cat="marketplace" class="prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium surface-elevated text-secondary hover:text-[var(--text-main)] transition-all">Marketplace & Сервисы (5)</button>
+                    <button data-cat="b2b" class="prod-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium surface-elevated text-secondary hover:text-[var(--text-main)] transition-all">Kaspi Pay B2B (8)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="productsGrid">
+
+                <!-- PAYMENTS B2C (5) -->
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="payments" data-modal-id="prod-gold" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">Payments B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-credit-card text-amber-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Kaspi Gold</h3>
+                        </div>
+                        <p class="text-[11px] text-amber-400 font-medium mb-2.5">Главный счёт и вход в Super App</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">P2P и платежи 0</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Выпуск в Kartomat</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Соц. счёт и самозан.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="payments" data-modal-id="prod-gold-kid" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">Payments B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-smiley text-amber-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Kaspi Gold для ребёнка</h3>
+                        </div>
+                        <p class="text-[11px] text-amber-400 font-medium mb-2.5">Детская карта с контролем родителя</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Пополнение без ком.</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Пуши о тратах</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Вкл/выкл веб-покупок</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="payments" data-modal-id="prod-transfers" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">Payments B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-arrows-left-right text-amber-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Переводы (P2P и Мир)</h3>
+                        </div>
+                        <p class="text-[11px] text-amber-400 font-medium mb-2.5">По телефону внутри РК и на карты мира</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Внутри Kaspi = 0</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Межбанк по номеру</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Международные</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="payments" data-modal-id="prod-bill-payments" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">Payments B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-receipt text-amber-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Платежи без комиссий</h3>
+                        </div>
+                        <p class="text-[11px] text-amber-400 font-medium mb-2.5">Тысячи услуг в 1 каталоге</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">ЖКХ и квитанции</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Связь и интернет</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Налоги и штрафы</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="payments" data-modal-id="prod-qr-alaqan" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">Payments B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-hand-palm text-amber-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Kaspi QR и Alaqan</h3>
+                        </div>
+                        <p class="text-[11px] text-amber-400 font-medium mb-2.5">Оплата QR, ладонью и Alipay+</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Ладонь на кассе и в АТМ</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Единый межбанк QR</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Оплата за рубежом</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINTECH B2C (6) -->
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="fintech" data-modal-id="prod-red" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold">Fintech B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-shopping-bag-open text-[#F14635] text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Kaspi Red / Red+</h3>
+                        </div>
+                        <p class="text-[11px] text-[#F14635] font-medium mb-2.5">Возобновляемый клуб рассрочки</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Без переплаты клиенту</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Магазин + QR в офлайне</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Лимит восстанавливается</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="fintech" data-modal-id="prod-installment" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold">Fintech B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-percent text-[#F14635] text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Рассрочка 0%</h3>
+                        </div>
+                        <p class="text-[11px] text-[#F14635] font-medium mb-2.5">Целевая рассрочка за 1 минуту</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">На конкретный чек</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">В Магазине и по QR</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Пик в Kaspi Жұма</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="fintech" data-modal-id="prod-purchase-credit" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold">Fintech B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-barcode text-[#F14635] text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Кредит на Покупки</h3>
+                        </div>
+                        <p class="text-[11px] text-[#F14635] font-medium mb-2.5">POS-кредит на длинные сроки</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Дешевле наличного</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Оплата по Kaspi QR</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Досрочное без штрафа</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="fintech" data-modal-id="prod-cash-credit" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold">Fintech B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-money text-[#F14635] text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Кредит Наличными</h3>
+                        </div>
+                        <p class="text-[11px] text-[#F14635] font-medium mb-2.5">Мгновенное зачисление на Kaspi Gold</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Решение за 1 минуту</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Без залога и справок</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Снятие в АТМ без ком.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="fintech" data-modal-id="prod-car-credit" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold">Fintech B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-car text-[#F14635] text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Автокредит (Kolesa.kz)</h3>
+                        </div>
+                        <p class="text-[11px] text-[#F14635] font-medium mb-2.5">Покупка авто с пробегом и новых</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Прямо из объявления</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Переоформление в прил.</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Деньги продавцу сразу</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="fintech" data-modal-id="prod-deposits" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold">Fintech B2C</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-vault text-[#F14635] text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Депозиты (2 типа)</h3>
+                        </div>
+                        <p class="text-[11px] text-[#F14635] font-medium mb-2.5">Гибкий Kaspi Депозит и Накопительный</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Снятие 24/7 без потерь</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Повышенный % без снятия</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">База фондирования</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARKETPLACE & SERVICES (5) -->
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="marketplace" data-modal-id="prod-shop" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">Marketplace</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-storefront text-emerald-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Магазин и e-Grocery</h3>
+                        </div>
+                        <p class="text-[11px] text-emerald-400 font-medium mb-2.5">21 категория · Postomat · Magnum</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Сравнение цен мерчантов</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Супермаркет и Аптеки</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Подарочные сертиф.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="marketplace" data-modal-id="prod-travel" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">Marketplace</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-airplane-tilt text-emerald-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Kaspi Travel</h3>
+                        </div>
+                        <p class="text-[11px] text-emerald-400 font-medium mb-2.5">Авиа, ЖД-билеты и пакетные туры</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Сотни авиакомпаний</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Покупка в кредит/расср.</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Быстрый возврат в прил.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="marketplace" data-modal-id="prod-gov-app" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">Сквозной сервис</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-identification-card text-emerald-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Госуслуги онлайн</h3>
+                        </div>
+                        <p class="text-[11px] text-emerald-400 font-medium mb-2.5">ЦОН в смартфоне без очередей</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Цифровые документы</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Переоформление авто</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Открытие ИП и пособия</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="marketplace" data-modal-id="prod-classifieds" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">Marketplace</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-megaphone text-emerald-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Объявления · Работа · Maps</h3>
+                        </div>
+                        <p class="text-[11px] text-emerald-400 font-medium mb-2.5">Классифайд товаров, услуг и вакансий</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Бесплатная подача</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Kaspi Работа</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Карта партнёров и АТМ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="marketplace" data-modal-id="prod-kasper-guide" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">AI & Поддержка</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-robot text-emerald-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">AI Kasper и Kaspi Гид</h3>
+                        </div>
+                        <p class="text-[11px] text-emerald-400 font-medium mb-2.5">ИИ-шопинг и база знаний 24/7</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Выше конверсия в заказ</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Справочник Қаз / Рус</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Сообщения в прилож.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KASPI PAY B2B (8) -->
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-account" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-briefcase text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Счёт и прилож. Kaspi Pay</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">Онлайн-подключение за 5 минут</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Мгновенная выручка</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Переводы и налоги 0</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Депозит Kaspi Pay</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-pos" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-qr-code text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Smart POS и QR Дисплей</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">4 способа приёма оплаты + ладонь</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Kaspi QR + межбанк</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Карты любых банков</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Удалённый счёт/ссылка</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-kassa" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-printer text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Kaspi Касса и ОФД</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">Бесплатная фискализация в POS и прил.</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Касса и ОФД = 0</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Авто-чек при оплате</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Связка с КГД</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-merchant-shop" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-truck text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Продажи в Магазине</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">Витрина на всю страну + Kaspi Доставка</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Оплата только за заказ</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Деньги на след. день</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Сеть Postomat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-credit" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-chart-line-up text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Бизнес Кредит и ИП</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">По оборотам POS без залога 24/7</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Ежедневное списание</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Без сбора справок</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Досрочное без штрафа</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-b2b-supply" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-package text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Закуп в Рассрочку и Опт</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">Финансирование поставок между B2B</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Товар у дистрибьютора</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Оптовые покупки</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Оборот внутри Kaspi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-ads" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-bullseye text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Маркетинг и Аналитика</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">Retail Media платформа для продавцов</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Реклама товаров/брендов</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Бонусы за отзыв</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Аналитика спроса</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="b2b" data-modal-id="b2b-verticals" data-modal-group="products">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-semibold">Kaspi Pay B2B</span>
+                            <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="ph-fill ph-fork-knife text-indigo-400 text-lg"></i>
+                            <h3 class="font-display font-bold text-sm">Услуги · Travel · Рестораны</h3>
+                        </div>
+                        <p class="text-[11px] text-indigo-400 font-medium mb-2.5">Отраслевые витрины поставщиков</p>
+                        <div class="flex flex-wrap gap-1 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Включение в Платежи</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Kaspi Рестораны</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated text-secondary">Kaspi Travel Business</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: ЭКОНОМИКА KASPI PAY (B2B LADDER) И KASPI БОНУСЫ -->
+        <section id="loyalty" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-[#F14635] font-semibold">Раздел 3</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Лестница монетизации продавца (Kaspi Pay) и механика Бонусов</h2>
+                </div>
+                <span class="text-[11px] font-mono text-secondary hidden sm:inline">Нажмите на ступень или правило для подробного разбора</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Left 7 Cols: B2B Take Rate Ladder -->
+                <div class="lg:col-span-7 surface-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-display font-bold text-sm">Как Kaspi монетизирует бизнес: от бесплатного входа до полного Take Rate</h3>
+                        <span class="text-[10px] font-mono text-tertiary uppercase">Рост маржи Kaspi ↑</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Step 1 -->
+                        <div class="p-2.5 rounded-xl surface-elevated interactive-card flex items-center justify-between gap-3" data-modal-id="b2b-step-free" data-modal-group="loyalty">
+                            <div class="w-48 shrink-0">
+                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">1. Вход и Касса = 0 <i class="ph ph-info detail-hint"></i></div>
+                                <div class="text-[10px] text-tertiary">Захват мерчанта со старта</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: 15%"></div>
+                                </div>
+                                <div class="text-[11px] text-secondary">Открытие счёта, 1-й месяц РКО, Kaspi Касса, ОФД, переводы в тенге и приём ладонью (промо) = бесплатно</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="p-2.5 rounded-xl surface-elevated interactive-card flex items-center justify-between gap-3" data-modal-id="b2b-step-qr" data-modal-group="loyalty">
+                            <div class="w-48 shrink-0">
+                                <div class="text-xs font-bold text-sky-400 flex items-center gap-1.5">2. Базовый эквайринг <i class="ph ph-info detail-hint"></i></div>
+                                <div class="text-[10px] text-tertiary">Kaspi Gold, межбанк QR, Alipay+</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1">
+                                    <div class="h-full bg-sky-400 rounded-full" style="width: 32%"></div>
+                                </div>
+                                <div class="text-[11px] text-secondary">Низкая плоская ставка за приём Kaspi Gold, QR других банков РК и иностранных кошельков Alipay+</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="p-2.5 rounded-xl surface-elevated interactive-card flex items-center justify-between gap-3" data-modal-id="b2b-step-smartpos" data-modal-group="loyalty">
+                            <div class="w-48 shrink-0">
+                                <div class="text-xs font-bold text-indigo-400 flex items-center gap-1.5">3. Карты других банков <i class="ph ph-info detail-hint"></i></div>
+                                <div class="text-[10px] text-tertiary">Через терминал Smart POS</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1">
+                                    <div class="h-full bg-indigo-400 rounded-full" style="width: 50%"></div>
+                                </div>
+                                <div class="text-[11px] text-secondary">Дифференцированный тариф по категории бизнеса при оплате пластиком сторонних банков</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="p-2.5 rounded-xl surface-elevated interactive-card border border-amber-500/40 flex items-center justify-between gap-3" data-modal-id="b2b-step-red" data-modal-group="loyalty">
+                            <div class="w-48 shrink-0">
+                                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5">4. Kaspi Red+ и Акции QR <i class="ph ph-info detail-hint"></i></div>
+                                <div class="text-[10px] text-amber-300">Продавец платит за рассрочку</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1">
+                                    <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 78%"></div>
+                                </div>
+                                <div class="text-[11px] text-secondary">Комиссия в несколько раз выше базового QR (с льготным пилотом для малых чеков в 4 категориях)</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="p-2.5 rounded-xl surface-elevated interactive-card border border-rose-500/40 flex items-center justify-between gap-3" data-modal-id="b2b-step-marketplace" data-modal-group="loyalty">
+                            <div class="w-48 shrink-0">
+                                <div class="text-xs font-bold text-[#F14635] flex items-center gap-1.5">5. Магазин + Реклама <i class="ph ph-info detail-hint"></i></div>
+                                <div class="text-[10px] text-rose-300">Полный 3P Take Rate</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1">
+                                    <div class="h-full bg-gradient-to-r from-orange-500 to-[#F14635] rounded-full" style="width: 100%"></div>
+                                </div>
+                                <div class="text-[11px] text-secondary">Комиссия категории + Kaspi Доставка + рекламное продвижение и бонусы за отзывы</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Kaspi Bonus Rules -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+                    <div class="surface-card rounded-2xl p-4">
+                        <h3 class="font-display font-bold text-sm mb-2.5">Архитектура Kaspi Бонус (1 бонус = 1 тенге)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 interactive-card" data-modal-id="bonus-window" data-modal-group="loyalty">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] font-mono uppercase text-[#F14635] font-bold">Только в акциях</span>
+                                    <span class="text-xs font-mono font-bold text-[#F14635]">Окна →</span>
+                                </div>
+                                <div class="text-xs font-bold mb-1">Акционный кэшбэк</div>
+                                <div class="text-[11px] text-secondary">Начисляется в периоды акций при оплате по Kaspi QR, ладонью Alaqan, в Магазине и Travel (с месячным потолком).</div>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 interactive-card" data-modal-id="bonus-merchant" data-modal-group="loyalty">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold">За счёт продавца</span>
+                                    <span class="text-xs font-mono font-bold text-emerald-400">Магазин →</span>
+                                </div>
+                                <div class="text-xs font-bold mb-1">Повышенный % на товар</div>
+                                <div class="text-[11px] text-secondary">Продавец сам включает повышенные бонусы на свои товары в Магазине при оплате Gold, Red+ или в кредит.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-4">
+                        <h3 class="font-display font-bold text-sm mb-2">Двигатель UGC и правила списания (клик для деталей)</h3>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="p-2.5 rounded-xl surface-elevated interactive-card" data-modal-id="bonus-reviews" data-modal-group="loyalty">
+                                <div class="font-bold text-amber-400 mb-0.5 flex items-center justify-between"><span><i class="ph-fill ph-star"></i> Бонусы за отзыв</span> <span class="detail-hint text-[10px]">→</span></div>
+                                <div class="text-secondary">Награды за отзывы о товарах в Магазине и на Kaspi Travel.</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl surface-elevated interactive-card" data-modal-id="bonus-spend" data-modal-group="loyalty">
+                                <div class="font-bold text-sky-400 mb-0.5 flex items-center justify-between"><span><i class="ph-fill ph-wallet"></i> Списание 1 : 1</span> <span class="detail-hint text-[10px]">→</span></div>
+                                <div class="text-secondary">Оплата услуг в Платежах, покупок по QR и заказов в Магазине.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ПРОМО-МЕХАНИКИ И ПРОЦЕССНЫЕ ПОТОКИ -->
+        <section id="campaigns" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-[#F14635] font-semibold">Раздел 4</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Промо-календарь (Kaspi Жұма) и ключевые процессные потоки</h2>
+                </div>
+                <span class="text-[11px] font-mono text-secondary hidden sm:inline">Кликните по акции или потоку для пошаговой BPMN-логики</span>
+            </div>
+
+            <!-- 4 Promo Archetypes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                <div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 border-[#F14635]" data-modal-id="camp-zhuma" data-modal-group="campaigns">
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase text-[#F14635] font-bold">
+                        <span>Флагман · 3 раза в год</span>
+                        <span class="detail-hint">Детали →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mt-1">Kaspi Жұма (Фев · Июн · Ноя)</div>
+                    <div class="text-xs text-secondary mt-1">Длинная рассрочка 0% на всё в Магазине, по Kaspi QR и в Travel за счёт повышенной комиссии продавцов.</div>
+                </div>
+
+                <div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 border-amber-500" data-modal-id="camp-qr-promo" data-modal-group="campaigns">
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase text-amber-400 font-bold">
+                        <span>Офлайн-ритейл · По календарю</span>
+                        <span class="detail-hint">Детали →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mt-1">Акции с Kaspi QR в точках</div>
+                    <div class="text-xs text-secondary mt-1">Регулярные волны рассрочки и бонусов в магазинах партнёров — кратный рост чека и оборота точек.</div>
+                </div>
+
+                <div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 border-emerald-500" data-modal-id="camp-seller-promo" data-modal-group="campaigns">
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase text-emerald-400 font-bold">
+                        <span>Постоянно · Перформанс</span>
+                        <span class="detail-hint">Детали →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mt-1">Бонусы на товар и за отзыв</div>
+                    <div class="text-xs text-secondary mt-1">Мерчант сам финансирует кэшбэк и отзывы ради подъёма карточки товара в выдаче Магазина.</div>
+                </div>
+
+                <div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 border-purple-500" data-modal-id="camp-birthday" data-modal-group="campaigns">
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase text-purple-400 font-bold">
+                        <span>CRM-триггер · Персонально</span>
+                        <span class="detail-hint">Детали →</span>
+                    </div>
+                    <div class="font-display font-bold text-sm mt-1">Акция «С днём рождения»</div>
+                    <div class="text-xs text-secondary mt-1">Персональное пуш-предложение в приложении для реактивации покупок в Магазине.</div>
+                </div>
+            </div>
+
+            <!-- 2 Visual Process Flow Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div class="surface-card interactive-card rounded-2xl p-4" data-modal-id="flow-qr-payment" data-modal-group="campaigns">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase bg-rose-500/15 text-[#F14635] font-semibold">Процессный поток 1 · Офлайн POS</span>
+                        <span class="detail-hint text-xs font-mono text-secondary">Открыть схему и узкие места →</span>
+                    </div>
+                    <h3 class="font-display font-bold text-sm mb-2">Оплата по Kaspi QR во время акции (4 дорожки)</h3>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                        <span class="px-2 py-1 rounded surface-elevated">1. Скан QR / Ладонь</span>
+                        <span class="text-tertiary">→</span>
+                        <span class="px-2 py-1 rounded surface-elevated">2. Выбор Gold / Red+ / Кредит</span>
+                        <span class="text-tertiary">→</span>
+                        <span class="px-2 py-1 rounded bg-amber-500/15 text-amber-400">3. Шлюз: Окно акции и лимит?</span>
+                        <span class="text-tertiary">→</span>
+                        <span class="px-2 py-1 rounded surface-elevated">4. Выручка в Kaspi Pay – Комиссия</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4" data-modal-id="flow-shop-bnpl" data-modal-group="campaigns">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-400 font-semibold">Процессный поток 2 · E-Commerce</span>
+                        <span class="detail-hint text-xs font-mono text-secondary">Открыть схему и узкие места →</span>
+                    </div>
+                    <h3 class="font-display font-bold text-sm mb-2">Покупка в рассрочку в Магазине на Kaspi.kz (4 дорожки)</h3>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                        <span class="px-2 py-1 rounded surface-elevated">1. Выбор мерчанта</span>
+                        <span class="text-tertiary">→</span>
+                        <span class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-400">2. Скоринг за 1 мин (или Fallback в Gold)</span>
+                        <span class="text-tertiary">→</span>
+                        <span class="px-2 py-1 rounded surface-elevated">3. Отгрузка в Postomat</span>
+                        <span class="text-tertiary">→</span>
+                        <span class="px-2 py-1 rounded surface-elevated">4. Выплата на след. день</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ТЕХНИЧЕСКИЕ ИНТЕГРАЦИИ И ПАРТНЁРСТВА (10 BENTO CARDS) -->
+        <section id="partners" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-[#F14635] font-semibold">Раздел 5</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Технические интеграции (API) и партнёрские контуры (10 блоков)</h2>
+                </div>
+                <span class="text-[11px] font-mono text-secondary hidden sm:inline">Кликните по карточке для технических деталей и списка партнёров</span>
+            </div>
+
+            <!-- Row 1: 4 Technical Integrations -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="tech-shop-api" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-sky-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-code text-lg"></i> API Магазина (REST)</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2 text-[11px] font-mono">
+                            <span class="px-2 py-0.5 rounded surface-elevated">X-Auth-Token</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated">JSON</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated">GET/PUT/POST</span>
+                        </div>
+                        <p class="text-[11px] text-secondary">Загрузка каталога товаров, приём и смена статусов заказов из кабинета продавца.</p>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="tech-erp-pos" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-sky-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-plugs-connected text-lg"></i> Связка с ERP и Кассой</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">1С:Бухгалтерия</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">R_keeper · Paloma</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Umag</span>
+                        </div>
+                        <p class="text-[11px] text-secondary">Интеграция Smart POS и Магазина с учётными системами торговли и общепита.</p>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="tech-credit-widget" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-sky-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-browsers text-lg"></i> JS-виджет «В кредит»</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2 text-[11px] font-mono">
+                            <span class="px-2 py-0.5 rounded surface-elevated">data-merchant-sku</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated">4 вида кнопки</span>
+                        </div>
+                        <p class="text-[11px] text-secondary">Кнопка на внешнем сайте продавца уводит покупателя внутрь карточки Магазина Kaspi.kz.</p>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="tech-remote-pay" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-sky-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-link text-lg"></i> Удалённый счёт и ссылка</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Счёт в приложение</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Ссылка для соцсетей</span>
+                        </div>
+                        <p class="text-[11px] text-secondary">Замена классического интернет-эквайринга: выставление счёта из Kaspi Pay без API.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: 6 Ecosystem & Partnership Clusters -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="part-gov" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-emerald-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-bank text-lg"></i> 1. Государственный контур</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Egov.kz · ЦОН</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">РАГС · СпецЦОН</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Налоговые органы</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--border-color)] text-[11px] flex justify-between">
+                        <span class="text-secondary">Клиенту: Документы и авто без визита</span>
+                        <span class="text-emerald-400 font-medium">Kaspi: Поток новых ИП</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="part-interbank" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-amber-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-qr-code text-lg"></i> 2. Межбанковский QR РК</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Нацбанк РК</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Forte · RBK · Altyn</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Home Credit · Евразийский</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--border-color)] text-[11px] flex justify-between">
+                        <span class="text-secondary">Клиенту: Оплата по любому QR</span>
+                        <span class="text-amber-400 font-medium">Kaspi: Оборот с чужих карт</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="part-global-pay" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-indigo-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-globe-hemisphere-east text-lg"></i> 3. Международные платежи</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Alipay+ (55 стран)</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Apple Pay</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Google Pay</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--border-color)] text-[11px] flex justify-between">
+                        <span class="text-secondary">Клиенту: QR-оплата за границей</span>
+                        <span class="text-indigo-400 font-medium">Kaspi: Трансграничный TPV</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="part-retail" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-[#F14635] text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-shopping-bag text-lg"></i> 4. Ритейл в рассрочку</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Sulpak · Мечта · Evrika</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">LC Waikiki · Kari · DeFacto</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Magnum · Europharma</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--border-color)] text-[11px] flex justify-between">
+                        <span class="text-secondary">Клиенту: Рассрочка 0% на кассе</span>
+                        <span class="text-[#F14635] font-medium">Kaspi: Высокая комиссия B2B</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="part-travel-bills" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-teal-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-airplane-in-flight text-lg"></i> 5. Авиа, ЖД и Поставщики услуг</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Air Astana · FlyArystan · КТЖ</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Turkish · Qatar · FlyDubai</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Казахтелеком · Beeline · Kcell</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--border-color)] text-[11px] flex justify-between">
+                        <span class="text-secondary">Клиенту: Билеты и счета в 1 месте</span>
+                        <span class="text-teal-400 font-medium">Kaspi: Комиссия и кредит на тур</span>
+                    </div>
+                </div>
+
+                <div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-modal-id="part-group-intl" data-modal-group="partners">
+                    <div>
+                        <div class="flex items-center justify-between text-purple-400 text-xs font-bold mb-2">
+                            <span class="flex items-center gap-1.5"><i class="ph-fill ph-buildings text-lg"></i> 6. Дочерние активы и рынки</span>
+                            <span class="detail-hint text-[10px] font-mono">Детали →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Hepsiburada & Hepsi Bank (TR)</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Kolesa.kz · Krisha.kz · Magnum</span>
+                            <span class="px-2 py-0.5 rounded surface-elevated font-medium">Turbo.az · Tap.az · Bina.az (AZ)</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--border-color)] text-[11px] flex justify-between">
+                        <span class="text-secondary">Клиенту: Авто, жильё и e-Grocery</span>
+                        <span class="text-purple-400 font-medium">Kaspi: Экспансия в Турцию и СНГ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ИСТОЧНИКИ -->
+        <footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6">
+            <div class="mb-3">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-[#F14635] font-semibold">Раздел 6</span>
+                <h2 class="font-display font-bold text-lg mt-0.5">Источники и официальные справочники (срез 12 ноября 2026)</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-secondary">
+                <div class="surface-card p-3.5 rounded-xl">
+                    <span class="font-semibold text-[var(--text-main)] block mb-1">Продуктовые витрины (B2C)</span>
+                    <ul class="space-y-1 text-[11px]">
+                        <li>• <a href="https://kaspi.kz/" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">kaspi.kz — главная страница Super App</a></li>
+                        <li>• <a href="https://kaspi.kz/gold" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Gold</a> и <a href="https://kaspi.kz/goldkid" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Gold для ребенка</a></li>
+                        <li>• <a href="https://kaspi.kz/kaspired" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Red</a>, <a href="https://kaspi.kz/installment" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Рассрочка</a>, <a href="https://kaspi.kz/purchase" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Кредит на Покупки</a></li>
+                        <li>• <a href="https://kaspi.kz/cashkredit" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Кредит Наличными</a> и <a href="https://kaspi.kz/carcredit" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Автокредит на Kolesa.kz</a></li>
+                        <li>• <a href="https://kaspi.kz/deposit" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Депозит</a> и <a href="https://kaspi.kz/savedeposit" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Накопительный Депозит</a></li>
+                    </ul>
+                </div>
+                <div class="surface-card p-3.5 rounded-xl">
+                    <span class="font-semibold text-[var(--text-main)] block mb-1">Магазин, Travel и Kaspi Гид B2C</span>
+                    <ul class="space-y-1 text-[11px]">
+                        <li>• <a href="https://kaspi.kz/shop" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Магазин на Kaspi.kz</a> и <a href="https://kaspi.kz/kaspitravel" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Travel</a></li>
+                        <li>• <a href="https://guide.kaspi.kz/client/ru" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Гид для клиентов (35 сервисов)</a></li>
+                        <li>• <a href="https://guide.kaspi.kz/client/ru/government_services" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Госуслуги</a> и <a href="https://guide.kaspi.kz/client/ru/alaqan/conditions/q17938" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Alaqan (оплата ладонью)</a></li>
+                        <li>• <a href="https://guide.kaspi.kz/client/ru/bonus/save/general/q450" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Условия Kaspi Бонус</a> и <a href="https://guide.kaspi.kz/client/ru/bonus/save/general/q451" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Лимиты</a></li>
+                        <li>• <a href="https://guide.kaspi.kz/client/ru/zhuma/conditions/general/q15825" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Условия Kaspi Жұма</a></li>
+                    </ul>
+                </div>
+                <div class="surface-card p-3.5 rounded-xl">
+                    <span class="font-semibold text-[var(--text-main)] block mb-1">Для бизнеса: Kaspi Pay и API</span>
+                    <ul class="space-y-1 text-[11px]">
+                        <li>• <a href="https://kaspi.kz/kaspipay" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi Pay</a> и <a href="https://kaspi.kz/bizkredit" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Бизнес Кредит</a></li>
+                        <li>• <a href="https://guide.kaspi.kz/partner/ru/app/conditions/q1445" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Тарифы Kaspi Pay</a> и <a href="https://guide.kaspi.kz/partner/ru/red/conditions/q4586" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Стоимость Kaspi Red+</a></li>
+                        <li>• <a href="https://guide.kaspi.kz/partner/ru/marketing/campaign_QR/q3737" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Комиссии в акциях QR</a> и <a href="https://guide.kaspi.kz/partner/ru/shop/conditions/q4467" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Комиссии Магазина</a></li>
+                        <li>• <a href="https://guide.kaspi.kz/partner/ru/shop/api/general/q3193" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">API Магазина</a> и <a href="https://guide.kaspi.kz/partner/ru/shop/api/general/q3199" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Виджет «Купить в кредит»</a></li>
+                        <li>• <a href="https://kaspi.kz/webpay/partnership" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Платежи для поставщиков услуг</a></li>
+                    </ul>
+                </div>
+                <div class="surface-card p-3.5 rounded-xl">
+                    <span class="font-semibold text-[var(--text-main)] block mb-1">Отчётность и Рыночные обзоры</span>
+                    <ul class="space-y-1 text-[11px]">
+                        <li>• <a href="https://www.stocktitan.net/news/KSPI/kaspi-kz-3q-9m-2026-financial-umfv1gxyd5a9.html" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Kaspi.kz 3Q & 9M 2026 Financial Results</a></li>
+                        <li>• <a href="https://digitalbusiness.kz/2026-10-16/kaspikz-chem-zanimaetsya-kompaniya-mihaila-lomtadze-s-kakimi-kompaniyami-rabotaet-i-kak-ustroena-ekosistema/" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Digital Business: как устроена экосистема Kaspi.kz</a></li>
+                        <li>• <a href="https://digitalbusiness.kz/2026-07-17/kaspi-kz-podklyuchilsya-k-mezhbankovskoy-sisteme-mobilnih-platezhey/" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Подключение к межбанковскому QR Нацбанка</a></li>
+                        <li>• <a href="https://digitalbusiness.kz/2026-06-24/kaspi-pay-menyaet-komissiyu-za-priem-oplati-cherez-smart-pos-s-30-iyunya/" target="_blank" rel="noopener" class="hover:text-[#F14635] underline">Тарификация карт других банков в Smart POS</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- UNIVERSAL DETAIL MODAL -->
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-rose-500/15 text-[#F14635] font-semibold border border-rose-500/30">Категория</span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary">1 / 24</span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug">Название элемента</h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-rose-500/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <!-- Block 1: Summary -->
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div class="text-[10px] font-mono uppercase text-[#F14635] font-bold mb-1">Суть и продуктовая механика</div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+
+                <!-- Block 2: Client vs Kaspi Split -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> Что получает клиент / партнёр
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#F14635] font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> Монетизация и выгода Kaspi
+                        </div>
+                        <p id="modalBankValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Block 3: Mechanics & Conditions Bullet List -->
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div class="text-[10px] font-mono uppercase text-sky-400 font-bold mb-2">Ключевые особенности, условия и ограничения</div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+
+            <!-- Modal Footer Navigation & Official Link -->
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-rose-500/40 text-xs font-medium flex items-center gap-1 transition-all">
+                        <i class="ph ph-arrow-left"></i> Предыдущая
+                    </button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-rose-500/40 text-xs font-medium flex items-center gap-1 transition-all">
+                        Следующая <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <a id="modalSourceLink" href="https://kaspi.kz" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-[#F14635] hover:bg-rose-600 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <span>Официальный источник</span>
+                    <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const htmlEl = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            themeIcon.className = isDark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+            themeText.textContent = isDark ? 'DARK' : 'LIGHT';
+        });
+
+        // Complete BA Database for All Interactive Cards & Nodes (Volatile numbers omitted in favor of mechanics)
+        const MODAL_DB = {
+            // HERO PILLS & MODEL NODES
+            'hero-loop': {
+                badge: 'Формула 1 · Замкнутая сеть',
+                title: 'Замкнутый платёжный контур: Kaspi Gold + Kaspi QR + Kaspi Pay',
+                summary: 'В отличие от классических банков, зависящих от комиссий международных карточных сетей, Kaspi замкнул обе стороны транзакции (покупателя с Kaspi Gold и продавца со счётом Kaspi Pay) внутри собственного процессинга через Kaspi QR и биометрию ладони Kaspi Alaqan.',
+                client: 'Мгновенная оплата по QR-коду или ладонью без пластиковой карты, бесплатные переводы и платежи в одном суперприложении.',
+                bank: 'Нулевые отчисления внешним карточным системам при оплате по QR/Alaqan, мгновенный клиринг внутри собственного баланса и полный контроль над данными о чеке.',
+                bullets: [
+                    'Оба участника сделки держат счета внутри Kaspi: деньги просто перемещаются со счёта физлица на счёт ИП/ТОО в режиме реального времени.',
+                    'Низкий базовый тариф на приём Kaspi Gold/QR делает терминал Smart POS обязательным для каждой торговой точки страны.',
+                    'С подключением к межбанковскому QR Нацбанка и Alipay+ сеть терминалов Kaspi стала универсальным шлюзом и для клиентов других банков.'
+                ],
+                url: 'https://kaspi.kz/kaspipay'
+            },
+            'hero-bnpl': {
+                badge: 'Формула 2 · Встроенный Финтех',
+                title: 'Рассрочка и POS-кредит как главный двигатель продаж',
+                summary: 'Kaspi Red+, целевая Рассрочка 0% и Кредит на Покупки встроены непосредственно в процесс оплаты как в онлайн-Магазине, так и на физических кассах партнёров через Kaspi QR.',
+                client: 'Одобрение лимита или целевого кредита за 1 минуту прямо на экране оплаты без бумажных анкет и походов в отделение.',
+                bank: 'Субсидирование беспроцентной для клиента рассрочки за счёт повышенной комиссии продавца (B2B) либо процентный доход при выборе длинного кредита.',
+                bullets: [
+                    'Покупатель выбирает между оплатой собственными деньгами (Gold), клубной рассрочкой (Red+) и кредитом в одном и том же окне после сканирования QR.',
+                    'Для продавца подключение рассрочки кратно увеличивает конверсию и средний чек, оправдывая более высокую комиссию.',
+                    'В случае отказа по кредиту сценарий не обрывается — система сразу предлагает завершить покупку с карты Kaspi Gold.'
+                ],
+                url: 'https://kaspi.kz/kaspired'
+            },
+            'hero-bonus': {
+                badge: 'Формула 3 · Лояльность',
+                title: 'Управляемый бюджет лояльности: бонусы только в акциях',
+                summary: 'Kaspi отказался от дорогого постоянного базового кэшбэка на все карточные операции. Вместо этого Kaspi Бонусы включаются точечно в акционных окнах или финансируются самими продавцами.',
+                client: 'Понятный курс (1 бонус = 1 тенге), высокий процент возврата во время акций и на выделенные товары в Магазине, мгновенное списание на ЖКХ, связь и покупки.',
+                bank: 'Полностью управляемый и прогнозируемый маркетинговый бюджет: расходы на лояльность возникают только там, где они стимулируют целевой GMV или оплачиваются мерчантом.',
+                bullets: [
+                    'Вне акционных периодов обычные оплаты по карте не размывают маржу банка постоянным кэшбэком.',
+                    'Повышенные бонусы в Магазине на конкретные товары и бонусы за отзывы оплачивают сами продавцы как инструмент продвижения.',
+                    'Накопленные бонусы не выводятся в наличные, а списываются внутри экосистемы (Платежи, QR, Магазин, Travel).'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/bonus/save/general/q450'
+            },
+            'node-client': {
+                badge: 'Узел схемы 1 · B2C Super App',
+                title: 'Покупатель в суперприложении Kaspi.kz (35 клиентских сервисов)',
+                summary: 'Для частного клиента приложение объединяет ежедневный банкинг, платежи без комиссий, маркетплейс с бесплатной доставкой в постоматы, покупку билетов и государственные услуги.',
+                client: 'Практически все базовые транзакционные сервисы (карта, переводы, оплата более 10 000 услуг, госуслуги, доставка) предоставляются бесплатно.',
+                bank: 'Сверхвысокая частота контакта (десятки транзакций на активного клиента в месяц), создающая бесплатный органический трафик для витрины Магазина и кредитных продуктов.',
+                bullets: [
+                    'Клиент платит экосистеме только тогда, когда берёт платный кредит (Кредит Наличными, Кредит на Покупки, Автокредит) или допускает просрочку.',
+                    'Сбережения клиентов на Kaspi Депозите и Накопительном Депозите формируют внутреннюю базу фондирования в национальной валюте.',
+                    'Единый профиль связывает финансы, цифровые документы ЦОН, авто на Kolesa.kz и историю покупок.'
+                ],
+                url: 'https://kaspi.kz/'
+            },
+            'node-core': {
+                badge: 'Узел схемы 2 · Ядро экосистемы',
+                title: 'Ядро Kaspi: синергия Payments + Marketplace + Fintech',
+                summary: 'Бизнес-модель строится на взаимном усилении трёх платформ, управляемых через два связанных суперприложения — Kaspi.kz (для людей) и Kaspi Pay (для бизнеса).',
+                client: 'Бесшовный переход от ежедневного платежа к выбору товара с AI-помощником Kasper и мгновенному оформлению рассрочки.',
+                bank: 'Диверсификация прибыли: Payments даёт транзакционные данные и частоту, Marketplace генерирует комиссионный и рекламный доход (take rate), а Fintech обеспечивает процентную маржу.',
+                bullets: [
+                    'Сквозные сервисы ядра: Госуслуги, Мой Банк, Сообщения, Kaspi Бонус, всенародный праздник покупок Kaspi Жұма, ИИ-ассистент Kasper и база знаний Kaspi Гид.',
+                    'Данные о платежах и покупках клиента позволяют кредитному скорингу принимать решение за 1 минуту без справок о доходах.',
+                    'Веб-сайт kaspi.kz работает как лёгкая информационная витрина с калькуляторами и QR-кодами для скачивания мобильного приложения.'
+                ],
+                url: 'https://www.stocktitan.net/news/KSPI/kaspi-kz-3q-9m-2026-financial-umfv1gxyd5a9.html'
+            },
+            'node-gov': {
+                badge: 'Узел схемы 3 · Госсервисы и Межбанк',
+                title: 'Государственная интеграция (Egov) и открытый платёжный контур',
+                summary: 'Kaspi глубоко интегрирован с государственными базами данных РК и национальной межбанковской платёжной инфраструктурой.',
+                client: 'Цифровые документы, переоформление авто, прописка и регистрация ИП без визита в ЦОН, а также возможность платить по QR любых банков страны и за рубежом через Alipay+.',
+                bank: 'Госуслуги дают ежедневный нефинансовый повод открывать приложение и приводят новых ИП сразу на счёт Kaspi Pay в момент государственной регистрации.',
+                bullets: [
+                    'Интеграция с Egov.kz, ЦОН, РАГС и налоговыми органами позволяет проверять данные заёмщика и регистрировать залоги/авто полностью онлайн.',
+                    'Подключение к межбанковской системе мобильных платежей (июль 2026) открыло терминалы Kaspi для приёма QR-оплаты от клиентов других банков РК.',
+                    'Партнёрство с Alipay+ работает в обе стороны: казахстанцы платят приложением за границей, а иностранные туристы — по Kaspi QR в Казахстане.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/government_services'
+            },
+            'node-b2b': {
+                badge: 'Узел схемы 4 · Kaspi Pay B2B',
+                title: 'Продавец и Бизнес (26 партнёрских продуктов в Kaspi Pay)',
+                summary: 'Бизнесу Kaspi продаёт не просто расчётный счёт или терминал, а прямой доступ к платёжеспособной аудитории покупателей с готовым кредитным плечом.',
+                client: 'Бесплатное открытие счёта за 5 минут, мгновенное зачисление выручки, бесплатная онлайн-касса с ОФД, выход на маркетплейс с логистикой и беззалоговый Бизнес Кредит.',
+                bank: 'Главный источник комиссионной выручки: от базового эквайринга до высоких комиссий за продажи в рассрочку, категории маркетплейса, доставку и рекламу.',
+                bullets: [
+                    'Низкий порог входа (дешёвый базовый приём Kaspi Gold/QR) привлекает практически весь малый и средний ритейл.',
+                    'Основная монетизация происходит при подключении продавцом Kaspi Red+, участии в акциях рассрочки и выходе в Магазин на Kaspi.kz.',
+                    'Выручка мерчанта остаётся внутри контура: с неё автоматически списываются ежедневные платежи по Бизнес Кредиту и оплачиваются закупки у поставщиков.'
+                ],
+                url: 'https://kaspi.kz/kaspipay'
+            },
+            'node-group': {
+                badge: 'Узел схемы 5 · Группа и Экспансия',
+                title: 'Дочерние активы в Казахстане, Турции и Азербайджане',
+                summary: 'Kaspi масштабирует свою модель за счёт вертикальной интеграции в классифайды (авто, недвижимость), собственную e-Grocery инфраструктуру и международные поглощения.',
+                client: 'Бесшовная покупка продуктов с доставкой (Magnum), выбор и кредитование авто/жилья (Kolesa.kz, Krisha.kz) и аналогичные сервисы на рынках присутствия группы.',
+                bank: 'Захват крупнейших категорий семейного бюджета (продукты питания, автомобили, недвижимость) и экспорт финтех-модели на крупный рынок Турции.',
+                bullets: [
+                    'Казахстан: контроль в Kolesa Group (Kolesa.kz, Krisha.kz), совместное предприятие Magnum E-Commerce (дарксторы и развитие сети магазинов у дома Magnum Daily).',
+                    'Турция: контрольный пакет маркетплейса Hepsiburada с запуском кредитного продукта Hepsicredit и покупкой банковской лицензии (Hepsi Bank).',
+                    'Азербайджан: владение ведущими классифайдами авто, товаров и недвижимости — Turbo.az, Tap.az и Bina.az.'
+                ],
+                url: 'https://digitalbusiness.kz/2026-10-16/kaspikz-chem-zanimaetsya-kompaniya-mihaila-lomtadze-s-kakimi-kompaniyami-rabotaet-i-kak-ustroena-ekosistema/'
+            },
+            'model-platforms': {
+                badge: 'Раздел 1 · Архитектура',
+                title: 'Три связанные платформы: Payments, Marketplace и Fintech',
+                summary: 'В отчётности и продуктовой архитектуре бизнес Kaspi разделён на три равновесных контура, каждый из которых решает свою задачу в воронке удержания и монетизации.',
+                client: 'Один логин и один счёт для ежедневных переводов, крупных покупок с доставкой и получения кредитов или хранения вкладов.',
+                bank: 'Сбалансированная структура доходов, где высокочастотные платежи питают маркетплейс и финтех без затрат на внешний маркетинг.',
+                bullets: [
+                    'Payments: обеспечивает ежедневную открываемость приложения (P2P-переводы, более 10 000 услуг в Платежах, Kaspi QR и ладонь Alaqan).',
+                    'Marketplace: конвертирует трафик в GMV через Магазин (21 категория), Kaspi Travel, e-Grocery (Супермаркеты) и Объявления.',
+                    'Fintech: финансирует покупки на маркетплейсе и в офлайне через Red+, Рассрочку и кредиты, фондируясь розничными депозитами.'
+                ],
+                url: 'https://kaspi.kz/'
+            },
+            'model-monetization': {
+                badge: 'Раздел 1 · Экономика модели',
+                title: 'Двусторонняя асимметричная монетизация (Кто платит за банкет)',
+                summary: 'Kaspi субсидирует розничного покупателя (почти всё бесплатно), перекладывая монетизацию на продавцов товаров/услуг и заёмщиков по кредитным продуктам.',
+                client: '0 тенге за переводы внутри банка, оплату коммуналки, связи, налогов, выпуск карты и доставку заказов из Магазина при покупке от базового порога.',
+                bank: 'Высокая маржинальность за счёт комиссии с продавцов (take rate маркетплейса + реклама + доставка) и процентного дохода по кредитному портфелю.',
+                bullets: [
+                    'Кто оплачивает рассрочку 0%: сам продавец платит повышенную комиссию за чек по Kaspi Red+ или за участие в акциях рассрочки.',
+                    'Кто оплачивает бонусы: повышенные бонусы на конкретные товары и за отзывы финансирует мерчант; акционные волны субсидирует маркетинговый бюджет Kaspi.',
+                    'Поставщики услуг в разделе «Платежи» (телеком, ЖКХ, провайдеры) платят комиссию за приём платежей при нулевой комиссии для плательщика.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/app/conditions/q1445'
+            },
+            'model-ux-pros': {
+                badge: 'Раздел 1 · Клиентский опыт',
+                title: 'Сильные стороны UX: 2–4 шага, биометрия Alaqan и AI Kasper',
+                summary: 'Продукты спроектированы вокруг минимального числа кликов в мобильном приложении, прозрачных онлайн-калькуляторов и отказа от бумажных процессов.',
+                client: 'Оформление карты, депозита или кредита за 1–2 минуты без визита в офис, оплата ладонью без телефона и мгновенные ответы в справочнике Kaspi Гид.',
+                bank: 'Высокая конверсия в выдачу и покупку при минимальных операционных расходах на отделения и колл-центр.',
+                bullets: [
+                    'Калькуляторы до заявки: на лендингах Кредита Наличными и Бизнес Кредита клиент видит точный ежемесячный платёж и переплату до авторизации.',
+                    'Kaspi Alaqan: биометрическая оплата ладонью на кассах и авторизация в банкоматах без карты и смартфона.',
+                    'AI-ассистент Kasper: встроен в поиск и выбор товаров, показывая конверсию в покупку в полтора раза выше обычного текстового поиска.',
+                    'Kaspi Гид: структурированная база знаний на казахском и русском языках с датой актуализации каждой статьи и кнопками оценки полезности.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru'
+            },
+            'model-ux-gaps': {
+                badge: 'Раздел 1 · BA-аудит (7 пробелов)',
+                title: 'Пробелы, риски и рекомендации бизнес-аналитика с KPI',
+                summary: 'Аудит открытых витрин и документации выявил 7 системных ограничений, связанных с закрытостью веб-контура, отсутствием публичного платёжного API и тарифной нагрузкой на продавцов.',
+                client: 'Невозможность пользоваться многими сервисами с компьютера без смартфона, отсутствие текстового диапазона ставок ГЭСВ на лендингах и урезанный API для крупных мерчантов.',
+                bank: 'Риск потери части крупного e-commerce (уходящего к эквайерам с открытым API), ручные трудозатраты продавцов и недовольство мерчантов комиссиями в акциях.',
+                bullets: [
+                    '1. Скрытые текстом ставки и ГЭСВ на лендингах кредитов → Рекомендация: вывести диапазон ставок и пример расчёта рядом с калькулятором (KPI: Конверсия лендинг → заявка, %).',
+                    '2. Расхождения цифр между главной и лендингами (лимиты кредита, число пользователей, названия Red и Red+) → Рекомендация: внедрить единый CMS-источник параметров (KPI: Число расхождений = 0).',
+                    '3. Отсутствие публичного платёжного API (интернет-эквайринга с песочницей и webhooks) → Рекомендация: запустить портал разработчика для внешних сайтов (KPI: Доля онлайн-TPV через API).',
+                    '4. Ограниченный API Магазина (только товары и заказы, старая документация с невысоким рейтингом полезности) → Рекомендация: добавить методы остатков, цен, возвратов и рекламы (KPI: Доля авто-обработанных заказов).',
+                    '5. Разрыв между базовым эквайрингом и комиссией в рассрочке/акциях → Рекомендация: масштабировать сниженный тариф для малых чеков и дать калькулятор ROI продавцу (KPI: Удержание партнёров Red+).',
+                    '6. Отсутствие постоянного базового кэшбэка вне акций на фоне запуска межбанковского QR → Рекомендация: ввести базовый кэшбэк в 1–2 любимых категориях (KPI: Число транзакций вне акций).',
+                    '7. Нерабочие десктоп-ссылки («Мой Банк», «Госуслуги», «Акции» требуют смартфон) → Рекомендация: открыть веб-режим просмотра (KPI: Доля успешных десктоп-сессий).'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/shop/api/general/q3193'
+            },
+
+            // SECTION 2: PRODUCTS (24 CARDS)
+            'prod-gold': {
+                badge: 'Payments B2C · Флагман',
+                title: 'Дебетовая карта и счёт Kaspi Gold',
+                summary: 'Базовый финансовый ключ ко всей экосистеме Kaspi.kz: оформляется в приложении за пару шагов с мгновенной печатью именной пластиковой карты в терминале Kartomat за 60 секунд.',
+                client: 'Бесплатные переводы внутри Kaspi, оплата более 10 000 услуг без комиссии, бесплатное пополнение и снятие наличных в рамках лимитов, поддержка Apple Pay и Google Pay.',
+                bank: 'Главный расчётный якорь клиента: аккумулирует зарплату и повседневные остатки, служа источником погашения рассрочек Red+ и кредитов.',
+                bullets: [
+                    'Доступны специализированные разновидности счёта: Социальный счёт (для пособий и выплат, не подлежащих взысканию) и Счёт самозанятого.',
+                    'Мгновенный выпуск и перевыпуск физического пластика через собственную сеть устройств самообслуживания Kaspi Kartomat.',
+                    'Полная интеграция с Kaspi QR и биометрией ладони Kaspi Alaqan для оплаты и снятия наличных без пластика.'
+                ],
+                url: 'https://kaspi.kz/gold'
+            },
+            'prod-gold-kid': {
+                badge: 'Payments B2C · Семейный контур',
+                title: 'Kaspi Gold для ребёнка',
+                summary: 'Детская дебетовая карта, привязанная к профилю родителя в приложении Kaspi.kz для безопасного обучения ребёнка безналичным тратам.',
+                client: 'Мгновенные переводы карманных денег ребёнку без комиссии, прозрачный просмотр всех покупок, настройка лимитов и блокировка интернет-оплат в один клик.',
+                bank: 'Вовлечение нового поколения пользователей в интерфейс Kaspi со школьного возраста и укрепление семейного удержания родителей.',
+                bullets: [
+                    'Оформляется родителем прямо в мобильном приложении Kaspi.kz с получением именной карты в любом Kaspi Kartomat.',
+                    'Родитель получает мгновенные уведомления по каждой операции ребёнка и управляет его пин-кодом и доступом к онлайн-покупкам.',
+                    'Ребёнок может самостоятельно платить в магазинах по Kaspi QR, картой и копить Kaspi Бонусы в рамках акций.'
+                ],
+                url: 'https://kaspi.kz/goldkid'
+            },
+            'prod-transfers': {
+                badge: 'Payments B2C · P2P и Межбанк',
+                title: 'Переводы: внутри Kaspi, по номеру телефона в другие банки и по миру',
+                summary: 'Высокочастотный сервис мгновенных денежных переводов, ставший в Казахстане синонимом безналичного расчёта между людьми.',
+                client: 'Переводы между своими счетами и любому клиенту Kaspi по номеру телефона или QR без комиссии; переводы в другие банки РК и на карты любых банков мира.',
+                bank: 'Виральное удержание аудитории (сетевой эффект: чтобы легко получать деньги от друзей, нужно иметь Kaspi Gold) и комиссионный доход на внешних/международных направлениях.',
+                bullets: [
+                    'С июля 2026 года через Национальную межбанковскую систему доступны переводы по номеру телефона клиентам других банков-участников РК.',
+                    'Международные переводы позволяют отправлять и получать средства по номеру карты Visa/Mastercard зарубежных банков.',
+                    'Функция «Запросить перевод» и сбор средств упрощают бытовые расчёты внутри приложения.'
+                ],
+                url: 'https://kaspi.kz/transfers'
+            },
+            'prod-bill-payments': {
+                badge: 'Payments B2C · Каталог услуг',
+                title: 'Платежи на Kaspi.kz (более 10 000 поставщиков услуг)',
+                summary: 'Единый агрегатор регулярных бытовых, образовательных, налоговых и коммерческих платежей с нулевой комиссией для плательщика.',
+                client: 'Оплата коммунальных услуг (по единой квитанции), мобильной связи, интернета, детских садов, вузов, налогов, штрафов ПДД и парковок без комиссий.',
+                bank: 'Регулярное удержание клиента (ежемесячные автоплатежи и подписки на счета) + комиссия, которую платит сам поставщик услуги за приём платежей.',
+                bullets: [
+                    'Автоматическое подтягивание задолженностей по лицевым счетам ЖКХ, налогам по ИИН и штрафам по госномеру авто.',
+                    'Возможность полной или частичной оплаты любых счетов накопленными Kaspi Бонусами по курсу 1:1.',
+                    'После каждой оплаты формируется официальная квитанция, доступная в архиве приложения в любой момент.'
+                ],
+                url: 'https://kaspi.kz/payments'
+            },
+            'prod-qr-alaqan': {
+                badge: 'Payments B2C · Бесконтакт и Биометрия',
+                title: 'Kaspi QR, Kaspi Alaqan (оплата ладонью) и Alipay+',
+                summary: 'Собственный стек бесконтактной идентификации и оплаты в физических точках продаж и банкоматах без использования банковских карт.',
+                client: 'Оплата покупок сканированием QR-кода с экрана смартфона или просто поднесением ладони к терминалу Kaspi Alaqan (даже если телефон разряжен или остался дома).',
+                bank: 'Прямая маршрутизация платежа в обход международных платёжных систем, ускорение прохождения очереди на кассе и технологическое лидерство.',
+                bullets: [
+                    'Kaspi Alaqan использует биометрический рисунок ладони для оплаты на кассах партнёров и авторизации в банкоматах Kaspi.',
+                    'Единый Kaspi QR позволяет в момент оплаты выбрать источник средств: списание с Kaspi Gold, рассрочку Kaspi Red+ или оформление Кредита на Покупки.',
+                    'Через интеграцию с Alipay+ пользователи платят тем же QR-сканером приложения Kaspi.kz в десятках зарубежных стран.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/alaqan/conditions/q17938'
+            },
+            'prod-red': {
+                badge: 'Fintech B2C · Клуб рассрочки',
+                title: 'Kaspi Red / Kaspi Red+ (возобновляемая карта рассрочки)',
+                summary: 'Клубный BNPL-продукт с заранее одобренным возобновляемым лимитом для повседневных покупок в рассрочку без процентов и переплаты.',
+                client: 'Покупки в рассрочку без первого взноса и переплаты в Магазине на Kaspi.kz и в более чем 100 000 офлайн-магазинов партнёров по Kaspi QR.',
+                bank: 'Высокая маржинальность с каждого чека: всю стоимость беспроцентной рассрочки оплачивает магазин-партнёр в виде повышенной комиссии.',
+                bullets: [
+                    'После каждого ежемесячного погашения доступный лимит на покупки автоматически восстанавливается.',
+                    'Все покупки за месяц объединяются в единый понятный ежемесячный счёт, который удобно гасить с Kaspi Gold.',
+                    'Стимулирует покупателя выбирать именно те офлайн-магазины, где на дверях и кассе есть приём Kaspi Red+.'
+                ],
+                url: 'https://kaspi.kz/kaspired'
+            },
+            'prod-installment': {
+                badge: 'Fintech B2C · Целевой BNPL',
+                title: 'Рассрочка 0% на конкретную покупку',
+                summary: 'Целевая рассрочка на крупные покупки (электроника, бытовая техника, мебель, туры) с мгновенным одобрением на кассе или в корзине Магазина.',
+                client: 'Разбивка крупного чека на фиксированное число месяцев (от стандартных сроков до длинной рассрочки в дни Kaspi Жұма) без переплаты.',
+                bank: 'Генерация рекордного товарооборота (GMV) на маркетплейсе и в партнерской рознице за счёт субсидирования процентной ставки мерчантом.',
+                bullets: [
+                    'Решение принимается автоматическим скорингом за 1 минуту прямо в приложении без участия кредитного инспектора.',
+                    'Оплата в офлайн-магазине проходит через сканирование Kaspi QR на терминале продавца.',
+                    'Доступно досрочное полное или частичное погашение в приложении без штрафов и комиссий.'
+                ],
+                url: 'https://kaspi.kz/installment'
+            },
+            'prod-purchase-credit': {
+                badge: 'Fintech B2C · POS-кредит',
+                title: 'Кредит на Покупки (в Магазине и по Kaspi QR)',
+                summary: 'Целевой товарный кредит на более длительные сроки для случаев, когда на товар не действует акционная рассрочка или клиенту нужен минимальный ежемесячный платёж.',
+                client: 'Возможность выбрать удобный длинный срок погашения с процентной ставкой ниже, чем по обычному нецелевому Кредиту Наличными.',
+                bank: 'Прямой процентный доход от заёмщика в сочетании с комиссией маркетплейса с продавца за проданный товар.',
+                bullets: [
+                    'Встроен в тот же экран оформления заказа в Магазине и на терминале Kaspi QR рядом с кнопкой рассрочки.',
+                    'Деньги не выдаются на руки, а мгновенно перечисляются продавцу за конкретный выбранный товар или услугу.',
+                    'Включает интерактивный ползунок выбора срока с мгновенным пересчётом ежемесячного платежа.'
+                ],
+                url: 'https://kaspi.kz/purchase'
+            },
+            'prod-cash-credit': {
+                badge: 'Fintech B2C · Нецелевой займ',
+                title: 'Кредит Наличными (мгновенно на Kaspi Gold)',
+                summary: 'Флагманский нецелевой потребительский кредит с полностью цифровым оформлением и мгновенным зачислением денег на карту Kaspi Gold.',
+                client: 'Одобрение за 1 минуту в приложении 24/7 без залога, поручителей и справок, снятие наличных в банкоматах Kaspi без комиссии за обналичивание.',
+                bank: 'Высокодоходный розничный кредитный портфель с низкой операционной себестоимостью выдачи и обслуживания.',
+                bullets: [
+                    'На продуктовом лендинге встроен прозрачный калькулятор: клиент двигает сумму и срок, сразу видя ежемесячный платёж и сумму переплаты.',
+                    'Полное или частичное досрочное погашение доступно в любой день из приложения без штрафов с пересчётом процентов.',
+                    'Ежемесячный платёж удобно списывается со счёта Kaspi Gold по расписанию.'
+                ],
+                url: 'https://kaspi.kz/cashkredit'
+            },
+            'prod-car-credit': {
+                badge: 'Fintech B2C · Автофинансирование',
+                title: 'Автокредит на Kolesa.kz и новые автомобили',
+                summary: 'Сквозной продукт на стыке классифайда Kolesa.kz, финтеха Kaspi и государственных сервисов СпецЦОН для покупки автомобиля в кредит за 1 день.',
+                client: 'Расчёт кредита прямо в карточке объявления на Kolesa.kz, онлайн-одобрение за минуты, переоформление техпаспорта и госномеров прямо в приложении Kaspi.kz.',
+                bank: 'Крупночековый обеспеченный залогом кредитный портфель и монетизация трафика дочернего автопортала Kolesa.kz.',
+                bullets: [
+                    'Калькулятор учитывает марку, модель, год выпуска автомобиля и размер первоначального взноса покупателя.',
+                    'После онлайн-переоформления авто в разделе Госуслуг деньги мгновенно поступают на счёт продавца автомобиля.',
+                    'Устраняет риски расчётов наличными и необходимость стоять в очередях СпецЦОНа.'
+                ],
+                url: 'https://kaspi.kz/carcredit'
+            },
+            'prod-deposits': {
+                badge: 'Fintech B2C · Сбережения',
+                title: 'Kaspi Депозит (гибкий) и Накопительный Депозит (макс. ставка)',
+                summary: 'Двухпродуктовая сберегательная линейка: ликвидный вклад-кошелёк с мгновенным снятием без потери процентов и сберегательный вклад с повышенной доходностью.',
+                client: 'Kaspi Депозит даёт полную свободу пополнения и переводов 24/7 на Kaspi Gold без потери вознаграждения; Накопительный Депозит даёт максимальную ставку для целевых накоплений.',
+                bank: 'Устойчивое внутреннее фондирование в тенге для выдачи высокомаржинальных потребительских и бизнес-кредитов.',
+                bullets: [
+                    'Открытие за пару кликов в приложении с низким порогом входа и ежемесячной капитализацией процентов.',
+                    'По гибкому Kaspi Депозиту деньги переводятся на Kaspi Gold мгновенно и без комиссий в любое время суток.',
+                    'Оба вклада застрахованы Казахстанским фондом гарантирования депозитов (КФГД).'
+                ],
+                url: 'https://kaspi.kz/deposit'
+            },
+            'prod-shop': {
+                badge: 'Marketplace · E-Commerce & e-Grocery',
+                title: 'Магазин на Kaspi.kz, Супермаркеты (Magnum) и Postomat',
+                summary: 'Крупнейший маркетплейс страны, работающий по модели единой карточки товара, где десятки продавцов конкурируют ценой, рейтингом и скоростью доставки.',
+                client: 'Честное сравнение цен всех продавцов на одной странице товара, реальные отзывы покупателей, покупка в рассрочку и бесплатная доставка до двери или в Kaspi Postomat.',
+                bank: 'Высокая комиссия с успешной продажи (3P take rate), доход от рекламы товаров и экономия на последней миле за счёт собственной сети постоматов.',
+                bullets: [
+                    'Охватывает 21 товарную категорию, включая электронику, одежду, автотовары, аптеки и быструю доставку продуктов питания (e-Grocery с Magnum).',
+                    'Единый каталог исключает дублирование одинаковых карточек товаров и стимулирует продавцов снижать цены ради первого места в списке.',
+                    'Доступна покупка электронных подарочных Сертификатов в Магазин номиналом на выбор.'
+                ],
+                url: 'https://kaspi.kz/shop'
+            },
+            'prod-travel': {
+                badge: 'Marketplace · Путешествия',
+                title: 'Kaspi Travel: авиабилеты, ЖД-билеты и пакетные туры',
+                summary: 'Вертикаль путешествий внутри Super App, позволяющая за пару минут купить билеты более чем 1 500 авиакомпаний мира, поезда КТЖ и горящие туры за границу.',
+                client: 'Поиск и покупка билетов без перехода на сторонние сайты, оплата с Kaspi Gold или в кредит/рассрочку, быстрый онлайн-возврат и обмен билетов прямо в приложении.',
+                bank: 'Комиссия от авиаперевозчиков и туроператоров + выдача крупных целевых кредитов и рассрочек на покупку семейных туров (особенно в дни Kaspi Жұма).',
+                bullets: [
+                    'Встроенный календарь низких цен и фильтры по багажу и пересадкам.',
+                    'Пакетные туры включают перелёт, отель, трансфер и страховку с возможностью оформления в рассрочку прямо в экране оплаты.',
+                    'Покупатели получают Kaspi Бонусы за оставленные отзывы об отелях и поездках.'
+                ],
+                url: 'https://kaspi.kz/kaspitravel'
+            },
+            'prod-gov-app': {
+                badge: 'Сквозной сервис · GovTech',
+                title: 'Госуслуги в приложении Kaspi.kz (интеграция с Egov и ЦОН)',
+                summary: 'Полный цикл самых востребованных государственных услуг, встроенный напрямую в интерфейс банковского суперприложения.',
+                client: 'Цифровое удостоверение личности, права и техпаспорт в смартфоне, онлайн-переоформление автомобиля за минуты, прописка, регистрация брака, оформление пособий и открытие ИП.',
+                bank: 'Огромное конкурентное преимущество по удержанию: приложение открывают даже на кассе в аэропорту, при встрече с полицией или при сделке купли-продажи авто.',
+                bullets: [
+                    'Регистрация ИП онлайн в разделе Госуслуг бесшовно переводит нового предпринимателя к открытию счёта в Kaspi Pay.',
+                    'Переоформление авто связывает покупателя и продавца внутри Kaspi: проверка штрафов, подписание ЭЦП, смена госномера и безопасный расчёт деньгами.',
+                    'Получение справок, подача заявлений на социальные выплаты и оплата госпошлин без комиссии.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/government_services'
+            },
+            'prod-classifieds': {
+                badge: 'Marketplace · Классифайды и Гео',
+                title: 'Объявления на Kaspi.kz, Kaspi Работа и Kaspi Maps',
+                summary: 'Экосистема локальных объявлений о продаже товаров и услуг, поиска сотрудников/вакансий и интерактивной карты инфраструктуры Kaspi.',
+                client: 'Бесплатное размещение частных и коммерческих объявлений, поиск работы рядом с домом и нахождение ближайшего банкомата, Kartomat, Postomat или партнёра с акцией на карте.',
+                bank: 'Удержание C2C- и сервисного трафика внутри приложения с переводом расчётов за услуги и товары на Kaspi Gold и Kaspi Pay.',
+                bullets: [
+                    'Kaspi Работа помогает бизнесу-партнёру Kaspi Pay быстро находить линейный персонал (продавцов, курьеров, кассиров).',
+                    'Kaspi Maps показывает в реальном времени статус работы терминалов, банкоматов и магазинов, участвующих в акциях с Kaspi QR.',
+                    'Дополняется владением внешними лидерами классифайдов — Kolesa.kz и Krisha.kz.'
+                ],
+                url: 'https://kaspi.kz/'
+            },
+            'prod-kasper-guide': {
+                badge: 'AI & CX · Технологии',
+                title: 'AI-ассистент Kasper и справочник Kaspi Гид',
+                summary: 'Интеллектуальный слой поддержки и товарных рекомендаций: генеративный помощник Kasper помогает выбирать товары, а Kaspi Гид заменяет обращения в колл-центр.',
+                client: 'Умный диалоговый подбор товаров по параметрам и сценариям использования (Kasper) и мгновенные точные ответы с видеоинструкциями по любому продукту (Kaspi Гид).',
+                bank: 'Повышение конверсии поисковых сессий в покупку в 1,5 раза (по данным компании за 3Q 2026) и радикальная экономия на первой линии поддержки.',
+                bullets: [
+                    'AI-ассистент Kasper масштабируется на все сервисы суперприложения как персональный шопинг- и финансовый консультант.',
+                    'Kaspi Гид разделён на два контура: для клиентов (35 продуктов) и для партнёров бизнеса (26 продуктов) на казахском и русском языках.',
+                    'Каждая статья в Гиде содержит дату последней проверки и открытый рейтинг полезности («Помогла ли вам статья?»).'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru'
+            },
+            'b2b-account': {
+                badge: 'Kaspi Pay B2B · Расчётное ядро',
+                title: 'Счёт и мобильное приложение Kaspi Pay для ИП и ТОО',
+                summary: 'Отдельное суперприложение для предпринимателей, позволяющее за 5 минут бесплатно открыть расчётный счёт и управлять всеми продажами со смартфона.',
+                client: '0 тенге за открытие счёта и первый месяц обслуживания, мгновенное зачисление выручки от продаж 24/7, бесплатные переводы в тенге в бюджет, внутри Kaspi и в другие банки.',
+                bank: 'Захват расчётного счёта мерчанта, бесплатные корпоративные остатки и точка подключения эквайринга, маркетплейса и бизнес-кредитов.',
+                bullets: [
+                    'Небольшая фиксированная абонентская плата со второго месяца делает РКО доступным даже для микробизнеса у дома.',
+                    'Встроены сервисы уплаты налогов, валютных операций, выдачи справок и управления доступами сотрудников (кассиров, бухгалтеров).',
+                    'Доступен «Депозит Kaspi Pay» для размещения свободной ликвидности бизнеса под процент.'
+                ],
+                url: 'https://kaspi.kz/kaspipay'
+            },
+            'b2b-pos': {
+                badge: 'Kaspi Pay B2B · Эквайринг',
+                title: 'Мобильный POS, Smart POS, QR Дисплей и приём Kaspi Alaqan',
+                summary: 'Мультиформатная линейка приёма оплаты в офлайне и дистанционно: от генерации QR на экране телефона продавца до смарт-терминалов и биометрии ладони.',
+                client: 'Приём оплаты через Kaspi QR (включая другие банки и Alipay+), пластиковые карты любых банков, Apple/Google Pay и ладонью Kaspi Alaqan.',
+                bank: 'Тотальное покрытие офлайн-ритейла страны терминальной сетью Kaspi и комиссия с каждого чека.',
+                bullets: [
+                    '4 сценария приёма оплаты: стационарный QR на кассе, динамический QR на каждую покупку на экране Smart POS/QR Дисплея, удалённый счёт в приложение клиента и ссылка на оплату.',
+                    'Приём оплаты ладонью (Kaspi Alaqan) предоставляется партнёрам с бесплатным трёхмесячным промо-периодом.',
+                    'Выручка от каждой транзакции зачисляется на счёт Kaspi Pay онлайн сразу после оплаты покупателем.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/pos/payments/qr/q2163'
+            },
+            'b2b-kassa': {
+                badge: 'Kaspi Pay B2B · Фискализация',
+                title: 'Бесплатная Kaspi Касса и ОФД',
+                summary: 'Встроенная онлайн-касса с автоматической передачей фискальных данных в налоговые органы (ОФД), интегрированная прямо в Smart POS и приложение Kaspi Pay.',
+                client: 'Нулевая стоимость подключения и обслуживания кассы и ОФД — предпринимателю не нужно покупать отдельный кассовый аппарат и платить стороннему оператору фискальных данных.',
+                bank: 'Полная привязка операционного процесса торговой точки к экосистеме Kaspi (терминал + касса + ОФД + счёт в одном устройстве).',
+                bullets: [
+                    'Фискальный чек формируется автоматически в момент приёма оплаты через Kaspi POS и отправляется покупателю в приложение.',
+                    'Позволяет выбивать чеки также и при приёме наличных денег на торговой точке.',
+                    'Обеспечивает 100% прозрачность оборота точки для кредитного скоринга Kaspi.'
+                ],
+                url: 'https://kaspi.kz/kaspipay'
+            },
+            'b2b-merchant-shop': {
+                badge: 'Kaspi Pay B2B · Маркетплейс и Логистика',
+                title: 'Продажи в Магазине на Kaspi.kz и Kaspi Доставка',
+                summary: 'Платформа для масштабирования продаж любого розничного магазина на всю страну с готовой логистикой (курьеры и Kaspi Postomat) и встроенным кредитным плечом.',
+                client: 'Доступ к многомиллионной базе покупателей, автоматическая продажа товаров в рассрочку и кредит, оплата комиссии только за успешно доставленный заказ и выплата денег на следующий день.',
+                bank: 'Ключевой драйвер роста комиссионной выручки группы (комиссия категории + логистика + рекламные сервисы).',
+                bullets: [
+                    'Продавец подключается онлайн, привязывая свои предложения к готовым карточкам единого каталога товаров.',
+                    'Kaspi Доставка забирает заказы и доставляет их между городами до двери покупателя или в тысячную сеть автоматических локеров Kaspi Postomat.',
+                    'Даже если покупатель взял товар в рассрочку на 12–24 месяца, продавец получает всю сумму (за вычетом комиссии) уже на следующий день.'
+                ],
+                url: 'https://kaspi.kz/shop/merchant/registration/#!/landing'
+            },
+            'b2b-credit': {
+                badge: 'Kaspi Pay B2B · Финансирование МСБ',
+                title: 'Бизнес Кредит и Кредит для ИП (с ежедневным удержанием из выручки)',
+                summary: 'Беззалоговое онлайн-кредитование предпринимателей 24/7 на базе их реальных ежедневных оборотов по Kaspi Pay и в Магазине.',
+                client: 'Решение за 1 минуту в приложении без залога, финансовой отчётности и визитов в банк; мгновенное зачисление денег на счёт Kaspi Pay.',
+                bank: 'Минимальный риск невозврата за счёт уникальной механики автоматического ежедневного списания микроплатежей из поступающей эквайринговой выручки точки.',
+                bullets: [
+                    'Погашение синхронизировано с денежным потоком бизнеса: небольшая доля списывается ежедневно с продаж через Kaspi Pay.',
+                    'Доступны два формата: крупный Бизнес Кредит на развитие/оборотку и быстрый Кредит для ИП.',
+                    'Досрочное погашение в любой момент без штрафов и комиссий.'
+                ],
+                url: 'https://kaspi.kz/bizkredit'
+            },
+            'b2b-b2b-supply': {
+                badge: 'Kaspi Pay B2B · Цепочки поставок',
+                title: 'Закуп в Рассрочку и Оптовые покупки (B2B-финансирование)',
+                summary: 'Инструмент финансирования оборотного капитала между оптовыми поставщиками/дистрибьюторами и розничными магазинами внутри контура Kaspi Pay.',
+                client: 'Розничный магазин закупает партию товара у поставщика сегодня в рассрочку, а расплачивается постепенно по мере продажи этого товара на кассе; поставщик получает деньги сразу.',
+                bank: 'Оцифровка и монетизация оптового звена B2B-торговли: деньги не покидают счета Kaspi Pay даже на этапе закупки товара у дистрибьютора.',
+                bullets: [
+                    'Устраняет кассовый разрыв розничной точки перед высоким сезоном или перед распродажей Kaspi Жұма.',
+                    'Дистрибьютор увеличивает отгрузки без риска дебиторской задолженности.',
+                    'Оформление сделки происходит полностью электронно между двумя участниками Kaspi Pay.'
+                ],
+                url: 'https://kaspi.kz/kaspipay'
+            },
+            'b2b-ads': {
+                badge: 'Kaspi Pay B2B · Retail Media',
+                title: 'Маркетинг, Реклама и Аналитика для партнёров',
+                summary: 'Внутренний рекламный кабинет в Kaspi Pay, позволяющий продавцам и брендам покупать трафик, поднимать товары в выдаче и стимулировать отзывы.',
+                client: 'Инструменты продвижения: реклама товаров в поиске и категориях, брендовая реклама, внешняя реклама, настройка повышенных бонусов на товар и бонусов за отзывы покупателей.',
+                bank: 'Высокомаржинальный рекламный доход (Retail Media), который напрямую увеличил средний take rate маркетплейса в 2026 году.',
+                bullets: [
+                    'Раздел «Аналитика» показывает продавцу динамику продаж, портрет покупателей и сравнение по рынку.',
+                    'Позволяет мерчанту самостоятельно включать участие в акциях с Kaspi QR и управлять маркетинговым бюджетом.',
+                    'Оплата рекламы и начисленных за отзывы бонусов списывается напрямую в кабинете партнёра.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru'
+            },
+            'b2b-verticals': {
+                badge: 'Kaspi Pay B2B · Отраслевые решения',
+                title: 'Платежи для поставщиков услуг, Kaspi Рестораны и Travel Business',
+                summary: 'Специализированные B2B-шлюзы для включения сервисных компаний в каталог «Платежи», цифровизации общепита и продажи билетов/туров.',
+                client: 'Поставщик услуг (ЖКХ, интернет, образование, КСК) попадает в каталог «Платежи» у миллионов пользователей с перечислением денег на следующий день и ежедневным реестром.',
+                bank: 'Постоянное расширение каталога из 10 000+ услуг и захват отраслевых вертикалей HoReCa (Kaspi Рестораны) и туризма (Kaspi Travel Business).',
+                bullets: [
+                    'Подключение поставщика услуг идёт по онлайн-заявке с индивидуальной комиссией по сфере деятельности.',
+                    'Kaspi Рестораны цифровизирует меню, заказ и оплату по QR в кафе и ресторанах.',
+                    'Kaspi Travel Business даёт турагентствам и перевозчикам прямой канал дистрибуции в приложении.'
+                ],
+                url: 'https://kaspi.kz/webpay/partnership'
+            },
+
+            // SECTION 3: B2B TAKE RATE LADDER & KASPI BONUS
+            'b2b-step-free': {
+                badge: 'Ступень B2B 1 · Бесплатный вход',
+                title: 'Нулевой барьер подключения: счёт, касса, ОФД и переводы за 0',
+                summary: 'Первая ступень воронки Kaspi Pay убирает все фиксированные затраты на старт бизнеса, чтобы 100% предпринимателей открывали счёт именно в Kaspi.',
+                client: 'Бесплатное открытие счёта онлайн, 0 тенге за первый месяц абонплаты, бесплатная Kaspi Касса и ОФД, бесплатные переводы в тенге в бюджет, внутри Kaspi и в другие банки (кроме срочных).',
+                bank: 'Мгновенный захват доли рынка МСБ и привязка кассовой дисциплины точки к приложению Kaspi Pay.',
+                bullets: [
+                    'Даже со второго месяца абонентская плата за счёт остаётся символической для любого работающего бизнеса.',
+                    'Новые инновации (например, приём оплаты ладонью Kaspi Alaqan) также запускаются с бесплатным промо-периодом на первые 3 месяца.',
+                    'Задача ступени — сделать Kaspi Pay базовой операционной системой каждой торговой точки.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/app/conditions/q1445'
+            },
+            'b2b-step-qr': {
+                badge: 'Ступень B2B 2 · Базовый эквайринг',
+                title: 'Приём оплаты с Kaspi Gold, межбанковского QR и Alipay+',
+                summary: 'Базовый транзакционный тариф при оплате покупателем собственными средствами — существенно ниже классического банковского карточного эквайринга.',
+                client: 'Единая низкая комиссия при приёме оплаты с карты Kaspi Gold, по Kaspi QR (включая QR-платежи клиентов других банков РК и иностранных туристов через Alipay+), Apple Pay и Google Pay.',
+                bank: 'Стабильный комиссионный поток с огромного оборота повседневных покупок (TPV) при минимальной себестоимости внутрисетевого процессинга.',
+                bullets: [
+                    'Одинаково выгодная ставка действует как на внутренний Kaspi QR, так и на приём платежей от клиентов других банков через межбанковский QR.',
+                    'Стимулирует продавца выставлять QR-дисплей на самое видное место у кассы.',
+                    'Выручка за вычетом комиссии мгновенно доступна на счёте Kaspi Pay.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/pos/payments/qr/q2163'
+            },
+            'b2b-step-smartpos': {
+                badge: 'Ступень B2B 3 · Внешние карты',
+                title: 'Приём пластиковых карт других банков через Smart POS',
+                summary: 'Тарификация классического эквайринга, когда покупатель прикладывает к терминалу Smart POS карту стороннего банка.',
+                client: 'Возможность принимать абсолютно любые банковские карты на одном устройстве Smart POS без установки второго терминала от другого банка.',
+                bank: 'Компенсация межбанковского интерчейнджа платёжных систем за счёт чуть более высокой ставки (с лета 2026 зависит от категории бизнеса).',
+                bullets: [
+                    'Тариф выше, чем по родному Kaspi Gold/QR, что дополнительно мотивирует кассиров предлагать покупателям оплату по QR.',
+                    'Избавляет торговую точку от содержания зоопарка POS-терминалов разных банков.',
+                    'Все операции по чужим картам также сразу фискализируются встроенной Kaspi Кассой.'
+                ],
+                url: 'https://digitalbusiness.kz/2026-06-24/kaspi-pay-menyaet-komissiyu-za-priem-oplati-cherez-smart-pos-s-30-iyunya/'
+            },
+            'b2b-step-red': {
+                badge: 'Ступень B2B 4 · BNPL и Акции QR',
+                title: 'Приём оплаты с Kaspi Red+ и участие в акциях рассрочки QR',
+                summary: 'Ключевой скачок маржинальности: когда покупатель платит в рассрочку (Red+ или акция 0-0-12 / 0-0-24 по QR), процентный расход берёт на себя продавец.',
+                client: 'Кратный рост среднего чека и продаж (по данным Kaspi — более чем в 3 раза в дни акций) за счёт покупателей, у которых нет всей суммы на руках.',
+                bank: 'Высокая комиссия с каждого чека рассрочки (дифференцирована по категории товара и длительности акционной рассрочки).',
+                bullets: [
+                    'Ставка за приём Kaspi Red+ зависит от товарной категории; для вовлечения новых партнёров с мая 2026 действует сниженный тариф на малые чеки в 4 повседневных категориях.',
+                    'При подключении к акциям с длинной рассрочкой по Kaspi QR (0-0-12 / 0-0-24) комиссия максимальна, так как покрывает стоимость денег на год-два вперёд.',
+                    'Риск для BA: часть мелких продавцов пытается просить покупателей платить переводом или Gold — решается снижением ставок на малые чеки.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/red/conditions/q4586'
+            },
+            'b2b-step-marketplace': {
+                badge: 'Ступень B2B 5 · Полный Take Rate',
+                title: 'Комплексная монетизация в Магазине: комиссия + доставка + реклама',
+                summary: 'Вершина лестницы монетизации B2B, где продавец платит Kaspi за приведённого покупателя, финансирование его покупки, логистику и рекламное продвижение.',
+                client: 'Полный аутсорсинг онлайн-продаж, маркетинга и межгородской логистики с оплатой только за фактически выкупленный клиентом товар.',
+                bank: 'Максимальный совокупный take rate с оборота маркетплейса, растущий за счёт проникновения Kaspi Доставки и рекламных инструментов.',
+                bullets: [
+                    'Базовая комиссия Магазина зависит от категории товара (например, электроника, одежда, товары для дома) и включает НДС.',
+                    'Дополнительные слои монетизации: тариф за Kaspi Доставку, оплата кликов/показов в рекламном кабинете и финансирование бонусов на товар.',
+                    'Именно эта ступень генерирует основную комиссионную прибыль сегмента Marketplace.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/shop/conditions/q4467'
+            },
+            'bonus-window': {
+                badge: 'Kaspi Бонус · Правило 1',
+                title: 'Начисление бонусов в акционных окнах (QR, Alaqan, Travel)',
+                summary: 'Базовый кэшбэк от самой экосистемы включается по расписанию маркетинговых акций при оплате внутри контура Kaspi.',
+                client: 'Повышенный возврат бонусами при оплате по Kaspi QR, ладонью Kaspi Alaqan, в Магазине и на Kaspi Travel в дни проведения акций.',
+                bank: 'Концентрация покупательского спроса в нужные даты и стимулирование новых способов оплаты (например, биометрии ладони Alaqan).',
+                bullets: [
+                    'Действует фиксированный месячный потолок начисления акционных бонусов на одного клиента по оплатам QR, Alaqan и авиабилетам.',
+                    'Календарь всех текущих акций с бонусами и рассрочкой доступен в приложении (Сервисы → Акции).',
+                    'Начисление происходит сразу после проведения оплаты или подтверждения заказа.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/bonus/save/general/q450'
+            },
+            'bonus-merchant': {
+                badge: 'Kaspi Бонус · Правило 2',
+                title: 'Повышенные бонусы до 60% на товары от продавцов в Магазине',
+                summary: 'Перформанс-механика внутри Магазина на Kaspi.kz: продавец сам назначает повышенный процент бонусов на свой товар вместо прямой ценовой скидки.',
+                client: 'Крупный возврат бонусами (при оплате с Kaspi Gold, Red+, в кредит или рассрочку), который можно сразу потратить на следующие покупки или коммуналку.',
+                bank: 'Расход на бонусы несёт продавец, а начисленные покупателю баллы гарантированно возвращаются в экосистему Kaspi при следующей трате.',
+                bullets: [
+                    'Установлены защитные лимиты: потолок бонусов за один заказ у одного продавца и общий высокий месячный лимит на Магазин, туры и ЖД-билеты.',
+                    'Позволяет брендам и мерчантам стимулировать сбыт без демпинга официальной розничной цены на витрине.',
+                    'Ярко выделяет товар шильдиком повышенного бонуса в поисковой выдаче каталога.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/bonus/save/general/q451'
+            },
+            'bonus-reviews': {
+                badge: 'Kaspi Бонус · Правило 3 (UGC)',
+                title: 'Бонусы за отзывы в Магазине и на Kaspi Travel',
+                summary: 'Мотивация покупателей создавать качественный пользовательский контент (отзывы с фото и оценками) после реальной покупки.',
+                client: 'Фиксированное вознаграждение в Kaspi Бонусах за опубликованный отзыв о купленном товаре в Магазине или поездке в Kaspi Travel.',
+                bank: 'Формирование самой полной в стране базы верифицированных отзывов о товарах и отелях, которая удерживает покупателей от ухода на другие площадки.',
+                bullets: [
+                    'Оставить отзыв с бонусом может только реальный покупатель, чей заказ был успешно доставлен через Kaspi.',
+                    'Высокое число отзывов напрямую повышает конверсию карточки товара для всех остальных пользователей.',
+                    'Финансируется продавцами в рамках маркетинговых инструментов продвижения карточек.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/bonus/save/general/q450'
+            },
+            'bonus-spend': {
+                badge: 'Kaspi Бонус · Правило 4 (Списание)',
+                title: 'Мгновенное списание бонусов по курсу 1:1 внутри экосистемы',
+                summary: 'Максимально простая и ликвидная механика траты: никаких сложных каталогов купонов или дисконтов — бонусы работают как обычные деньги внутри приложения.',
+                client: 'Оплата 100% или части счёта в разделе «Платежи» (коммуналка, мобильная связь, интернет), покупок по Kaspi QR в магазинах и заказов в Магазине.',
+                bank: '100% бонусного фонда остаётся внутри платёжного и торгового оборота Kaspi без вывода в наличные.',
+                bullets: [
+                    'Переключатель «Потратить бонусы» расположен прямо на экране подтверждения платежа рядом с балансом Kaspi Gold.',
+                    'Нельзя обналичить в банкомате или перевести на карту другого человека — только оплата товаров и услуг.',
+                    'Высокая ликвидность бонуса (можно сразу оплатить свет или телефон) делает его в глазах клиента равным реальному тенге.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/bonus/save/general/q450'
+            },
+
+            // SECTION 4: PROMO CAMPAIGNS & PROCESS FLOWS
+            'camp-zhuma': {
+                badge: 'Главное событие · 3 волны в год',
+                title: 'Всенародный праздник покупок «Kaspi Жұма» (Февраль, Июнь, Ноябрь)',
+                summary: 'Крупнейшее e-commerce и финтех событие страны: трёхдневный марафон длинной беспроцентной рассрочки во всех каналах экосистемы.',
+                client: 'Длинная рассрочка без процентов и переплаты (до 24 месяцев) на все товары в Магазине, в офлайн-точках по Kaspi QR и на туры в Kaspi Travel с высокими лимитами на чек.',
+                bank: 'Экстремальный пик GMV маркетплейса, рекордная выдача кредитного портфеля за уикенд и высокая комиссионная выручка от сотен тысяч продавцов-участников.',
+                bullets: [
+                    'Проводится регулярно трижды в год: зимняя (февраль), летняя (июнь) и осенняя (ноябрь) волны.',
+                    'В отличие от классической «Чёрной пятницы» со скидками, главный триггер Kaspi Жұма — доступность дорогих покупок за счёт деления цены на 24 месяца без переплаты.',
+                    'Продавцы заранее пополняют склады (в том числе через «Закуп в Рассрочку») и добровольно платят повышенную акционную комиссию ради кратного скачка оборота.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/zhuma/conditions/general/q15825'
+            },
+            'camp-qr-promo': {
+                badge: 'Промо офлайн · Регулярно',
+                title: 'Отраслевые и сезонные акции с Kaspi QR (0-0-12 / 0-0-24 + Бонусы)',
+                summary: 'Регулярный промо-календарь внутри приложения, поддерживающий спрос в офлайн-рознице между большими волнами Kaspi Жұма.',
+                client: 'Рассрочка без переплаты на 12 или 24 месяца и повышенные Kaspi Бонусы при оплате по Kaspi QR в магазинах одежды, обуви, электроники, стройматериалов и АЗС.',
+                bank: 'Сглаживание сезонности оборота в офлайн-эквайринге и перевод покупателей с обычной оплаты (низкая комиссия) на акционную рассрочку (высокая комиссия с мерчанта).',
+                bullets: [
+                    'Партнёр подключается к акции в один клик через приложение Kaspi Pay и сразу попадает в подборку «Акции» и на карту Kaspi Maps.',
+                    'По официальным данным Kaspi Гида для партнёров, участие в акции увеличивает продажи торговой точки более чем в 3 раза.',
+                    'Комиссия списывается только за те чеки, которые фактически прошли по акционным условиям.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/marketing/campaign_QR/q3737'
+            },
+            'camp-seller-promo': {
+                badge: 'Перформанс-промо · Магазин',
+                title: 'Бонусы на товар от продавца и бонусы за отзыв',
+                summary: 'Децентрализованная промо-механика: тысячи продавцов ежедневно запускают собственные микро-акции внутри каталога Магазина.',
+                client: 'Постоянное наличие товаров с повышенным возвратом бонусами даже в дни, когда нет общебанковских распродаж.',
+                bank: 'Непрерывная генерация промо-активности на витрине Магазина при нулевых затратах со стороны самого Kaspi.',
+                bullets: [
+                    'Продавец сам выбирает ассортимент, размер бонуса и период действия предложения в кабинете Kaspi Pay.',
+                    'Работает как встроенный аукцион за внимание покупателя внутри единой карточки товара.',
+                    'Дополняется начислением бонусов за публикацию информативных отзывов.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru'
+            },
+            'camp-birthday': {
+                badge: 'CRM-механика · Персонально',
+                title: 'Персональная акция «С днём рождения»',
+                summary: 'Автоматизированная триггерная кампания, привязанная к дате рождения пользователя из его верифицированного профиля.',
+                client: 'Персональное предложение в приложении в дни вокруг дня рождения для совершения приятной покупки в Магазине на Kaspi.kz.',
+                bank: 'Высококонверсионный повод вернуть пользователя в транзакционную воронку маркетплейса.',
+                bullets: [
+                    'Условия и параметры предложения доставляются адресно через пуш-уведомление и раздел «Сообщения» внутри приложения.',
+                    'Использует точные данные профиля (дата рождения известна банку со старта).',
+                    'Работает на повышение эмоциональной лояльности к бренду Super App.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru'
+            },
+            'flow-qr-payment': {
+                badge: 'Процессный поток 1 · 4 дорожки (BPMN)',
+                title: 'Поток оплаты по Kaspi QR в точке продаж во время акции',
+                summary: 'Сквозной процесс в 4 дорожки (Покупатель → Приложение Kaspi.kz → Касса/Smart POS продавца → Ядро расчётов и Бонусов Kaspi) с развилкой проверки условий акции.',
+                client: 'Оплата за несколько секунд с мгновенным выбором способа (Gold, Red+, Рассрочка) и автоматическим начислением бонусов при соблюдении условий акции.',
+                bank: 'Мгновенное удержание комиссии с продавца при зачислении выручки и строгий контроль лимитов бонусного бюджета.',
+                bullets: [
+                    'Шаг 1: Продавец вводит сумму на Smart POS (или покупатель сканирует QR на кассе / прикладывает ладонь Kaspi Alaqan).',
+                    'Шаг 2: В приложении покупателя открывается экран выбора оплаты (Kaspi Gold, Kaspi Red+ или Кредит/Рассрочка) с предрасчётом бонусов.',
+                    'Шаг 3 (Логический шлюз): Система проверяет 2 условия — входит ли точка/период в активное окно акции И не исчерпан ли месячный лимит бонусов клиента.',
+                    'Шаг 4: Если ДА — клиенту начисляются Kaspi Бонусы; если НЕТ — оплата проходит без бонусов. В обоих случаях продавец сразу получает выручку на Kaspi Pay за вычетом комиссии и авто-фискальный чек.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/pos/payments/qr/q2163'
+            },
+            'flow-shop-bnpl': {
+                badge: 'Процессный поток 2 · 4 дорожки (BPMN)',
+                title: 'Поток покупки товара в рассрочку в Магазине на Kaspi.kz',
+                summary: 'Сквозной e-commerce процесс (Покупатель → Витрина Магазина → Скоринг Fintech → Мерчант и Kaspi Доставка), спроектированный без потери заказа при кредитном отказе.',
+                client: 'Бесшовное оформление кредита/рассрочки внутри корзины за 1 минуту и получение товара в ближайшем Kaspi Postomat.',
+                bank: 'Высокая конверсия корзины в выкуп за счёт встроенного скоринга и мягкого фолбэка (Fallback) на оплату с Kaspi Gold.',
+                bullets: [
+                    'Шаг 1: Покупатель выбирает товар в едином каталоге, сравнивает продавцов по цене/рейтингу/сроку доставки и нажимает «Купить в рассрочку / кредит».',
+                    'Шаг 2 (Логический шлюз скоринга за 1 мин): Если ОДОБРЕНО — клиент подписывает кредитный договор ЭЦП прямо в приложении. Если ОТКАЗ — заказ не сбрасывается, система предлагает тут же оплатить его с Kaspi Gold.',
+                    'Шаг 3: Продавец получает заказ в Kaspi Pay (или по API в 1С), комплектует товар и передаёт его в службу Kaspi Доставка (или загружает в Postomat).',
+                    'Шаг 4: Покупатель забирает заказ по коду из приложения, а Kaspi перечисляет продавцу полную стоимость товара за вычетом комиссии Магазина на следующий день.'
+                ],
+                url: 'https://kaspi.kz/shop'
+            },
+
+            // SECTION 5: TECHNICAL INTEGRATIONS & PARTNERSHIPS (10 CARDS)
+            'tech-shop-api': {
+                badge: 'Тех. интеграция 1 · REST API',
+                title: 'API Магазина на Kaspi.kz для автоматизации продавцов',
+                summary: 'Официальный REST API (JSON) для средних и крупных мерчантов, позволяющий синхронизировать каталог и обработку заказов Магазина со своей инфраструктурой.',
+                client: 'Автоматическая выгрузка товаров и получение новых заказов без ручной работы менеджеров в веб-кабинете продавца.',
+                bank: 'Снижение числа отмен из-за неактуального ассортимента и ускорение подтверждения заказов крупными торговыми сетями.',
+                bullets: [
+                    'Авторизация: токен генерируется в личном кабинете продавца (Настройки → Токен API) и передаётся в HTTP-заголовке X-Auth-Token.',
+                    'Формат обмена: JSON, поддерживаются стандартные методы GET, PUT и POST для управления товарами и статусами заказов.',
+                    'Зона роста (BA): документация в Гиде не обновлялась с 2024–2025 гг. и не покрывает управление рекламой, взаиморасчётами и аналитикой.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/shop/api/general/q3193'
+            },
+            'tech-erp-pos': {
+                badge: 'Тех. интеграция 2 · ERP и Кассы',
+                title: 'Связка Smart POS и Магазина с учётными системами (1С, R_keeper, Paloma, Umag)',
+                summary: 'Готовые коннекторы и инструкции для объединения платежей Kaspi Pay и заказов Магазина с кассовым и складским ПО торговой точки.',
+                client: 'Сумма чека из 1С, R_keeper, Paloma или Umag автоматически передаётся на терминал Smart POS — кассиру не нужно вводить цифры вручную.',
+                bank: 'Исключение ошибок кассиров при вводе суммы, ускорение обслуживания на кассе и глубокое встраивание в ИТ-контур ритейла и ресторанов.',
+                bullets: [
+                    'Работает в двух контурах: синхронизация заказов интернет-Магазина через токен API и прямая связка физического терминала Smart POS с кассовым ПО.',
+                    'Охватывает самое популярное в Казахстане ПО для розницы, аптек и общепита (1С:Бухгалтерия, R_keeper, Paloma365, Umag).',
+                    'Упрощает сверку итогов дня для бухгалтерии партнёра.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/pos/conditions/q2722'
+            },
+            'tech-credit-widget': {
+                badge: 'Тех. интеграция 3 · Внешние сайты',
+                title: 'JS-виджет «Купить в кредит / рассрочку» для сайта продавца',
+                summary: 'Встраиваемый JavaScript-скрипт, который позволяет интернет-магазинам разместить кнопку кредитования Kaspi прямо в карточках товаров на своём собственном сайте.',
+                client: 'Владелец собственного интернет-магазина не теряет покупателей, желающих купить в рассрочку или кредит Kaspi, и предлагает 4 варианта дизайна кнопки.',
+                bank: 'Перехват покупательского трафика с внешних интернет-магазинов обратно внутрь карточки товара в Магазине на Kaspi.kz.',
+                bullets: [
+                    'Технические параметры виджета: атрибуты data-merchant-sku (артикул), data-merchant-code (код партнёра) и data-city (город).',
+                    'Важная особенность архитектуры: кнопка не оформляет кредит внутри чужого сайта, а перенаправляет покупателя на соответствующий товар в Магазин на Kaspi.kz.',
+                    'Таким образом любая внешняя продажа через виджет проходит по правилам и комиссиям маркетплейса Kaspi.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/shop/api/general/q3199'
+            },
+            'tech-remote-pay': {
+                badge: 'Тех. интеграция 4 · Дистанционная оплата',
+                title: 'Удалённый счёт, Оплата по ссылке и каталог «Платежи»',
+                summary: 'Альтернатива классическому публичному API интернет-эквайринга: дистанционный приём платежей через нативные инструменты Kaspi Pay.',
+                client: 'Продавец в пару кликов выставляет счёт по номеру телефона клиента прямо в его приложение Kaspi.kz или отправляет платёжную ссылку в WhatsApp / Instagram / на сайт.',
+                bank: 'Удержание онлайн-платежей внутри закрытого контура Kaspi Pay без необходимости поддерживать сложный внешний карточный шлюз для тысяч мелких сайтов.',
+                bullets: [
+                    'Идеально подходит для продаж в социальных сетях, мессенджерах, курьерской доставки и сферы услуг.',
+                    'Крупные регулярные сервисы (провайдеры, ЖКХ, образование, застройщики) подключаются напрямую в каталог «Платежи на Kaspi.kz» по договору.',
+                    'Зона роста (BA): для зрелых SaaS-платформ и крупных внешних сайтов всё ещё востребован полноценный серверный Payment API с webhooks.'
+                ],
+                url: 'https://kaspi.kz/webpay/partnership'
+            },
+            'part-gov': {
+                badge: 'Партнёрский кластер 1 · GovTech',
+                title: 'Государственные органы: Egov.kz, ЦОН, РАГС, МВД и Налоговая (КГД)',
+                summary: 'Стратегическое государственно-частное технологическое партнёрство, превратившее приложение Kaspi.kz в основной цифровой канал взаимодействия гражданина и государства.',
+                client: 'Юридически значимые цифровые документы, перерегистрация авто, прописка, брак, рождение ребёнка, регистрация ИП и уплата налогов без очередей.',
+                bank: 'Максимальный уровень доверия населения, верифицированные государственные данные для скоринга и автоматический приток новых ИП.',
+                bullets: [
+                    'Все операции подписываются облачной ЭЦП пользователя непосредственно внутри приложения Kaspi.kz.',
+                    'Прямой обмен данными с налоговыми органами позволяет индивидуальным предпринимателям сдавать и оплачивать налоги прямо из Kaspi Pay.',
+                    'Создаёт непреодолимый конкурентный ров для новых финтех-игроков.'
+                ],
+                url: 'https://guide.kaspi.kz/client/ru/government_services'
+            },
+            'part-interbank': {
+                badge: 'Партнёрский кластер 2 · Межбанк РК',
+                title: 'Межбанковская система мобильных платежей Нацбанка РК (9+ банков)',
+                summary: 'Открытие платёжного контура в июле 2026 года: клиенты Kaspi и других банков Казахстана получили возможность платить по единым QR-кодам и переводить деньги по номеру телефона.',
+                client: 'Клиент Kaspi может оплатить покупку по QR-коду другого банка, а клиенты банков-партнёров (Forte, RBK, Home Credit, Altyn, Евразийский и др.) — по терминалу Kaspi QR.',
+                bank: 'Сотни тысяч терминалов Smart POS по всей стране теперь зарабатывают для Kaspi эквайринговую комиссию даже тогда, когда платит клиент чужого банка.',
+                bullets: [
+                    'Для продавца Kaspi Pay тариф при приёме оплаты по QR от клиента другого банка остался таким же низким, как и по родному Kaspi Gold.',
+                    'Укрепляет статус терминала Kaspi Smart POS как единого универсального устройства на кассе.',
+                    'Снимает регуляторные риски монополизации закрытой QR-сети.'
+                ],
+                url: 'https://digitalbusiness.kz/2026-07-17/kaspi-kz-podklyuchilsya-k-mezhbankovskoy-sisteme-mobilnih-platezhey/'
+            },
+            'part-global-pay': {
+                badge: 'Партнёрский кластер 3 · Глобальная сеть',
+                title: 'Международный шлюз Alipay+ (55 стран), Apple Pay и Google Pay',
+                summary: 'Трансграничная интеграция, позволяющая использовать приложение Kaspi.kz для оплаты за рубежом без пластиковой карты.',
+                client: 'Оплата покупок в 55 странах и регионах мира (Китай, ОАЭ, Турция, Европа, Юго-Восточная Азия) простым сканированием локального QR-кода Alipay+ из приложения Kaspi.kz.',
+                bank: 'Комиссионный и конверсионный доход на зарубежных поездках казахстанцев + приём оплаты от иностранных туристов с кошельками Alipay+ на терминалах Kaspi в РК.',
+                bullets: [
+                    'Сумма покупки за границей сразу отображается в приложении в валюте страны и в тенге с мгновенным списанием с Kaspi Gold.',
+                    'Для карточных терминалов внутри страны и за рубежом Kaspi Gold также полностью поддерживает токенизацию Apple Pay и Google Pay.',
+                    'Избавляет путешественников от необходимости искать обменники за границей.'
+                ],
+                url: 'https://guide.kaspi.kz/partner/ru/pos/payments/qr/q2163'
+            },
+            'part-retail': {
+                badge: 'Партнёрский кластер 4 · Офлайн-сети',
+                title: 'Федеральный ритейл в рассрочку (Sulpak, Мечта, Magnum, LC Waikiki, Kari, Europharma)',
+                summary: 'Более 100 000 торговых точек от крупнейших сетей электроники и fashion до супермаркетов и аптек, подключённых к приёму Kaspi Red+ и акционной рассрочки.',
+                client: 'Привычная покупка техники, одежды, обуви, лекарств и продуктов в рассрочку 0% прямо на кассе любого крупного магазина.',
+                bank: 'Крупнейший канал генерации POS-кредитов и комиссий Kaspi Red+ в офлайн-рознице.',
+                bullets: [
+                    'Электроника и бытовая техника: Sulpak, Мечта Маркет, Evrika и др.',
+                    'Одежда и обувь: LC Waikiki, DeFacto, Kari и тысячи ТРЦ-бутиков.',
+                    'Повседневный спрос и здоровье: Magnum, Small, Europharma и др.'
+                ],
+                url: 'https://kaspi.kz/kaspired'
+            },
+            'part-travel-bills': {
+                badge: 'Партнёрский кластер 5 · Билеты и Услуги',
+                title: '1 500+ авиакомпаний, КТЖ, телеком и ЖКХ-поставщики',
+                summary: 'Прямые шлюзы с глобальными системами бронирования перелётов, национальным ЖД-перевозчиком и тысячами коммунальных/сервисных предприятий.',
+                client: 'Билеты Air Astana, FlyArystan, SCAT, Turkish Airlines, Qatar Airways, FlyDubai, Lufthansa и поезда КТЖ без наценок + оплата Казахтелеком, Beeline, Kcell, Алма-ТВ, BI Group в 1 клик.',
+                bank: 'Комиссия от поставщиков услуг и перевозчиков + продажа дорогих перелётов и туров в кредит.',
+                bullets: [
+                    'Вся маршрутная квитанция, статус рейса, возврат и обмен билета доступны прямо в разделе Kaspi Travel.',
+                    'Поставщики коммунальных и телеком-услуг получают автоматизированный биллинг с минимальной дебиторской задолженностью населения.',
+                    'Создаёт самую полную базу регулярных бытовых платежей в стране.'
+                ],
+                url: 'https://kaspi.kz/kaspitravel'
+            },
+            'part-group-intl': {
+                badge: 'Партнёрский кластер 6 · M&A и Группа',
+                title: 'Активы группы: Hepsiburada (Турция), Kolesa/Krisha, Magnum E-Commerce и Азербайджан',
+                summary: 'Международная и вертикальная экспансия холдинга Kaspi.kz через покупку лидирующих маркетплейсов, банковских лицензий и классифайдов в регионе.',
+                client: 'Единые стандарты быстрой доставки, поиска авто/недвижимости и встроенного кредитования в Казахстане, Турции и Азербайджане.',
+                bank: 'Кратный рост целевого рынка (выход на 85-миллионный рынок Турции) и контроль над вертикалями e-Grocery, авто и недвижимости.',
+                bullets: [
+                    'Турция: приобретение контрольного пакета ведущего маркетплейса Hepsiburada (~86%), запуск кредитного продукта Hepsicredit и покупка банка (Hepsi Bank).',
+                    'Казахстан (e-Grocery и Классифайды): 90,01% в Magnum E-Commerce (дарксторы + пилот сети магазинов у дома Magnum Daily с планом масштабирования до ~300 точек к концу 2027) и контроль в Kolesa Group (Kolesa.kz, Krisha.kz).',
+                    'Азербайджан: владение ключевыми цифровыми классифайдами страны — Turbo.az (авто), Tap.az (товары) и Bina.az (недвижимость).'
+                ],
+                url: 'https://www.stocktitan.net/news/KSPI/kaspi-kz-3q-9m-2026-financial-umfv1gxyd5a9.html'
+            }
+        };
+
+        // Interactive SVG Value-Flow Diagram + Modal Trigger
+        const nodeData = {
+            client: {
+                title: '1. Покупатель (Kaspi.kz Super App):',
+                desc: 'Получает карту, P2P-переводы, оплату услуг, доставку и госуслуги бесплатно; платит процентами только при оформлении кредита.',
+                modalId: 'node-client'
+            },
+            core: {
+                title: '2. Ядро Kaspi (Payments + Marketplace + Fintech):',
+                desc: 'Связывает ежедневные платежи с покупками в Магазине/Travel, AI-помощником Kasper и мгновенным кредитным скорингом.',
+                modalId: 'node-core'
+            },
+            gov: {
+                title: '3. Государство и межбанковский контур:',
+                desc: 'Egov.kz и ЦОН дают ежедневные поводы открывать приложение и регистрировать ИП, а межбанковский QR и Alipay+ расширяют приём оплаты.',
+                modalId: 'node-gov'
+            },
+            b2b: {
+                title: '4. Продавец и Бизнес (Kaspi Pay):',
+                desc: 'Бесплатно открывает счёт и кассу, платит базовый тариф за QR и повышенную комиссию за продажи в рассрочку Red+, Магазине и рекламу.',
+                modalId: 'node-b2b'
+            },
+            group: {
+                title: '5. Дочерние активы и международные рынки:',
+                desc: 'Масштабирование модели через Hepsiburada и Hepsi Bank в Турции, Kolesa/Krisha и Magnum Daily в РК, а также Turbo.az, Tap.az и Bina.az в Азербайджане.',
+                modalId: 'node-group'
+            }
+        };
+
+        let activeNodeKey = 'client';
+        const flowNodes = document.querySelectorAll('.flow-node');
+        const nodeTitle = document.getElementById('nodeTitle');
+        const nodeDesc = document.getElementById('nodeDesc');
+        const openActiveNodeModalBtn = document.getElementById('openActiveNodeModalBtn');
+
+        // Modal Logic & Group Navigation
+        const detailModal = document.getElementById('detailModal');
+        const modalBadge = document.getElementById('modalBadge');
+        const modalCounter = document.getElementById('modalCounter');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSummary = document.getElementById('modalSummary');
+        const modalClientValue = document.getElementById('modalClientValue');
+        const modalBankValue = document.getElementById('modalBankValue');
+        const modalBullets = document.getElementById('modalBullets');
+        const modalSourceLink = document.getElementById('modalSourceLink');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const prevModalBtn = document.getElementById('prevModalBtn');
+        const nextModalBtn = document.getElementById('nextModalBtn');
+
+        const GROUP_LISTS = {
+            model: ['hero-loop', 'hero-bnpl', 'hero-bonus', 'node-client', 'node-core', 'node-gov', 'node-b2b', 'node-group', 'model-platforms', 'model-monetization', 'model-ux-pros', 'model-ux-gaps'],
+            products: ['prod-gold', 'prod-gold-kid', 'prod-transfers', 'prod-bill-payments', 'prod-qr-alaqan', 'prod-red', 'prod-installment', 'prod-purchase-credit', 'prod-cash-credit', 'prod-car-credit', 'prod-deposits', 'prod-shop', 'prod-travel', 'prod-gov-app', 'prod-classifieds', 'prod-kasper-guide', 'b2b-account', 'b2b-pos', 'b2b-kassa', 'b2b-merchant-shop', 'b2b-credit', 'b2b-b2b-supply', 'b2b-ads', 'b2b-verticals'],
+            loyalty: ['b2b-step-free', 'b2b-step-qr', 'b2b-step-smartpos', 'b2b-step-red', 'b2b-step-marketplace', 'bonus-window', 'bonus-merchant', 'bonus-reviews', 'bonus-spend'],
+            campaigns: ['camp-zhuma', 'camp-qr-promo', 'camp-seller-promo', 'camp-birthday', 'flow-qr-payment', 'flow-shop-bnpl'],
+            partners: ['tech-shop-api', 'tech-erp-pos', 'tech-credit-widget', 'tech-remote-pay', 'part-gov', 'part-interbank', 'part-global-pay', 'part-retail', 'part-travel-bills', 'part-group-intl']
+        };
+
+        let currentModalId = null;
+        let currentModalGroup = 'products';
+
+        function openDetailModal(itemId, groupName) {
+            const item = MODAL_DB[itemId];
+            if (!item) return;
+
+            currentModalId = itemId;
+            currentModalGroup = groupName || 'products';
+
+            const groupItems = GROUP_LISTS[currentModalGroup] || [itemId];
+            const idx = groupItems.indexOf(itemId);
+
+            modalBadge.textContent = item.badge;
+            modalCounter.textContent = idx !== -1 ? `${idx + 1} / ${groupItems.length}` : '';
+            modalTitle.textContent = item.title;
+            modalSummary.textContent = item.summary;
+            modalClientValue.textContent = item.client;
+            modalBankValue.textContent = item.bank;
+
+            modalBullets.innerHTML = item.bullets
+                .map(b => `<li class="flex items-start gap-2"><span class="text-[#F14635] font-bold mt-0.5">•</span><span>${b}</span></li>`)
+                .join('');
+
+            modalSourceLink.href = item.url || 'https://kaspi.kz';
+
+            if (!detailModal.open) {
+                detailModal.showModal();
+            }
+        }
+
+        function navigateModal(direction) {
+            const groupItems = GROUP_LISTS[currentModalGroup] || [];
+            if (groupItems.length <= 1) return;
+            const currentIndex = groupItems.indexOf(currentModalId);
+            const nextIndex = (currentIndex + direction + groupItems.length) % groupItems.length;
+            openDetailModal(groupItems[nextIndex], currentModalGroup);
+        }
+
+        prevModalBtn.addEventListener('click', () => navigateModal(-1));
+        nextModalBtn.addEventListener('click', () => navigateModal(1));
+        closeModalBtn.addEventListener('click', () => detailModal.close());
+
+        // Close modal when clicking on backdrop
+        detailModal.addEventListener('click', (e) => {
+            const rect = detailModal.getBoundingClientRect();
+            const clickedInDialog = (
+                rect.top <= e.clientY &&
+                e.clientY <= rect.top + rect.height &&
+                rect.left <= e.clientX &&
+                e.clientX <= rect.left + rect.width
+            );
+            if (!clickedInDialog) {
+                detailModal.close();
+            }
+        });
+
+        // Keyboard left/right navigation when modal is open
+        document.addEventListener('keydown', (e) => {
+            if (!detailModal.open) return;
+            if (e.key === 'ArrowLeft') navigateModal(-1);
+            if (e.key === 'ArrowRight') navigateModal(1);
+        });
+
+        // Attach Click Events to All Interactive Cards
+        document.querySelectorAll('[data-modal-id]').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a')) return;
+                const itemId = card.getAttribute('data-modal-id');
+                const groupName = card.getAttribute('data-modal-group');
+                openDetailModal(itemId, groupName);
+            });
+        });
+
+        // SVG Flow Nodes Click -> Update bar AND open modal
+        flowNodes.forEach(node => {
+            node.addEventListener('click', () => {
+                flowNodes.forEach(n => n.classList.remove('active-node'));
+                node.classList.add('active-node');
+                const key = node.getAttribute('data-node');
+                if (nodeData[key]) {
+                    activeNodeKey = key;
+                    nodeTitle.textContent = nodeData[key].title;
+                    nodeDesc.textContent = nodeData[key].desc;
+                    openDetailModal(nodeData[key].modalId, 'model');
+                }
+            });
+        });
+
+        openActiveNodeModalBtn.addEventListener('click', () => {
+            if (nodeData[activeNodeKey]) {
+                openDetailModal(nodeData[activeNodeKey].modalId, 'model');
+            }
+        });
+
+        // Product Filtering
+        const prodFilterBtns = document.querySelectorAll('.prod-filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        prodFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.getAttribute('data-cat');
+
+                prodFilterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-[#F14635]', 'text-white', 'font-semibold');
+                    b.classList.add('surface-elevated', 'text-secondary', 'font-medium');
+                });
+                btn.classList.add('active', 'bg-[#F14635]', 'text-white', 'font-semibold');
+                btn.classList.remove('surface-elevated', 'text-secondary', 'font-medium');
+
+                productCards.forEach(card => {
+                    if (cat === 'all' || card.getAttribute('data-category') === cat) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

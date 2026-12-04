@@ -1,0 +1,453 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Карта экосистемы Bir</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+<style>
+/* Layout: sticky nav + six stacked sections; every card opens one shared detail dialog. */
+:root {
+  --bg: #F4F6FB; --surface: #FFFFFF; --raised: #EBEFF7; --line: #D9DFEC;
+  --ink: #101629; --muted: #4B556E; --soft: #6B7590;
+  --accent: #1F5BE0; --accent-soft: rgba(31, 91, 224, .10); --on-accent: #FFFFFF;
+  --green: #0B8A5F; --amber: #A86400; --sky: #0A7FA8; --violet: #6D45C9; --rose: #C2364E;
+  --shade: rgba(16, 22, 41, .55);
+  --f-display: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  --f-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A0E1A; --surface: #121829; --raised: #1A2238; --line: #27314B;
+  --ink: #F1F4FB; --muted: #A3AEC7; --soft: #7C88A5;
+  --accent: #6C9BFF; --accent-soft: rgba(108, 155, 255, .14); --on-accent: #0A0E1A;
+  --green: #3DD6A0; --amber: #F2B24A; --sky: #55C8EE; --violet: #B197FF; --rose: #FF8598;
+  --shade: rgba(4, 6, 12, .78); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0A0E1A; --surface: #121829; --raised: #1A2238; --line: #27314B;
+  --ink: #F1F4FB; --muted: #A3AEC7; --soft: #7C88A5;
+  --accent: #6C9BFF; --accent-soft: rgba(108, 155, 255, .14); --on-accent: #0A0E1A;
+  --green: #3DD6A0; --amber: #F2B24A; --sky: #55C8EE; --violet: #B197FF; --rose: #FF8598;
+  --shade: rgba(4, 6, 12, .78); color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.5 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface) }
+a { color: var(--accent) }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.mono { font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase }
+
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; padding-block: 8px }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink) }
+.brand b { font-family: var(--f-display); font-weight: 800; font-size: 14px; letter-spacing: -.01em }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 13px }
+.date { color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 7px }
+nav.top { display: flex; gap: 2px; flex-wrap: wrap }
+nav.top a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 500; padding: 6px 9px; border-radius: 8px }
+nav.top a:hover { background: var(--accent-soft); color: var(--accent) }
+#themeBtn { border: 1px solid var(--line); background: var(--raised); border-radius: 10px; padding: 6px 10px }
+
+main { padding-block: 18px 48px; display: flex; flex-direction: column; gap: 30px }
+.hero { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between }
+.hero h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 0; text-wrap: balance; max-width: 22ch }
+.note { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); background: var(--raised); border-radius: 999px; padding: 4px 10px }
+.note i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none }
+.pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1 1 420px; min-width: 0 }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 12px }
+.sec-head h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 2.4vw, 23px); line-height: 1.2; margin: 2px 0 0; text-wrap: balance }
+.eyebrow { color: var(--accent); font-weight: 600 }
+.hint { color: var(--soft) }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; min-width: 0 }
+.panel h3 { font-family: var(--f-display); font-weight: 700; font-size: 14px; margin: 0 0 12px }
+.grid { display: grid; gap: 12px }
+.g4 { grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)) }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)) }
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px }
+
+.card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; width: 100%; transition: transform .18s, border-color .18s, box-shadow .18s }
+.card.flat { background: var(--raised); border-radius: 12px; padding: 11px 13px }
+.card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 10px 24px -14px var(--accent) }
+.card .row { display: flex; justify-content: space-between; gap: 8px; align-items: center }
+.card .tag { font-weight: 600; color: var(--c, var(--accent)) }
+.card .more { color: var(--soft); white-space: nowrap }
+.card:hover .more { color: var(--accent) }
+.card .name { font-family: var(--f-display); font-weight: 700; font-size: 14px; line-height: 1.25 }
+.card .sub { font-size: 12px; color: var(--muted) }
+.chips { display: flex; flex-wrap: wrap; gap: 5px }
+.chips span { font-size: 11px; color: var(--muted); background: var(--raised); border-radius: 6px; padding: 2px 7px }
+.card.flat .chips span { background: var(--surface) }
+.steps span:nth-child(even) { background: none; color: var(--soft); padding: 2px 0 }
+.filters { display: flex; flex-wrap: wrap; gap: 6px }
+.filters button { border: 1px solid var(--line); background: var(--raised); color: var(--muted); border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 500 }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600 }
+
+.diagram { overflow-x: auto }
+.diagram svg { display: block; width: 100%; min-width: 700px; height: auto; user-select: none }
+.node { cursor: pointer }
+.node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5 }
+.node:hover rect, .node.on rect { stroke: var(--accent); stroke-width: 2.5 }
+.node .k { font: 600 10px var(--f-mono); letter-spacing: .03em }
+.node .t { font: 700 12.5px var(--f-body); fill: var(--ink) }
+.node .d { font: 400 10.5px var(--f-body); fill: var(--muted) }
+.lbl { font: 500 10px var(--f-mono) }
+.nodebar { margin-top: 12px; background: var(--raised); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 12.5px }
+.nodebar p { margin: 0; flex: 1 1 320px; color: var(--muted); min-width: 0 }
+.nodebar b { color: var(--accent) }
+.btn { border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 9px; padding: 6px 11px; font-weight: 600 }
+.btn:hover { background: var(--accent); color: var(--on-accent) }
+
+.src { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; font-size: 12.5px }
+.src ul { margin: 6px 0 0; padding-left: 16px; display: grid; gap: 4px }
+.caveat { margin: 14px 0 0; color: var(--muted); font-size: 12.5px; max-width: 80ch }
+
+dialog { border: 1px solid var(--line); border-radius: 18px; padding: 0; background: var(--surface); color: var(--ink); width: min(680px, calc(100vw - 24px)); max-height: min(86vh, 760px) }
+dialog::backdrop { background: var(--shade) }
+dialog[open] { display: flex; flex-direction: column; animation: pop .2s ease-out }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97) } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none } .card { transition: none } }
+.m-head, .m-foot { padding: 14px 18px; display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap }
+.m-head { border-bottom: 1px solid var(--line) } .m-foot { border-top: 1px solid var(--line); align-items: center }
+.m-head h3 { font-family: var(--f-display); font-weight: 700; font-size: 18px; line-height: 1.25; margin: 6px 0 0; text-wrap: balance }
+.m-body { padding: 16px 18px; overflow-y: auto; display: grid; gap: 14px }
+.m-body p { margin: 4px 0 0 }
+.m-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px }
+.m-two > div { background: var(--raised); border-radius: 12px; padding: 11px 13px }
+.m-body ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px }
+.badge { color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 7px }
+.x { border: 1px solid var(--line); background: var(--raised); border-radius: 9px; width: 32px; height: 32px; flex: none }
+.navbtns { display: flex; gap: 6px }
+.navbtns button { border: 1px solid var(--line); background: var(--raised); border-radius: 9px; padding: 6px 11px; font-size: 12px }
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr) } .pills { grid-template-columns: minmax(0, 1fr) } nav.top { display: none } }
+</style>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top"><span class="logo">Bir</span><span><b>BIR ECOSYSTEM</b> <span class="mono date">12.11.2026</span><br><span style="font-size:11px;color:var(--muted)">Банк · Кошелёк · Маркетплейс · Платформа</span></span></a>
+  <nav class="top" aria-label="Разделы">
+    <a href="#model">1. Модель</a><a href="#products">2. Продукты</a><a href="#bonus">3. Bir Bonus</a><a href="#flows">4. Акции и потоки</a><a href="#integrations">5. API и партнёры</a><a href="#sources">6. Источники</a>
+  </nav>
+  <button id="themeBtn" class="mono" type="button">Тема</button>
+</div></header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div style="min-width:0">
+      <span class="mono note"><i></i>Срез на 12.11.2026 · клик по карточке открывает детали</span>
+      <h1>Bir: как три общих сервиса связывают экосистему</h1>
+    </div>
+    <div class="pills" id="pills"></div>
+  </section>
+
+  <section id="model">
+    <div class="sec-head"><div><span class="mono eyebrow">Раздел 1</span><h2>Архитектура экосистемы и потоки ценности</h2></div><span class="mono hint">Клик по узлу схемы открывает разбор</span></div>
+    <div class="panel" style="margin-bottom:12px">
+      <div class="diagram">
+        <svg viewBox="0 0 960 300" role="img" aria-label="Схема: клиент, платформа Bir, партнёры, мерчанты и инфраструктура">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--accent)"/></marker>
+            <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--green)"/></marker>
+            <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--sky)"/></marker>
+            <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--amber)"/></marker>
+            <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--soft)"/></marker>
+          </defs>
+          <g fill="none" stroke-width="2">
+            <path d="M192 128H346" style="stroke:var(--accent)" marker-end="url(#a1)"/>
+            <path d="M346 172H192" style="stroke:var(--green)" marker-end="url(#a2)"/>
+            <path d="M440 100V53H566" style="stroke:var(--sky)" marker-end="url(#a3)" marker-start="url(#a3)"/>
+            <path d="M440 200V247H566" style="stroke:var(--amber)" marker-end="url(#a4)" marker-start="url(#a4)"/>
+            <path d="M750 53H862V96" style="stroke:var(--sky)" marker-end="url(#a3)"/>
+            <path d="M750 247H862V204" style="stroke:var(--amber)" marker-end="url(#a4)"/>
+            <path d="M532 150H776" style="stroke:var(--soft)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a5)"/>
+          </g>
+          <text class="lbl" x="269" y="118" text-anchor="middle" style="fill:var(--accent)">платежи, % по кредитам</text>
+          <text class="lbl" x="269" y="190" text-anchor="middle" style="fill:var(--green)">бонусы, кредит, сервисы</text>
+          <text class="lbl" x="503" y="43" text-anchor="middle" style="fill:var(--sky)">единый вход, бонусы</text>
+          <text class="lbl" x="503" y="265" text-anchor="middle" style="fill:var(--amber)">API, checkout, QR</text>
+          <text class="lbl" x="812" y="43" text-anchor="middle" style="fill:var(--sky)">карты, эквайринг</text>
+          <text class="lbl" x="812" y="265" text-anchor="middle" style="fill:var(--amber)">расчёты, POS</text>
+          <text class="lbl" x="654" y="142" text-anchor="middle" style="fill:var(--soft)">лицензии и процессинг</text>
+
+          <g class="node on" data-node="client" transform="translate(20,100)" tabindex="0" role="button"><rect width="170" height="100" rx="14"/>
+            <text class="k" x="85" y="28" text-anchor="middle" style="fill:var(--green)">1. КЛИЕНТ (B2C)</text><text class="t" x="85" y="52" text-anchor="middle">5+ млн пользователей</text><text class="d" x="85" y="73" text-anchor="middle">Birbank · m10 · Birmarket</text></g>
+          <g class="node" data-node="core" transform="translate(350,100)" tabindex="0" role="button"><rect width="180" height="100" rx="14" style="stroke:var(--accent);stroke-width:2"/>
+            <text class="k" x="90" y="28" text-anchor="middle" style="fill:var(--accent)">2. ЯДРО: ПЛАТФОРМА BIR</text><text class="t" x="90" y="52" text-anchor="middle">Bir ID · Bir Pay · Bir Bonus</text><text class="d" x="90" y="73" text-anchor="middle">вход · оплата · бонусы</text></g>
+          <g class="node" data-node="partners" transform="translate(570,14)" tabindex="0" role="button"><rect width="180" height="78" rx="14"/>
+            <text class="k" x="90" y="24" text-anchor="middle" style="fill:var(--sky)">3. СОВМЕСТНЫЕ ПРОЕКТЫ</text><text class="t" x="90" y="45" text-anchor="middle">Trendyol · BakıKart · Yango</text><text class="d" x="90" y="63" text-anchor="middle">покупки, транспорт, такси</text></g>
+          <g class="node" data-node="merchants" transform="translate(570,208)" tabindex="0" role="button"><rect width="180" height="78" rx="14"/>
+            <text class="k" x="90" y="24" text-anchor="middle" style="fill:var(--amber)">4. МЕРЧАНТЫ (B2B)</text><text class="t" x="90" y="45" text-anchor="middle">Merchant Portal · QR · POS</text><text class="d" x="90" y="63" text-anchor="middle">бонусная сеть, API-шлюзы</text></g>
+          <g class="node" data-node="infra" transform="translate(780,100)" tabindex="0" role="button"><rect width="165" height="100" rx="14"/>
+            <text class="k" x="82" y="28" text-anchor="middle" style="fill:var(--violet)">5. ИНФРАСТРУКТУРА</text><text class="t" x="82" y="52" text-anchor="middle">Kapital Bank · PashaPay</text><text class="d" x="82" y="73" text-anchor="middle">Visa · MC · UnionPay · Paysend</text></g>
+        </svg>
+      </div>
+      <div class="nodebar"><p><b id="nodeTitle"></b> <span id="nodeDesc"></span></p><button class="btn mono" id="nodeBtn" type="button">Подробнее об узле →</button></div>
+    </div>
+    <div class="grid g4" id="pillars"></div>
+  </section>
+
+  <section id="products">
+    <div class="sec-head"><div><span class="mono eyebrow">Раздел 2</span><h2>Продукты и сервисы экосистемы (13)</h2></div><div class="filters" id="filters"></div></div>
+    <div class="grid g4" id="productGrid"></div>
+  </section>
+
+  <section id="bonus">
+    <div class="sec-head"><div><span class="mono eyebrow">Раздел 3</span><h2>Bir Bonus: как заработать и где потратить</h2></div><span class="mono hint">1 бонус = 1 AZN · 1,7+ млн участников</span></div>
+    <div class="split">
+      <div class="panel"><h3>Пять способов заработать бонусы</h3><div class="grid" id="earn"></div></div>
+      <div class="panel"><h3>Где бонусы списываются</h3><div class="grid" id="burn"></div></div>
+    </div>
+  </section>
+
+  <section id="flows">
+    <div class="sec-head"><div><span class="mono eyebrow">Раздел 4</span><h2>Акции Birbank и ключевые процессные потоки</h2></div><span class="mono hint">Акции взяты с баннеров birbank.az</span></div>
+    <div class="grid g4" id="camps" style="margin-bottom:12px"></div>
+    <div class="grid g2" id="flowGrid"></div>
+  </section>
+
+  <section id="integrations">
+    <div class="sec-head"><div><span class="mono eyebrow">Раздел 5</span><h2>Технические интеграции и партнёрские контуры</h2></div><span class="mono hint">8 API и каналов · 6 партнёрских блоков</span></div>
+    <div class="grid g4" id="tech" style="margin-bottom:12px"></div>
+    <div class="grid g4" id="parts"></div>
+  </section>
+
+  <footer id="sources" class="panel">
+    <span class="mono eyebrow">Раздел 6</span>
+    <h2 style="font-family:var(--f-display);font-size:19px;margin:2px 0 14px">Источники (срез 12 ноября 2026)</h2>
+    <div class="src">
+      <div><span class="mono hint">Bir</span><ul>
+        <li><a href="https://bir.az/" target="_blank" rel="noopener">bir.az</a>, <a href="https://bir.az/az/biz-kimik" target="_blank" rel="noopener">Biz kimik?</a></li>
+        <li><a href="https://bir.az/az/for-investors" target="_blank" rel="noopener">İnvestorlar üçün</a></li>
+        <li><a href="https://bir.az/az/platform" target="_blank" rel="noopener">Bir Platform (B2B)</a>, <a href="https://bir.az/az/yango-casestudy" target="_blank" rel="noopener">кейс Yango</a></li>
+        <li><a href="https://bir.az/az/xeberler" target="_blank" rel="noopener">Новости Bir</a></li>
+      </ul></div>
+      <div><span class="mono hint">Сайты продуктов</span><ul>
+        <li><a href="https://birbank.az/" target="_blank" rel="noopener">birbank.az</a>, <a href="https://birbank.business/" target="_blank" rel="noopener">birbank.business</a></li>
+        <li><a href="https://m10.az/" target="_blank" rel="noopener">m10.az</a>, <a href="https://m10.az/business" target="_blank" rel="noopener">m10 для бизнеса</a></li>
+        <li><a href="https://birmarket.az/" target="_blank" rel="noopener">birmarket.az</a>, <a href="https://birbonus.az/" target="_blank" rel="noopener">birbonus.az</a></li>
+        <li><a href="https://www.kapitalbank.az/" target="_blank" rel="noopener">kapitalbank.az</a></li>
+      </ul></div>
+      <div><span class="mono hint">Документация</span><ul>
+        <li><a href="https://docs.bir.az/birid/sso" target="_blank" rel="noopener">Bir ID SSO</a></li>
+        <li><a href="https://docs.bir.az/birpay/introduction" target="_blank" rel="noopener">Bir Pay Checkout API</a></li>
+        <li><a href="https://docs.bir.az/birbonus/overview" target="_blank" rel="noopener">Birbonus iOS SDK</a></li>
+        <li><a href="https://pg.kapitalbank.az/docs" target="_blank" rel="noopener">Kapital Bank E-commerce API</a></li>
+        <li><a href="https://api.birbank.business/products" target="_blank" rel="noopener">Birbank Biznes API Portal</a></li>
+      </ul></div>
+    </div>
+    <p class="caveat">Цифры аудитории и оборота — заявления самой компании на её сайтах. Блок «Выгода Bir» в карточках — аналитическая оценка, денежные потоки внутри группы публично не раскрыты. Не открывались: правила Bir Bonus, тарифы Birbank и m10, сайты MilliÖn, BakıKart, Birbank Invest.</p>
+  </footer>
+</main>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="m-head"><div style="min-width:0;flex:1"><span class="mono badge" id="mBadge"></span> <span class="mono hint" id="mCount"></span><h3 id="mTitle"></h3></div><button class="x" id="mClose" type="button" aria-label="Закрыть">✕</button></div>
+  <div class="m-body">
+    <div><span class="mono hint">Суть и механика</span><p id="mSum"></p></div>
+    <div class="m-two">
+      <div><span class="mono" style="color:var(--green)">Что получает клиент или партнёр</span><p id="mClient"></p></div>
+      <div><span class="mono" style="color:var(--accent)">Выгода Bir (анализ)</span><p id="mBir"></p></div>
+    </div>
+    <div><span class="mono hint">Условия, детали и ограничения</span><ul id="mList"></ul></div>
+  </div>
+  <div class="m-foot"><div class="navbtns"><button id="mPrev" type="button">← Предыдущая</button><button id="mNext" type="button">Следующая →</button></div><a id="mLink" class="mono" target="_blank" rel="noopener">Источник ↗</a></div>
+</dialog>
+
+<script>
+const U = { bir: 'https://bir.az/', inv: 'https://bir.az/az/for-investors', plat: 'https://bir.az/az/platform', bonus: 'https://birbonus.az/', bb: 'https://birbank.az/', m10: 'https://m10.az/', m10b: 'https://m10.az/business', bm: 'https://birmarket.az/', id: 'https://docs.bir.az/birid/sso', pay: 'https://docs.bir.az/birpay/introduction', sdk: 'https://docs.bir.az/birbonus/requirements-and-key-features', kb: 'https://pg.kapitalbank.az/docs', api: 'https://api.birbank.business/products', pos: 'https://birbank.business/pos-xidmetleri', y25: 'https://bir.az/az/xeberler/bir-ekosistemi-oten-ili-yenilikler-ve-yuksek-performansla-bitirdi', dec: 'https://bir.az/az/xeberler/bir-ekosistemi-oten-ayi-yeniliklerle-basa-vurdu', up: 'https://bir.az/az/xeberler/bir-ve-unionpay-terefdasligi-ile-azerbaycanda-beynelxalq-odenis-imkanlari-genislenir', ps: 'https://bir.az/az/xeberler/bir-ve-paysend-azerbaycanda-real-vaxt-rejiminde-beynelxalq-kocurmeleri-istifadeye-verir', yango: 'https://bir.az/az/yango-casestudy', news: 'https://bir.az/az/xeberler' };
+
+// id: [badge, title, summary, client value, Bir value, bullets, source]
+const DB = {
+'h-id': ['Сервис 1 · Вход', 'Bir ID: один аккаунт на все сервисы', 'Единый способ входа во все продукты экосистемы. Регистрация в одном приложении открывает остальные и даёт управление профилем в одном месте.', 'Не нужно заводить отдельный аккаунт в банке, кошельке, маркетплейсе и у партнёров вроде Yango.', 'Единый профиль клиента во всех продуктах и канал привлечения партнёров, которым нужны проверенные данные.', ['Вход по номеру телефона; в токене логин — это номер.', 'Партнёр получает профиль: ФИО, FIN, номер удостоверения, дату рождения, статус верификации.', 'На bir.az странице Bir ID отведён один абзац, все детали лежат в документации для разработчиков.'], U.id],
+'h-pay': ['Сервис 2 · Оплата', 'Bir Pay: оплата и кредит в одном окне', 'Единая платформа платежей и кредитных решений для клиентов и бизнес-партнёров. Все платёжные средства управляются из одного окна.', 'Кредитный лимит и рассрочка доступны прямо в момент покупки, без похода в банк.', 'Кредит банка выходит на кассу мерчанта, растёт платёжный оборот и кредитный портфель.', ['Bir заявляет рост продаж партнёров на 15–20% за счёт кредита при покупке; подтверждений на сайте нет.', 'Для мерчанта это Checkout API: платёж, статус, возврат.', 'В точках продаж работает Bir Pay QR через приложение Birbank Biznes, без POS-терминала.'], U.pay],
+'h-bonus': ['Сервис 3 · Лояльность', 'Bir Bonus: общий бонусный счёт', 'Программа лояльности экосистемы. Бонусы начисляются за операции в Birbank, m10, Birmarket и у партнёров, баланс общий.', 'Понятный курс 1 бонус = 1 AZN и единый кабинет в трёх приложениях.', 'Клиент, заработавший бонусы в одном продукте, приходит тратить их в другой.', ['Программой пользуются более 1 700 000 клиентов (данные bir.az).', 'В сентябре 2025 года Umico Bonus переименовали в Bir Bonus.', 'Число партнёров расходится: 1500+ на bir.az и 4000 в итогах 2025 года.'], 'https://bir.az/az/bir-bonus'],
+'n-client': ['Узел 1 · B2C', 'Клиент: 5+ млн активных пользователей', 'Физлицо пользуется банком, кошельком, маркетплейсом, транспортом и покупками из Турции под одним аккаунтом.', 'Кредит до 80 000 AZN онлайн, бесплатные переводы внутри m10, бонусы за ежедневные платежи.', 'Частые повседневные операции дают поток клиентов в кредитные продукты и маркетплейс.', ['Bir заявляет 5 000 000+ активных пользователей и около 50% платёжного оборота страны.', 'На странице для партнёров указано уже 6 млн клиентов.', 'Клиент без регистрации по FIN ограничен в m10 суммой 300 AZN в месяц.'], U.inv],
+'n-core': ['Узел 2 · Ядро', 'Платформа Bir: три общих сервиса', 'Bir ID, Bir Pay и Bir Bonus образуют общий слой, через который работают все бренды и внешние партнёры.', 'Один вход, одна оплата и один бонусный баланс во всех продуктах.', 'Сквозные данные о клиенте и перекрёстные продажи между банком, кошельком и торговлей.', ['Каждый сервис открыт партнёрам через публичную документацию docs.bir.az.', 'Подключение идёт через Merchant Portal, новые продукты включаются без повторной интеграции.', 'Bir позиционирует себя как первую полностью интегрированную цифровую экосистему Кавказа.'], 'https://docs.bir.az/'],
+'n-partners': ['Узел 3 · Совместные проекты', 'Trendyol, BakıKart и Yango', 'Три совместных проекта дают экосистеме ежедневные сценарии: покупки из Турции, проезд и такси.', 'Рассрочка в Trendyol, оплата метро и автобусов по QR, такси за бонусы.', 'Частота использования и новые места для списания бонусов.', ['Trendyol Azərbaycan и BakıKart названы совместными предприятиями.', 'В Yango бонусами можно оплатить до 90% поездки.', 'Бесконтактная оплата в метро принимает карты любых банков, не только Kapital Bank.'], U.inv],
+'n-merchants': ['Узел 4 · B2B', 'Мерчанты и партнёры', 'Бизнес подключается к аудитории экосистемы через бонусную сеть, QR, POS и API-шлюзы.', 'Доступ к клиентам экосистемы, готовая платёжная и кредитная инфраструктура.', 'Комиссии эквайринга и платежей, трафик для бонусной программы, данные о покупках.', ['QR-оплата Birbank работает в 40 000 точек, m10 — в 20 000+.', 'Заявленные условия Bir Platform: подключение за 1 день, цена подключения 0.', 'Тарифы эквайринга и комиссии публично не раскрыты.'], U.plat],
+'n-infra': ['Узел 5 · Инфраструктура', 'Kapital Bank, PashaPay и платёжные системы', 'Лицензии и процессинг дают Kapital Bank (банк и эквайринг) и PashaPay (кошелёк m10). Экосистема входит в PASHA Holding.', 'Карты Visa и Mastercard, переводы за рубеж, приём международных карт.', 'Собственные лицензии закрывают банк, электронные деньги и эквайринг внутри группы.', ['Товарный знак «Bir» принадлежит Kapital Bank.', 'm10 — бренд PashaPay, лицензия ЦБ на электронные деньги от 27.06.2024.', 'UnionPay принимается в ~1300 банкоматах Birbank и 1000+ онлайн-точках.'], 'https://bir.az/az/biz-kimik'],
+'m-three': ['Модель · Связность', 'Четыре линии интеграции', 'Продукты связаны по четырём линиям: вход (Bir ID), оплата и кредит (Bir Pay, карты Birbank), бонусы (Bir Bonus) и QR.', 'Переход между банком, кошельком и магазином без новой регистрации и новой карты.', 'Каждый новый продукт сразу получает аудиторию и платёжные инструменты остальных.', ['Сильнее всего интегрированы Birbank и m10.', 'У MilliÖn и Birbank Invest публично описаны только отдельные связи.', 'MilliÖn пополняет m10 наличными, в том числе без регистрации по FIN.'], U.bir],
+'m-money': ['Модель · Доходы', 'На чём зарабатывает экосистема', 'Публично раскрыты только итоговые цифры: EBITDA 300+ млн USD и чистая выручка 700+ млн USD за 2025 год. Разбивка ниже — оценка.', 'Базовые платежи и переводы внутри m10 бесплатны.', 'Проценты по кредитам и рассрочке, комиссии эквайринга, комиссия маркетплейса с продавцов, комиссии партнёров.', ['m10: переводы на банковскую карту — 0,5% до 5000 AZN и 0,3% до 20 000 AZN.', 'Кто оплачивает бонусы (Bir или партнёр), на сайтах не сказано.', 'Денежные потоки между компаниями группы не раскрыты.'], U.inv],
+'m-pros': ['Модель · Сильные стороны', 'Что экосистема даёт клиенту', 'Сайт формулирует три преимущества: объединяет сервисы, упрощает регистрацию и объединяет бонусы.', 'Один аккаунт, бонусы как деньги, кредит без отделения, оплата телефоном в транспорте и магазинах.', 'Удержание клиента внутри группы и рост числа продуктов на клиента.', ['6000+ терминалов MilliÖn переводят наличные в цифровой баланс.', 'Из m10 можно отправить деньги в 140+ стран.', 'В Birbank есть видеозвонок на жестовом языке — первый в банковском секторе страны, по словам Bir.'], U.y25],
+'m-gaps': ['Аудит · 7 пробелов', 'Где экосистема теряет ясность', 'Главный пробел: витрина bir.az не объясняет сквозные сервисы, на которых всё держится. Это аналитическая оценка по открытым страницам.', 'Партнёру трудно оценить интеграцию без звонка менеджеру.', 'Закрытие пробелов сократит срок подключения партнёров и число обращений по бонусам.', ['Страницы Bir ID и Bir Pay — по одному абзацу, без сценариев.', 'Разные цифры на разных страницах: 5 и 6 млн клиентов, 1500+ и 4000 партнёров.', 'Ставки бонусов раскрыты только для m10 (2%), лимиты спрятаны в правилах.', 'Бонус за Birmarket требует промокода, категории Birbank нужно выбирать каждый месяц.', 'SDK Bir Bonus описан только для iOS.', 'Обещания B2B и кейс Yango даны без цифр.', 'У m10 для бизнеса нет публичного API, у bir.az нет русской версии.'], U.plat],
+
+'p-birbank': ['Финансы', 'Birbank', 'Цифровой банк Kapital Bank для физлиц: кредиты, карты, депозиты и ежедневные платежи в одном приложении.', 'Наличный кредит до 80 000 AZN онлайн, карты рассрочки, накопительный счёт с ежедневным доходом.', 'Главный источник процентного дохода и самая большая аудитория экосистемы.', ['4,5+ млн пользователей (данные bir.az).', 'Карты Birbank Star, Birbank Kartı и карта рассрочки на Visa и Mastercard.', 'Депозиты, облигации, счёт Yığım; видеозвонок на жестовом языке.'], U.bb],
+'p-biznes': ['Финансы', 'Birbank Biznes', 'Банк для микро-, малого и среднего бизнеса: счета, кредиты, эквайринг и API в одном приложении.', 'Все финансовые операции бизнеса в одном приложении, приём оплаты по QR без терминала.', 'База мерчантов для эквайринга, бонусной сети и Bir Pay.', ['~122 000 клиентов микро и МСБ, 95% пользуются цифровыми сервисами.', 'POS-терминал, Mobil POS на Android, Bir Pay QR.', 'Открытый API-портал с 12 продуктами.'], 'https://birbank.business/'],
+'p-invest': ['Финансы', 'Birbank Invest', 'Отдельное приложение для инвестиций в мировые рынки.', 'Доступ к 12 000+ акций и ETF.', 'Новый продукт для существующих клиентов банка.', ['Запущено в 2025 году.', 'Условия и комиссии на bir.az не описаны, сайт продукта не открывался.'], U.inv],
+'p-private': ['Финансы', 'Birbank Private', 'Бренд для состоятельных клиентов; показан на странице для инвесторов без описания.', 'Условий на bir.az нет.', 'Удержание клиентов с крупными остатками.', ['На сайтах экосистемы есть только логотип бренда.'], U.inv],
+'p-m10': ['Платежи', 'm10', 'Электронный кошелёк PashaPay: переводы, QR-оплата, коммунальные платежи и кредит.', 'Бесплатные переводы между пользователями m10, 2% бонусами за оплату, переводы в 140+ стран.', 'Ежедневная частота использования и вход в экосистему без банковского счёта.', ['4,5+ млн регистраций, 700 000 пользователей в день, 255 млн переводов за 2025 год.', 'QR-оплата в 20 000+ точках; кредит до 80 000 AZN.', 'Без FIN: баланс и оборот до 300 AZN в месяц, бонусы и переводы недоступны.'], U.m10],
+'p-million': ['Платежи', 'MilliÖn', 'Сеть платёжных терминалов: наличные сразу попадают на цифровой баланс.', 'Пополнение счёта и оплата услуг наличными по всей стране.', 'Мост между наличными и цифровыми продуктами экосистемы.', ['6000+ точек, 220+ млн операций в год.', 'Пополняет m10 даже без регистрации по FIN.'], U.inv],
+'p-birmarket': ['Торговля', 'Birmarket', 'Маркетплейс экосистемы, бывший Umico.', 'Бесплатная доставка заказов от 10 AZN, рассрочка Birbank до 24 месяцев, оплата бонусами.', 'Комиссия с продавцов и место, где кредит банка превращается в покупку.', ['2+ млн установок, 850 000+ клиентов.', 'Оплата через Apple Pay и Google Pay.', 'Бонус начисляется по промокоду или через категорию «Birmarket» в Birbank.'], U.bm],
+'p-trendyol': ['Торговля', 'Trendyol Azərbaycan', 'Совместный проект: товары из Турции с доставкой до двери.', 'Оплата картой Birbank в рассрочку; «купи сейчас, плати потом» — 4 равные части за 2 месяца.', 'Кредитный оборот и ассортимент мировых брендов без собственного склада.', ['Рассрочка оформляется в приложении Birbank.', 'Бонусы начисляются и списываются после привязки профиля Bir Bonus в Trendyol.'], U.y25],
+'p-bakikart': ['Транспорт', 'BakıKart', 'Совместный проект: безналичная оплата метро и автобусов.', 'Оплата проезда по QR из Birbank и m10, покупка билета за бонусы.', 'Ежедневный повод открыть приложение.', ['Бесконтактная оплата картой работает на всех станциях метро и маршрутах автобусов Баку.', 'Принимаются карты любых банков, Apple Pay и Google Pay.', 'Карта Birbank Star даёт 5 бесплатных поездок в месяц.'], U.dec],
+'p-yango': ['Транспорт', 'Yango', 'Партнёр по такси, главный кейс Bir Platform.', 'Вход через Bir ID и оплата бонусами до 90% стоимости поездки.', 'Витрина для продажи платформы другим партнёрам.', ['Бонусный баланс виден прямо в приложении Yango.', 'Результаты кейса описаны словами, без цифр.'], U.yango],
+
+'e-partners': ['Начисление · Партнёры', 'Покупки у партнёров', 'Покажите штрихкод Bir Bonus до оплаты, затем платите QR, картой или наличными.', 'Бонус за покупку при любом способе оплаты.', 'Трафик для мерчантов и данные о покупках вне своих приложений.', ['Штрихкод есть в Birbank, m10 и Birmarket; подходит и пластиковая карта Bir Bonus.', 'Ставка зависит от партнёра.'], U.bonus],
+'e-categories': ['Начисление · Birbank', 'Категории Birbank', 'В начале месяца клиент выбирает бонусные категории в приложении и платит в них.', 'Повышенный бонус в выбранных категориях.', 'Ежемесячное возвращение в приложение и управление расходами по категориям.', ['Выбирать нужно каждый месяц, лучше 1-го числа.', 'Ставки по категориям на открытых страницах не указаны.'], U.bonus],
+'e-m10': ['Начисление · m10', 'Платежи m10', 'Бонус за оплату по QR и за платежи внутри приложения.', '2% бонусами.', 'Стимул платить кошельком вместо наличных.', ['QR-оплата — 2%, платежи внутри приложения — 2%.', 'Нужна регистрация по FIN.'], U.bonus],
+'e-birmarket': ['Начисление · Birmarket', 'Заказы в Birmarket', 'Бонус начисляется по промокоду при оплате или через категорию «Birmarket» в Birbank.', 'Бонус на счёт сразу после завершения заказа.', 'Повторные покупки на маркетплейсе.', ['Без промокода или категории бонус не начислится.', 'Размер бонуса зависит от промокода.'], U.bonus],
+'e-trendyol': ['Начисление · Trendyol', 'Заказы в Trendyol', 'После привязки профиля Bir Bonus в приложении Trendyol бонусы идут за каждый заказ.', 'Бонус за покупки из Турции.', 'Связь внешнего маркетплейса с бонусным счётом экосистемы.', ['Ставка на открытых страницах не указана.'], U.bonus],
+'b-partners': ['Списание · Партнёры', 'У партнёров и по QR', 'Покажите штрихкод и попросите оплату бонусами, либо выберите «Bonusla ödə» при оплате по QR.', 'Бонусы работают как деньги на кассе.', 'Оборот в партнёрской сети.', ['Кнопка «Bonusla ödə» есть в QR-разделе Birbank и m10.'], U.bonus],
+'b-online': ['Списание · Онлайн', 'Birmarket и Trendyol', 'Заказ на маркетплейсах можно оплатить бонусами.', 'Скидка на покупку за счёт накопленных бонусов.', 'Бонусы возвращаются в оборот внутри группы.', ['Доступно в Birmarket и Trendyol.'], U.bonus],
+'b-transport': ['Списание · Транспорт', 'BakıKart и Yango', 'Билет BakıKart за бонусы в Birbank или m10; такси Yango за бонусы.', 'Оплата проезда без денег.', 'Ежедневное использование бонусов.', ['В Yango — до 90% стоимости поездки.'], U.dec],
+'b-daily': ['Списание · Ежедневное', 'Связь и коммунальные услуги', 'Бонусами можно пополнить мобильный номер и оплатить коммунальные платежи.', 'Бонусы закрывают обязательные расходы.', 'Клиент видит ценность бонуса каждый месяц.', ['Лимиты и срок жизни бонусов описаны в правилах, которые не открывались.'], U.bonus],
+
+'c-taksit': ['Акция · Ноябрь 2026', 'Birbank Taksit: +5% бонусов', 'Дополнительные 5% бонусами за покупки по карте рассрочки в ноябре.', 'Больше бонусов за покупки в рассрочку.', 'Рост оборота по карте рассрочки.', ['Нужна регистрация в акции на сайте банка.', 'Условия взяты с баннера, полные правила не открывались.'], U.bb],
+'c-lottery': ['Акция · 08.10.2026 – 08.01.2027', 'Лотерея «Yığ və qazan»', 'Клиент выполняет задания со счётом Yığım, копит шансы и участвует в розыгрыше денежных призов.', 'Шанс на приз за накопления.', 'Привлечение средств на накопительные счета.', ['Условия взяты с баннера birbank.az.'], U.bb],
+'c-military': ['Акция · До 30.11.2026', 'Кредит для военнослужащих', 'Кредит со скидкой до 5% для военнослужащих.', 'Сниженная ставка по кредиту.', 'Привлечение отдельного сегмента заёмщиков.', ['Действует до 30 ноября; условия взяты с баннера.'], U.bb],
+'c-star': ['Постоянно', 'Birbank Star: 5 поездок в подарок', 'Каждый календарный месяц держатель карты получает 5 бесплатных поездок в метро или автобусе.', 'Бесплатный проезд каждый месяц.', 'Ежедневное использование карты и связь банка с транспортом.', ['Условия взяты с баннера birbank.az.'], U.bb],
+'f-qr': ['Поток 1 · Точка продаж', 'Оплата по QR с бонусами', 'Клиент платит в магазине через Birbank или m10 и решает, списать ли бонусы. Порядок шагов внутри системы — предположение.', 'Оплата телефоном и бонусы на той же кассе.', 'Платёж остаётся внутри экосистемы, без внешней карточной сети.', ['1. Клиент показывает штрихкод Bir Bonus кассиру.', '2. Открывает QR-раздел в Birbank или m10 и сканирует код.', '3. Выбирает оплату деньгами или «Bonusla ödə».', '4. Система проверяет баланс и проводит платёж.', '5. Бонус за покупку начисляется на общий счёт.'], U.bonus],
+'f-partner': ['Поток 2 · B2B', 'Подключение партнёра к Bir Platform', 'Три шага с сайта Bir Platform: вход, заявка, интеграция через Merchant Portal.', 'Заявлено: 1 день на подключение, цена 0.', 'Быстрый рост партнёрской сети.', ['1. Партнёр нажимает «Bir ID ilə daxil ol».', '2. Заполняет заявку о компании, команда Bir связывается.', '3. В Merchant Portal включает нужные продукты.', '4. Интегрирует API в тестовой среде и переходит в production.'], U.plat],
+'f-ecom': ['Поток 3 · Онлайн', 'Оплата картой через Kapital Bank E-commerce', 'Мерчант создаёт заказ, покупатель платит на странице банка, мерчант проверяет статус.', 'Оплата картой с 3-D Secure на стороне банка.', 'Комиссия эквайринга.', ['1. Сервер мерчанта создаёт заказ: POST /order.', '2. Покупатель переходит на платёжную страницу банка.', '3. Банк возвращает его на сайт мерчанта со статусом.', '4. Мерчант подтверждает статус запросом GET /order/{id}.', 'Статус в callback может быть временным, поэтому шаг 4 обязателен.'], U.kb],
+'f-sso': ['Поток 4 · Вход', 'Вход через Bir ID у партнёра', 'Стандартный OpenID Connect: код авторизации меняется на токены, по токену партнёр получает профиль.', 'Вход без новой регистрации.', 'Партнёр получает проверенного клиента, Bir — ещё одну точку присутствия.', ['1. Партнёр открывает страницу SSO с client_id и code_challenge.', '2. Клиент входит по номеру телефона.', '3. Партнёр получает code и меняет его на access и refresh токены.', '4. По токену запрашивает профиль userinfo.'], U.id],
+
+'t-birid': ['API · Bir ID', 'Bir ID: SSO и SDK', 'Авторизация по OpenID Connect, Authorization Code Flow с PKCE (S256).', 'Вход клиента без регистрации и проверенные данные профиля.', 'Стандарт входа для всей партнёрской сети.', ['Эндпоинты: token, userinfo, logout, история объединённых аккаунтов.', 'SDK для iOS и Android.', 'Среды: test и pre для партнёров экосистемы, dmz для внешних, production.'], U.id],
+'t-birpay': ['API · Bir Pay', 'Bir Pay: Checkout Merchant API 1.4', 'REST API для приёма оплаты: создание платежа, статус, возврат.', 'Единый checkout с оплатой через Birbank и картой.', 'Платёжный оборот через собственный шлюз.', ['POST /v1/payments и /v1/refunds, заголовок X-Idempotency-Key.', 'Сценарии Web2App, App2App и оплата картой.', 'Webhook payment_succeeded и payment_canceled с подписью HMAC-SHA256.'], U.pay],
+'t-bonus-sdk': ['SDK · Bir Bonus', 'Birbonus iOS SDK', 'Готовый бонусный кабинет, который встраивается в приложение партнёра.', 'Экраны кабинета, выгод, BravoClub и подписки без собственной разработки.', 'Бонусная программа появляется в чужих приложениях.', ['iOS 15.2+, Swift 5, Xcode 16.', 'Проверка доступности, публичный баланс и номер карты, deep links.', 'Языки AZ, EN, RU. Версия для Android не описана.'], U.sdk],
+'t-kb-ecom': ['API · Kapital Bank', 'E-commerce: карточный эквайринг', 'REST API с BasicAuth для приёма карт Visa и Mastercard на сайте и в приложении.', 'Оплата, предавторизация, сохранённая карта, рассрочка, выплата на карту.', 'Комиссия эквайринга; тарифы публично не раскрыты.', ['Рассрочка: число месяцев в описании заказа, например TAKSIT=6.', 'Возврат и отмена, полные и частичные.', 'Google Pay включается через куратора; Apple Pay в документации не упомянут.'], U.kb],
+'t-b2b-api': ['API · Birbank Biznes', 'B2B API: 12 банковских продуктов', 'Открытый портал для интеграции учётной системы или ERP с банком.', 'Переводы, выписки и зарплатные зачисления прямо из своей системы.', 'Привязка корпоративного клиента к банку.', ['Счета, карты, переводы в AZN и валюте, обмен валюты, заказ карт.', 'Выписки по POS и e-commerce.', 'Платформа обновлена: на новую версию нужно перейти до 15 декабря.'], U.api],
+'t-m10-biz': ['По заявке · m10', 'm10 для бизнеса', 'Четыре решения PashaPay: прямая интеграция QR, POS, e-com и выплаты.', 'Приём оплаты с кошелька, кэшбэк покупателям, маркетинговая поддержка.', 'Мерчанты для кошелька и оборот m10.', ['e-com и Payout работают по API, но документации в открытом доступе нет.', 'POS завязан на терминалы PASHA Bank.', 'Заявлено 25 000+ партнёров; микрокредит для бизнеса до 100 000 AZN.'], U.m10b],
+'t-pos': ['Канал · Точка продаж', 'POS, Mobil POS и Bir Pay QR', 'Три способа принять оплату в точке продаж от Birbank Biznes.', 'Выбор между терминалом, телефоном на Android и QR-кодом.', 'Офлайн-эквайринг и расширение QR-сети.', ['Mobil POS принимает бесконтактные карты на Android-устройстве.', 'Bir Pay QR работает через приложение Birbank Biznes без терминала.', 'Подключение по заявке на сайте.'], U.pos],
+'t-portal': ['Кабинет · Bir Platform', 'Merchant Portal', 'Единая панель партнёра: операции, поведение клиентов и управление продуктами экосистемы.', 'Отчёты в реальном времени, продукты включаются и выключаются самостоятельно.', 'Самообслуживание партнёров вместо ручного сопровождения.', ['Новые продукты добавляются без повторной интеграции.', 'Заявлена доступность 100%; публичного SLA нет.'], U.plat],
+'r-jv': ['Партнёры · Совместные предприятия', 'Trendyol Azərbaycan и BakıKart', 'Стратегические партнёрства, которые Bir называет совместными предприятиями.', 'Покупки из Турции в рассрочку и безналичный проезд.', 'Ежедневные сценарии и платёжный оборот.', ['Оба проекта связаны с Birbank, m10 и Bir Bonus.'], U.y25],
+'r-yango': ['Партнёры · Суперприложение', 'Yango', 'Такси, встроенное в экосистему через Bir ID и Bir Bonus.', 'Быстрый вход и оплата бонусами.', 'Кейс для продажи платформы.', ['Заявленные результаты: новые клиенты, рост частоты поездок, привычка.', 'Цифр в кейсе нет.'], U.yango],
+'r-schemes': ['Партнёры · Платёжные системы', 'Visa, Mastercard, UnionPay', 'Карты Birbank выпускаются на Visa и Mastercard; с июля 2026 года принимаются карты UnionPay.', 'Туристы платят привычной картой, клиенты — картой Birbank по всему миру.', 'Эквайринг международных карт.', ['UnionPay: ~1300 банкоматов и 1000+ онлайн-точек, POS — следующий этап.', 'В 2025 году объявлено стратегическое сотрудничество PashaPay и Mastercard.'], U.up],
+'r-paysend': ['Партнёры · Переводы', 'Paysend', 'Мгновенные международные переводы из приложения m10.', 'Перевод в 140+ стран с телефона.', 'Новый сценарий для кошелька.', ['Запущено в июне 2026 года.', 'Нужна регистрация по FIN.'], U.ps],
+'r-wallets': ['Партнёры · Кошельки', 'Apple Pay и Google Pay', 'Оплата без ввода карты в Birmarket и в общественном транспорте.', 'Быстрая оплата одним касанием.', 'Выше конверсия оплаты.', ['В Kapital Bank E-commerce API описан только Google Pay.'], U.dec],
+'r-edu': ['Партнёры · Образование и город', 'Университет Хазар, Spark, Ичеришехер', 'Партнёрства с университетом, студенческая программа инноваций и меморандум о цифровизации Старого города.', 'Программы для студентов и цифровые сервисы в городе.', 'Наём и репутация.', ['Взято из заголовков новостей, сами статьи не открывались.'], U.news]
+};
+
+const GROUPS = {
+  model: ['h-id', 'h-pay', 'h-bonus', 'n-client', 'n-core', 'n-partners', 'n-merchants', 'n-infra', 'm-three', 'm-money', 'm-pros', 'm-gaps'],
+  products: ['p-birbank', 'p-biznes', 'p-invest', 'p-private', 'p-m10', 'p-million', 'p-birmarket', 'p-trendyol', 'p-bakikart', 'p-yango', 'h-id', 'h-pay', 'h-bonus'],
+  bonus: ['e-partners', 'e-categories', 'e-m10', 'e-birmarket', 'e-trendyol', 'b-partners', 'b-online', 'b-transport', 'b-daily'],
+  flows: ['c-taksit', 'c-lottery', 'c-military', 'c-star', 'f-qr', 'f-partner', 'f-ecom', 'f-sso'],
+  integrations: ['t-birid', 't-birpay', 't-bonus-sdk', 't-kb-ecom', 't-b2b-api', 't-m10-biz', 't-pos', 't-portal', 'r-jv', 'r-yango', 'r-schemes', 'r-paysend', 'r-wallets', 'r-edu']
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// card: [id, group, tag, name, sub, chips, color, category]
+function card(c, flat, steps) {
+  const [id, group, tag, name, sub, chips, color, cat] = c;
+  return `<button type="button" class="card${flat ? ' flat' : ''}" data-id="${id}" data-group="${group}"${cat ? ` data-cat="${cat}"` : ''} style="--c:var(--${color || 'accent'})">
+    <span class="row"><span class="mono tag">${esc(tag)}</span><span class="mono more">Детали →</span></span>
+    <span class="name">${esc(name)}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}
+    ${chips ? `<span class="chips${steps ? ' steps' : ''}">${chips.map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</button>`;
+}
+const fill = (el, list, flat, steps) => { $(el).innerHTML = list.map(c => card(c, flat, steps)).join(''); };
+
+fill('pills', [
+  ['h-id', 'model', 'Вход', 'Bir ID', 'один аккаунт на всё', null, 'sky'],
+  ['h-pay', 'model', 'Оплата', 'Bir Pay', 'кредит на кассе', null, 'amber'],
+  ['h-bonus', 'model', 'Лояльность', 'Bir Bonus', '1 бонус = 1 AZN', null, 'green']], true);
+fill('pillars', [
+  ['m-three', 'model', '4 линии связи', 'Как продукты связаны', null, ['Вход', 'Оплата и кредит', 'Бонусы', 'QR'], 'accent'],
+  ['m-money', 'model', 'Кто за что платит', 'Источники дохода', null, ['% по кредитам', 'Эквайринг', 'Комиссия продавцов', 'EBITDA 300+ млн USD'], 'green'],
+  ['m-pros', 'model', 'Преимущества', 'Что получает клиент', null, ['Один аккаунт', 'Кредит без отделения', 'QR в 40 000 точек', '140+ стран'], 'sky'],
+  ['m-gaps', 'model', 'Аудит: 7 пробелов', 'Где теряется ясность', null, ['Нет описания Bir ID', 'Разные цифры', 'Ставки бонусов скрыты', 'SDK только iOS'], 'amber']]);
+
+const PRODUCTS = [
+  ['p-birbank', 'products', 'Финансы', 'Birbank', 'Цифровой банк для физлиц', ['4,5+ млн', 'Кредит до 80 000 AZN', 'Карты и депозиты'], 'accent', 'fin'],
+  ['p-biznes', 'products', 'Финансы', 'Birbank Biznes', 'Банк для МСБ', ['~122 000 клиентов', 'POS и QR', 'B2B API'], 'accent', 'fin'],
+  ['p-invest', 'products', 'Финансы', 'Birbank Invest', 'Инвестиции в мировые рынки', ['12 000+ акций и ETF'], 'accent', 'fin'],
+  ['p-private', 'products', 'Финансы', 'Birbank Private', 'Для состоятельных клиентов', ['Условий на сайте нет'], 'accent', 'fin'],
+  ['p-m10', 'products', 'Платежи', 'm10', 'Электронный кошелёк', ['700 000 в день', 'QR 20 000+ точек', '2% бонусами'], 'amber', 'pay'],
+  ['p-million', 'products', 'Платежи', 'MilliÖn', 'Платёжные терминалы', ['6000+ точек', '220+ млн операций'], 'amber', 'pay'],
+  ['p-birmarket', 'products', 'Торговля', 'Birmarket', 'Маркетплейс', ['850 000+ клиентов', 'Рассрочка 24 мес', 'Доставка от 10 AZN'], 'rose', 'shop'],
+  ['p-trendyol', 'products', 'Торговля', 'Trendyol Azərbaycan', 'Товары из Турции', ['BNPL: 4 части за 2 мес', 'Бонусы'], 'rose', 'shop'],
+  ['p-bakikart', 'products', 'Транспорт', 'BakıKart', 'Метро и автобусы', ['QR из Birbank и m10', 'Билет за бонусы'], 'sky', 'move'],
+  ['p-yango', 'products', 'Транспорт', 'Yango', 'Такси', ['Вход через Bir ID', 'До 90% бонусами'], 'sky', 'move'],
+  ['h-id', 'products', 'Платформа', 'Bir ID', 'Единый вход', ['OpenID Connect', 'SDK iOS и Android'], 'violet', 'plat'],
+  ['h-pay', 'products', 'Платформа', 'Bir Pay', 'Оплата и кредит', ['Checkout API', 'Bir Pay QR'], 'violet', 'plat'],
+  ['h-bonus', 'products', 'Платформа', 'Bir Bonus', 'Программа лояльности', ['1,7+ млн участников', 'Общий баланс'], 'violet', 'plat']];
+fill('productGrid', PRODUCTS);
+const CATS = [['all', 'Все'], ['fin', 'Финансы'], ['pay', 'Платежи'], ['shop', 'Торговля'], ['move', 'Транспорт'], ['plat', 'Платформа']];
+$('filters').innerHTML = CATS.map(([k, n], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${n} (${k === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p[7] === k).length})</button>`).join('');
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#productGrid .card').forEach(c => { c.hidden = b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f; });
+});
+
+fill('earn', [
+  ['e-partners', 'bonus', 'Партнёры', 'Покупки у партнёров', 'Показать штрихкод до оплаты', ['Ставка зависит от партнёра'], 'green'],
+  ['e-categories', 'bonus', 'Birbank', 'Категории месяца', 'Выбрать в приложении 1-го числа', ['Ставка зависит от категории'], 'green'],
+  ['e-m10', 'bonus', 'm10', 'Платежи кошельком', 'QR и платежи внутри приложения', ['2%'], 'green'],
+  ['e-birmarket', 'bonus', 'Birmarket', 'Заказы на маркетплейсе', 'Промокод или категория в Birbank', ['Зависит от промокода'], 'green'],
+  ['e-trendyol', 'bonus', 'Trendyol', 'Заказы из Турции', 'Привязать профиль Bir Bonus', ['Ставка не указана'], 'green']], true);
+fill('burn', [
+  ['b-partners', 'bonus', 'Партнёры и QR', 'На кассе', '«Bonusla ödə» в Birbank и m10', null, 'accent'],
+  ['b-online', 'bonus', 'Онлайн', 'Birmarket и Trendyol', 'Оплата заказа бонусами', null, 'accent'],
+  ['b-transport', 'bonus', 'Транспорт', 'BakıKart и Yango', 'Билет и такси, до 90% поездки', null, 'accent'],
+  ['b-daily', 'bonus', 'Ежедневное', 'Связь и коммунальные', 'Пополнение номера и счета', null, 'accent']], true);
+fill('camps', [
+  ['c-taksit', 'flows', 'Ноябрь 2026', 'Taksit: +5% бонусов', 'По карте рассрочки, с регистрацией', null, 'rose'],
+  ['c-lottery', 'flows', 'До 08.01.2027', 'Лотерея «Yığ və qazan»', 'Задания со счётом Yığım', null, 'rose'],
+  ['c-military', 'flows', 'До 30.11.2026', 'Кредит для военных', 'Скидка до 5%', null, 'rose'],
+  ['c-star', 'flows', 'Постоянно', 'Birbank Star', '5 бесплатных поездок в месяц', null, 'rose']]);
+fill('flowGrid', [
+  ['f-qr', 'flows', 'Поток 1 · Точка продаж', 'Оплата по QR с бонусами', null, ['Штрихкод', '→', 'Скан QR', '→', 'Деньги или бонусы?', '→', 'Платёж', '→', 'Начисление'], 'amber'],
+  ['f-partner', 'flows', 'Поток 2 · B2B', 'Подключение партнёра', null, ['Вход по Bir ID', '→', 'Заявка', '→', 'Merchant Portal', '→', 'Тест API', '→', 'Production'], 'sky'],
+  ['f-ecom', 'flows', 'Поток 3 · Онлайн', 'Оплата картой через Kapital Bank', null, ['POST /order', '→', 'Страница банка', '→', '3-D Secure', '→', 'Callback', '→', 'GET /order'], 'accent'],
+  ['f-sso', 'flows', 'Поток 4 · Вход', 'Bir ID у партнёра', null, ['SSO-страница', '→', 'Вход по номеру', '→', 'Code', '→', 'Токены', '→', 'Профиль'], 'violet']], false, true);
+fill('tech', [
+  ['t-birid', 'integrations', 'API · Bir ID', 'SSO и SDK', null, ['OpenID Connect', 'PKCE', 'iOS и Android'], 'violet'],
+  ['t-birpay', 'integrations', 'API · Bir Pay', 'Checkout Merchant API', null, ['REST', 'Webhook', 'Refund'], 'violet'],
+  ['t-bonus-sdk', 'integrations', 'SDK · Bir Bonus', 'Бонусный кабинет', null, ['iOS 15.2+', 'Deep links', 'AZ, EN, RU'], 'violet'],
+  ['t-kb-ecom', 'integrations', 'API · Kapital Bank', 'Карточный эквайринг', null, ['BasicAuth', 'Рассрочка', 'Google Pay'], 'accent'],
+  ['t-b2b-api', 'integrations', 'API · Birbank Biznes', 'B2B API', null, ['12 продуктов', 'Переводы', 'Выписки'], 'accent'],
+  ['t-m10-biz', 'integrations', 'По заявке · m10', 'm10 для бизнеса', null, ['QR', 'e-com', 'Payout'], 'amber'],
+  ['t-pos', 'integrations', 'Канал · Офлайн', 'POS и Bir Pay QR', null, ['POS-терминал', 'Mobil POS', 'QR'], 'amber'],
+  ['t-portal', 'integrations', 'Кабинет', 'Merchant Portal', null, ['Отчёты', 'Вкл/выкл продуктов'], 'sky']]);
+fill('parts', [
+  ['r-jv', 'integrations', 'Совместные предприятия', 'Trendyol и BakıKart', null, ['Рассрочка', 'Проезд по QR'], 'green'],
+  ['r-yango', 'integrations', 'Суперприложение', 'Yango', null, ['Bir ID', 'Бонусы до 90%'], 'green'],
+  ['r-schemes', 'integrations', 'Платёжные системы', 'Visa, Mastercard, UnionPay', null, ['~1300 банкоматов', '1000+ онлайн-точек'], 'green'],
+  ['r-paysend', 'integrations', 'Переводы', 'Paysend', null, ['140+ стран', 'Из m10'], 'green'],
+  ['r-wallets', 'integrations', 'Кошельки', 'Apple Pay и Google Pay', null, ['Birmarket', 'Транспорт'], 'green'],
+  ['r-edu', 'integrations', 'Образование и город', 'Хазар, Spark, Ичеришехер', null, ['Студенты', 'Старый город'], 'green']]);
+
+// Modal
+const modal = $('modal'); let cur = null, grp = 'model';
+function openItem(id, group) {
+  const d = DB[id]; if (!d) return;
+  cur = id; grp = group || grp;
+  const list = GROUPS[grp] || [id], i = list.indexOf(id);
+  $('mBadge').textContent = d[0]; $('mCount').textContent = i < 0 ? '' : `${i + 1} / ${list.length}`;
+  $('mTitle').textContent = d[1]; $('mSum').textContent = d[2]; $('mClient').textContent = d[3]; $('mBir').textContent = d[4];
+  $('mList').innerHTML = d[5].map(b => `<li>${esc(b)}</li>`).join(''); $('mLink').href = d[6];
+  if (!modal.open) modal.showModal();
+}
+function step(n) { const l = GROUPS[grp] || []; if (l.length < 2) return; openItem(l[(l.indexOf(cur) + n + l.length) % l.length], grp); }
+document.addEventListener('click', e => { const c = e.target.closest('.card[data-id]'); if (c) openItem(c.dataset.id, c.dataset.group); });
+$('mPrev').onclick = () => step(-1); $('mNext').onclick = () => step(1); $('mClose').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+document.addEventListener('keydown', e => { if (!modal.open) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
+// Diagram nodes
+const NODES = {
+  client: ['1. Клиент:', 'пользуется банком, кошельком и маркетплейсом под одним аккаунтом; платит процентами по кредиту и комиссиями за отдельные переводы.', 'n-client'],
+  core: ['2. Платформа Bir:', 'Bir ID, Bir Pay и Bir Bonus дают всем продуктам общий вход, оплату и бонусный счёт.', 'n-core'],
+  partners: ['3. Совместные проекты:', 'Trendyol, BakıKart и Yango добавляют ежедневные сценарии и места для списания бонусов.', 'n-partners'],
+  merchants: ['4. Мерчанты:', 'подключаются через Merchant Portal, QR, POS и API; получают аудиторию и кредит на кассе.', 'n-merchants'],
+  infra: ['5. Инфраструктура:', 'Kapital Bank и PashaPay дают лицензии и процессинг, платёжные системы — карты и переводы.', 'n-infra']
+};
+let active = 'client';
+function pick(k, open) {
+  active = k; document.querySelectorAll('.node').forEach(n => n.classList.toggle('on', n.dataset.node === k));
+  $('nodeTitle').textContent = NODES[k][0]; $('nodeDesc').textContent = NODES[k][1];
+  if (open) openItem(NODES[k][2], 'model');
+}
+document.querySelectorAll('.node').forEach(n => {
+  n.addEventListener('click', () => pick(n.dataset.node, true));
+  n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n.dataset.node, true); } });
+});
+$('nodeBtn').onclick = () => openItem(NODES[active][2], 'model');
+pick('client', false);
+
+// Theme toggle: follows the viewer's theme until pressed
+$('themeBtn').onclick = () => {
+  const r = document.documentElement, set = r.getAttribute('data-theme');
+  const dark = set ? set === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.setAttribute('data-theme', dark ? 'light' : 'dark');
+};
+</script>
+
+</body></html>

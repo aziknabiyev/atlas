@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPAY: Анализ экосистемы и интеграций — BA Workspace</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff1f4',
+                            100: '#ffe4ea',
+                            500: '#ff003c',
+                            600: '#e60036',
+                            700: '#c2002e',
+                            900: '#9e0026',
+                        },
+                        dark: {
+                            bg: '#0b0f17',
+                            card: '#131c2e',
+                            border: '#1e293b',
+                            muted: '#94a3b8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f17; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        .glass-panel {
+            background: rgba(19, 28, 46, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(30, 41, 59, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-dark-border px-4 lg:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-rose-700 flex items-center justify-center shadow-lg shadow-brand-500/20 text-white font-bold text-lg">
+                    MP
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-base tracking-tight text-white">MPAY Ecosystem & Integrations</span>
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-500 border border-brand-500/20 font-medium">BA Review</span>
+                    </div>
+                    <p class="text-xs text-dark-muted">Лицензия ЦБ Азербайджана EPT-006 · Ноябрь 2026</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+                <a href="#overview" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition whitespace-nowrap active-nav">Обзор</a>
+                <a href="#architecture" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition whitespace-nowrap">Архитектура</a>
+                <a href="#products" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition whitespace-nowrap">Продукты</a>
+                <a href="#integrations" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition whitespace-nowrap">Интеграции</a>
+                <a href="#gaps" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition whitespace-nowrap">Риски и Пробелы</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 lg:px-8 py-8 space-y-12">
+
+        <!-- SECTION 1: EXECUTIVE SUMMARY & METRIC CARDS -->
+        <section id="overview" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-dark-border pb-4">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-brand-500"></i> Резюме экосистемы и ключевые метрики
+                    </h1>
+                    <p class="text-sm text-dark-muted mt-1">
+                        Комплексный анализ слияния MPAY и eManat (август 2026), объединивших кошелёк, 3000+ терминалов и B2B решения вокруг единого платёжного баланса.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+                        <i class="fa-solid fa-shield-halved"></i> Лицензия EPT-006
+                    </span>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Card 1 -->
+                <div class="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-brand-500/50 transition">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 group-hover:text-brand-500/40 transition text-3xl">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <div class="text-xs font-medium text-dark-muted uppercase tracking-wider">Сеть eManat</div>
+                    <div class="text-3xl font-extrabold text-white mt-2">3 000+</div>
+                    <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                        <span class="font-semibold">1000+</span> услуг в терминалах
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-brand-500/50 transition">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 group-hover:text-brand-500/40 transition text-3xl">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="text-xs font-medium text-dark-muted uppercase tracking-wider">Приложение MPAY</div>
+                    <div class="text-3xl font-extrabold text-white mt-2">550+</div>
+                    <div class="text-xs text-brand-400 mt-2 flex items-center gap-1">
+                        Цифровой кошелек & Баланс
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-brand-500/50 transition">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 group-hover:text-brand-500/40 transition text-3xl">
+                        <i class="fa-solid fa-hand-holding-hand"></i>
+                    </div>
+                    <div class="text-xs font-medium text-dark-muted uppercase tracking-wider">PalmPay (Биометрия вен)</div>
+                    <div class="text-3xl font-extrabold text-white mt-2">15+</div>
+                    <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                        <span>Точек (Bolmart, Araz, Bazarstore)</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-brand-500/50 transition">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 group-hover:text-brand-500/40 transition text-3xl">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div class="text-xs font-medium text-dark-muted uppercase tracking-wider">Интеграции банков</div>
+                    <div class="text-3xl font-extrabold text-white mt-2">10+</div>
+                    <div class="text-xs text-slate-300 mt-2 flex items-center gap-1">
+                        Birbank, ABB, Leobank и др.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Executive Summary Card Content -->
+            <div class="glass-panel p-6 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-2 md:col-span-2">
+                    <h3 class="text-lg font-semibold text-white">Стратегический срез бизнеса</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        После присоединения <strong>«Modenis» MMC (eManat)</strong> в августе 2026 года, MPAY сформировал мощный гибридный финтех-мост между наличным оборотом (3000+ терминалов) и цифровым кошельком. Платформа охватывает коммунальные платежи с NFC-пополнением счётчиков, биометрический эквайринг (PalmPay), а также предлагает специализированный софт для банков и МФО (AML-платформа <strong>Amalpy</strong> и аналитическая панель <strong>MPAY Business</strong>).
+                    </p>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-3">
+                    <div class="text-xs font-semibold text-brand-400 uppercase tracking-wider">Главные вызовы для партнёров</div>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5"></i>
+                            <span>Отсутствие публичного API и документации для мерчантов (все входы через заявки).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5"></i>
+                            <span>Дробление брендов (MPAY / eManat) и расхождение метрик услуг (550+ vs 1000+).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE ECOSYSTEM ARCHITECTURE -->
+        <section id="architecture" class="space-y-6 scroll-mt-24">
+            <div class="border-b border-dark-border pb-4">
+                <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <i class="fa-solid fa-sitemap text-brand-500"></i> Архитектура экосистемы (5 слоев)
+                </h2>
+                <p class="text-sm text-dark-muted mt-1">
+                    Интерактивная схема взаимодействия уровней экосистемы MPAY. Кликните по любому слою для детального разбора потоков данных и компонентов.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Layers List / Selector -->
+                <div class="space-y-3 lg:col-span-1">
+                    <div onclick="selectLayer(1)" id="layer-btn-1" class="cursor-pointer glass-panel p-4 rounded-xl border-l-4 border-l-brand-500 bg-slate-800/80 transition hover:bg-slate-800">
+                        <div class="text-xs text-brand-400 font-semibold uppercase">Слой 1</div>
+                        <div class="text-base font-bold text-white mt-0.5">Идентификация & Профиль</div>
+                        <p class="text-xs text-dark-muted mt-1">SİMA İmza, mygov, OTP по телефону, биометрия вен.</p>
+                    </div>
+
+                    <div onclick="selectLayer(2)" id="layer-btn-2" class="cursor-pointer glass-panel p-4 rounded-xl border-l-4 border-l-slate-700 transition hover:bg-slate-800">
+                        <div class="text-xs text-slate-400 font-semibold uppercase">Слой 2</div>
+                        <div class="text-base font-bold text-white mt-0.5">Платёжный слой (Баланс MPAY)</div>
+                        <p class="text-xs text-dark-muted mt-1">Единый баланс кошелька, мгновенные уведомления о платежах.</p>
+                    </div>
+
+                    <div onclick="selectLayer(3)" id="layer-btn-3" class="cursor-pointer glass-panel p-4 rounded-xl border-l-4 border-l-slate-700 transition hover:bg-slate-800">
+                        <div class="text-xs text-slate-400 font-semibold uppercase">Слой 3</div>
+                        <div class="text-base font-bold text-white mt-0.5">Клиентские продукты</div>
+                        <p class="text-xs text-dark-muted mt-1">MPAY cüzdan, eManat терминалы, PalmPay, NFC-карты.</p>
+                    </div>
+
+                    <div onclick="selectLayer(4)" id="layer-btn-4" class="cursor-pointer glass-panel p-4 rounded-xl border-l-4 border-l-slate-700 transition hover:bg-slate-800">
+                        <div class="text-xs text-slate-400 font-semibold uppercase">Слой 4</div>
+                        <div class="text-base font-bold text-white mt-0.5">B2B & Коммерческие продукты</div>
+                        <p class="text-xs text-dark-muted mt-1">MPAY Business (аналитика) и Amalpy (AML-скрининг).</p>
+                    </div>
+
+                    <div onclick="selectLayer(5)" id="layer-btn-5" class="cursor-pointer glass-panel p-4 rounded-xl border-l-4 border-l-slate-700 transition hover:bg-slate-800">
+                        <div class="text-xs text-slate-400 font-semibold uppercase">Слой 5</div>
+                        <div class="text-base font-bold text-white mt-0.5">Внешние каналы & Партнёры</div>
+                        <p class="text-xs text-dark-muted mt-1">Коммунальные службы, ритейл, банки, телеком.</p>
+                    </div>
+                </div>
+
+                <!-- Layer Details Panel -->
+                <div class="glass-panel p-6 rounded-2xl lg:col-span-2 flex flex-col justify-between border border-dark-border">
+                    <div id="layer-content" class="space-y-4">
+                        <!-- Dynamic content injected via JS -->
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-dark-muted">
+                        <span><i class="fa-solid fa-circle-info text-brand-500 mr-1.5"></i> Все потоки замыкаются на процессинге MPAY</span>
+                        <span class="bg-slate-800 px-2.5 py-1 rounded text-slate-300 font-medium">Статус: Активен</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PRODUCTS & CHANNELS MATRIX -->
+        <section id="products" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-dark-border pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-boxes-stacked text-brand-500"></i> Продукты и каналы экосистемы
+                    </h2>
+                    <p class="text-sm text-dark-muted mt-1">
+                        Детализированная матрица клиентских и B2B продуктов с возможностью фильтрации по типу целевой аудитории.
+                    </p>
+                </div>
+                <!-- Filter Tabs -->
+                <div class="flex items-center bg-slate-900/80 p-1 rounded-xl border border-slate-800 text-xs font-medium">
+                    <button onclick="filterProducts('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-brand-500 text-white transition">Все (5)</button>
+                    <button onclick="filterProducts('b2c')" id="filter-b2c" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Физлица (B2C)</button>
+                    <button onclick="filterProducts('b2b')" id="filter-b2b" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Бизнес (B2B)</button>
+                </div>
+            </div>
+
+            <!-- Search input -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-dark-muted text-sm"></i>
+                <input type="text" id="product-search" oninput="searchProducts()" placeholder="Поиск продуктов по названию, описанию или функциям..." class="w-full bg-slate-900/60 border border-slate-800 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-dark-muted focus:outline-none focus:border-brand-500 transition">
+            </div>
+
+            <!-- Products Cards Grid -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: PARTNER INTEGRATIONS & WORKFLOWS -->
+        <section id="integrations" class="space-y-6 scroll-mt-24">
+            <div class="border-b border-dark-border pb-4">
+                <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <i class="fa-solid fa-network-wired text-brand-500"></i> Партнёрские интеграции и алгоритм подключения
+                </h2>
+                <p class="text-sm text-dark-muted mt-1">
+                    Порядок подключения провайдеров, мерчантов и анализ технической открытости каналов.
+                </p>
+            </div>
+
+            <!-- Integration Steps Timeline -->
+            <div class="glass-panel p-6 rounded-2xl space-y-6">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-brand-500"></i> Стандартные шаги подключения партнёра (Биллер / Ритейл)
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2 relative">
+                        <div class="w-7 h-7 rounded-full bg-brand-500/20 text-brand-500 font-bold text-xs flex items-center justify-center">1</div>
+                        <div class="font-semibold text-sm text-white">Заявка</div>
+                        <p class="text-xs text-dark-muted">Подача формы на emanat.az или через продуктовые страницы MPAY.</p>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2 relative">
+                        <div class="w-7 h-7 rounded-full bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center">2</div>
+                        <div class="font-semibold text-sm text-white">Договор & Условия</div>
+                        <p class="text-xs text-dark-muted">Согласование коммерческих условий и регламентов (требует прямого запроса).</p>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2 relative">
+                        <div class="w-7 h-7 rounded-full bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center">3</div>
+                        <div class="font-semibold text-sm text-white">Интеграция / Установка</div>
+                        <p class="text-xs text-dark-muted">Настройка приёма платежей (биллер) либо физическая установка PalmPay устройств на кассе.</p>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2 relative">
+                        <div class="w-7 h-7 rounded-full bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center">4</div>
+                        <div class="font-semibold text-sm text-white">Запуск & Мониторинг</div>
+                        <p class="text-xs text-dark-muted">Старт операций и доступ к панели MPAY Business для сверки транзакций.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Channel Openness Comparison Table -->
+            <div class="glass-panel p-6 rounded-2xl space-y-4">
+                <h3 class="text-base font-bold text-white">Сравнение открытости платёжных каналов</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-900 text-slate-400 uppercase font-semibold">
+                            <tr>
+                                <th class="p-3 rounded-l-lg">Платёжный канал</th>
+                                <th class="p-3">Доступные функции</th>
+                                <th class="p-3">Авторизация пользователя</th>
+                                <th class="p-3 rounded-r-lg">Статус документации</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-white">Кошелёк MPAY (App / Web)</td>
+                                <td class="p-3">Оплата услуг, переводы, автоплатежи, NFC</td>
+                                <td class="p-3">Номер телефона, OTP, пароль</td>
+                                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 font-medium">Закрыто (нет публичного API)</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-white">Терминалы eManat</td>
+                                <td class="p-3">Наличные платежи, пополнение кошелька и карт</td>
+                                <td class="p-3">Без входа до 500 AZN; выше — QR (MPAY / mygov / SİMA)</td>
+                                <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-medium">Только партнерские заявки</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-white">PalmPay (Биометрия)</td>
+                                <td class="p-3">Оплата в ритейле с баланса MPAY</td>
+                                <td class="p-3">Биометрия ладони, PIN при регистрации</td>
+                                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 font-medium">Закрыто (пилотные точки)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: GAPS, RISKS & RECOMMENDATIONS -->
+        <section id="gaps" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-dark-border pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-brand-500"></i> Аудит пробелов, риски и рекомендации
+                    </h2>
+                    <p class="text-sm text-dark-muted mt-1">
+                        Разбор 8 ключевых пробелов экосистемы, оценка рисков для партнёров и предлагаемые KPI для измерения улучшений.
+                    </p>
+                </div>
+                <!-- Risk Level Filter -->
+                <div class="flex items-center gap-2">
+                    <select id="risk-filter" onchange="filterGaps()" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500">
+                        <option value="all">Все уровни риска</option>
+                        <option value="high">Высокий риск</option>
+                        <option value="medium">Средний риск</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gaps Table Container -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-dark-border">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-900 text-slate-400 uppercase font-semibold">
+                            <tr>
+                                <th class="p-4 w-12 text-center">№</th>
+                                <th class="p-4">Пробел / Проблема</th>
+                                <th class="p-4">Бизнес-риск</th>
+                                <th class="p-4">Рекомендация BA</th>
+                                <th class="p-4">Предлагаемый KPI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gaps-tbody" class="divide-y divide-slate-800">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-border py-8 mt-16 glass-panel">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dark-muted">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span>MPAY Ecosystem Review Tool · Базируно на открытых данных от 16.11.2026</span>
+            </div>
+            <div>
+                Создано для Бизнес-Анализа интеграционных потоков
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- DATA DEFINITIONS ---
+
+        // Layer Data for Architecture Section
+        const layerData = {
+            1: {
+                title: "Слой 1: Идентификация & Профиль",
+                badge: "Базовый уровень аутентификации",
+                desc: "Обеспечивает сквозную идентификацию пользователя через номер телефона, государственные шлюзы и биометрию.",
+                items: [
+                    { name: "Номер телефона & OTP", desc: "Первичная регистрация в MPAY и привязана к аккаунту." },
+                    { name: "Государственные сервисы", desc: "Интеграция SİMA İmza и mygov для верификации личности при крупных операциях." },
+                    { name: "Биометрия вен (PalmPay)", desc: "Распознавание рисунка ладони с привязкой к балансу MPAY." },
+                    { name: "Веб-авторизация", desc: "Вход на app.mpay.az без пароля через подтверждение в мобильном приложении." }
+                ]
+            },
+            2: {
+                title: "Слой 2: Платёжный слой (Баланс MPAY)",
+                badge: "Ядро транзакционной системы",
+                desc: "Централизованный кошелек, объединяющий поступления из терминалов, банковских карт и списания за услуги.",
+                items: [
+                    { name: "Единый баланс MPAY", desc: "Общий баланс для кошелька, NFC-карт и оплаты ладонью в PalmPay." },
+                    { name: "Пополнение баланса", desc: "Без комиссии MPAY с банковских карт или наличными через терминалы eManat/MPAY." },
+                    { name: "Уведомления о платежах", desc: "Мгновенное информирование провайдеров (биллеров) при зачислении средств." },
+                    { name: "Автоплатежи и долги", desc: "Напоминания о задолженностях и регулярные списания." }
+                ]
+            },
+            3: {
+                title: "Слой 3: Клиентские продукты",
+                badge: "Интерфейсы взаимодействия с физлицами",
+                desc: "Точки контакта конечного пользователя с экосистемой для повседневных платежей и переводов.",
+                items: [
+                    { name: "MPAY cüzdan", desc: "Мобильное приложение (Android, iOS) и веб-кабинет для переводов и оплаты услуг." },
+                    { name: "eManat Терминалы", desc: "Сеть из 3000+ терминалов 24/7, принимающих наличные более чем по 1000 услугам." },
+                    { name: "PalmPay", desc: "Инновационная оплата ладонью в ритейле за 0,3 секунды (сертифицировано PCI DSS)." },
+                    { name: "NFC-коммунальные карты", desc: "Пополнение карт счётчиков (Azəriqaz Zenner, Azərsu, Gallus Pay) через телефон." }
+                ]
+            },
+            4: {
+                title: "Слой 4: B2B & Коммерческие продукты",
+                badge: "Решения для корпоративных клиентов и банков",
+                desc: "Специализированные платформы для мерчантов, провайдеров услуг и финансовых организаций.",
+                items: [
+                    { name: "MPAY Business", desc: "Панель мониторинга транзакций в реальном времени, аналитика по терминалам и регионам." },
+                    { name: "Amalpy (AML-платформа)", desc: "Инструмент для банков и финтеха: Screening, Risk Scoring, Transaction Monitoring, Case Management." },
+                    { name: "Рекламные каналы", desc: "Размещение таргетированной рекламы на экранах и чеках терминалов eManat." }
+                ]
+            },
+            5: {
+                title: "Слой 5: Внешние каналы & Партнёры",
+                badge: "Экосистемное окружение",
+                desc: "Интеграция с ключевыми поставщиками услуг, банками и торговыми сетями Азербайджана.",
+                items: [
+                    { name: "Коммунальные службы", desc: "Azərsu, Azəriqaz, Azərişıq и специализированные счётчики." },
+                    { name: "Банковский сектор", desc: "Birbank (Kapital Bank), ABB, Leobank, Rabitabank и др. (пополнение карт и кредиты)." },
+                    { name: "Ритейл-партнёры PalmPay", desc: "Bolmart, Araz, Spar, Bazarstore (15+ точек на конец сентября 2026)." },
+                    { name: "Телеком & Ритейл", desc: "Azercell, Bakcell, Nar, Kontakt Home, Baku Electronics." }
+                ]
+            }
+        };
+
+        // Products Data
+        const productsData = [
+            {
+                id: 1,
+                name: "MPAY cüzdan",
+                category: "b2c",
+                typeBadge: "Физлица (B2C)",
+                desc: "Электронный кошелек (приложение Android/iOS и веб app.mpay.az). Оплата услуг, переводы на карту/кошелек, автоплатежи, уведомления о долгах.",
+                terms: "Регистрация по телефону и OTP. Пополнение картой или в терминалах без комиссии MPAY."
+            },
+            {
+                id: 2,
+                name: "eManat Сеть терминалов",
+                category: "b2c",
+                typeBadge: "Физлица & Наличные",
+                desc: "Крупнейшая сеть из 3000+ терминалов самообслуживания 24/7. Включает Telegram-бот поддержки.",
+                terms: "При внесении >500 AZN требуется обязательная QR-идентификация через MPAY, mygov или SİMA İmza."
+            },
+            {
+                id: 3,
+                name: "PalmPay",
+                category: "b2c",
+                typeBadge: "Физлица & Ритейл",
+                desc: "Инновационная оплата ладонью (по рисунку вен) с прямым списанием с баланса MPAY в торговых точках.",
+                terms: "Требуется SİMA İmza и регистрация на стенде (QR, OTP, PIN, обе ладони). Без комиссии, лимиты кошелька."
+            },
+            {
+                id: 4,
+                name: "MPAY Business",
+                category: "b2b",
+                typeBadge: "Бизнес & Провайдеры",
+                desc: "Аналитическая панель для мерчантов и поставщиков услуг: мониторинг операций, объёмы, отчёты по филиалам и регионам.",
+                terms: "Подключение через форму заявки на сайте. Тарифы и условия не опубликованы."
+            },
+            {
+                id: 5,
+                name: "Amalpy (AML-платформа)",
+                category: "b2b",
+                typeBadge: "Банки & Финтех",
+                desc: "Комплексная AML-система: Screening (200+ списков ООН, ЕС, OFAC, PEP), Risk Scoring, Transaction Monitoring, Case Management.",
+                terms: "Только форма заявки для банков и платежных систем. Заявлен порог совпадения 70-100%."
+            }
+        ];
+
+        // Gaps Data
+        const gapsData = [
+            {
+                no: 1,
+                title: "Нет публичного API и портала разработчика",
+                risk: "high",
+                riskText: "Высокий: Долгий цикл интеграции, партнёры не могут оценить трудозатраты.",
+                recommendation: "Опубликовать документацию: эндпоинты приёма платежей, вебхуки, тестовую песочницу.",
+                kpi: "Срок от заявки до первой тестовой транзакции (дней)."
+            },
+            {
+                no: 2,
+                title: "Отсутствие онлайн-чекаута кошелька на сторонних сайтах",
+                risk: "high",
+                riskText: "Высокий: Баланс MPAY расходуется только в самом приложении и в 15+ точках PalmPay.",
+                recommendation: "Разработать интернет-эквайринг и QR-оплату с баланса MPAY для сторонних интернет-магазинов.",
+                kpi: "Доля оборота кошелька вне экосистемы приложения."
+            },
+            {
+                no: 3,
+                title: "Отсутствие программы лояльности и кэшбэка",
+                risk: "medium",
+                riskText: "Средний: Слабое удержание клиентов на фоне агрессивных банковских приложений.",
+                recommendation: "Внедрить кэшбэк или бонусную систему на регулярные коммунальные платежи и переводы.",
+                kpi: "Доля активных клиентов с 3+ платежами в месяц."
+            },
+            {
+                no: 4,
+                title: "Дробление брендов и расхождение метрик после слияния с eManat",
+                risk: "medium",
+                riskText: "Средний: Путаница у клиентов (на сайтах указаны разные цифры услуг: 550+ vs 1000+).",
+                recommendation: "Создать единый унифицированный B2B портал и согласовать маркетинговые метрики.",
+                kpi: "Доля входящих заявок через централизованный канал."
+            },
+            {
+                no: 5,
+                title: "Тарифы и лимиты доступны только в PDF-файлах",
+                risk: "medium",
+                riskText: "Средний: Пользователь узнает комиссии постфактум; новости о комиссиях разрознены.",
+                recommendation: "Создать интерактивную страницу тарифов с динамическим расчётом комиссий и датой обновления.",
+                kpi: "Снижение числа обращений в поддержку по вопросам комиссий."
+            },
+            {
+                no: 6,
+                title: "Android-ограничение NFC для коммунальных карт (Zenner, Azərsu)",
+                risk: "medium",
+                riskText: "Средний: Пользователи iOS вынуждены идти в терминалы, теряя ценность цифрового продукта.",
+                recommendation: "Опубликовать дорожную карту поддержки iOS либо явно информировать пользователей.",
+                kpi: "Доля NFC-платежей по коммуналке относительно общего объёма."
+            },
+            {
+                no: 7,
+                title: "PalmPay требует очной физической регистрации на стенде",
+                risk: "medium",
+                riskText: "Средний: Ограничивает вирусный рост базы при текущем покрытии в 15+ точек.",
+                recommendation: "Увеличить количество брендированных стендов и разрешить частичную пре-регистрацию из приложения.",
+                kpi: "Количество зарегистрированных ладоней на 1 активную точку."
+            },
+            {
+                no: 8,
+                title: "Не раскрыты владельцы, финансовая отчётность и объём клиентской базы",
+                risk: "low",
+                riskText: "Низкий: Корпоративные партнёры не могут провести полноценный due diligence.",
+                recommendation: "Опубликовать расширенный раздел «О компании» с ключевыми аудированными показателями.",
+                kpi: "Успешность прохождения комплаенс-проверок у крупных партнёров."
+            }
+        ];
+
+        // --- INTERACTIVE FUNCTIONS ---
+
+        // Select Architecture Layer
+        function selectLayer(layerNum) {
+            // Reset active states on buttons
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`layer-btn-${i}`);
+                if (i === layerNum) {
+                    btn.className = "cursor-pointer glass-panel p-4 rounded-xl border-l-4 border-l-brand-500 bg-slate-800/80 transition hover:bg-slate-800";
+                    btn.querySelector('div').className = "text-xs text-brand-400 font-semibold uppercase";
+                } else {
+                    btn.className = "cursor-pointer glass-panel p-4 rounded-xl border-l-4 border-l-slate-700 transition hover:bg-slate-800";
+                    btn.querySelector('div').className = "text-xs text-slate-400 font-semibold uppercase";
+                }
+            }
+
+            // Render Layer Content
+            const data = layerData[layerNum];
+            const container = document.getElementById('layer-content');
+            
+            let html = `
+                <div>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-white">${data.title}</h3>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 font-medium">${data.badge}</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mt-2">${data.desc}</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            `;
+
+            data.items.forEach(item => {
+                html += `
+                    <div class="bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+                        <div class="font-semibold text-xs text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-check text-brand-500"></i> ${item.name}
+                        </div>
+                        <p class="text-xs text-dark-muted mt-1">${item.desc}</p>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        // Filter Products
+        let currentFilter = 'all';
+        function filterProducts(filter) {
+            currentFilter = filter;
+            
+            // Update button styles
+            ['all', 'b2c', 'b2b'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-brand-500 text-white transition";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
+                }
+            });
+
+            renderProducts();
+        }
+
+        function searchProducts() {
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const query = document.getElementById('product-search').value.toLowerCase();
+            const grid = document.getElementById('products-grid');
+            
+            const filtered = productsData.filter(p => {
+                const matchesCategory = currentFilter === 'all' || p.category === currentFilter;
+                const matchesQuery = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.typeBadge.toLowerCase().includes(query);
+                return matchesCategory && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-8 text-center text-dark-muted text-sm">Продукты не найдены по вашему запросу.</div>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(p => {
+                html += `
+                    <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between border border-dark-border hover:border-brand-500/50 transition group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 font-medium border border-slate-700">${p.typeBadge}</span>
+                                <i class="fa-solid fa-cube text-brand-500/40 group-hover:text-brand-500 transition"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">${p.name}</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80">
+                            <div class="text-[11px] text-dark-muted">
+                                <strong class="text-slate-300">Условия:</strong> ${p.terms}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        // Filter Gaps
+        function filterGaps() {
+            renderGaps();
+        }
+
+        function renderGaps() {
+            const riskFilter = document.getElementById('risk-filter').value;
+            const tbody = document.getElementById('gaps-tbody');
+
+            const filtered = gapsData.filter(g => {
+                if (riskFilter === 'all') return true;
+                return g.risk === riskFilter;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-dark-muted">Пробелы с выбранным уровнем риска не найдены.</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(g => {
+                let badgeClass = 'bg-slate-800 text-slate-300';
+                if (g.risk === 'high') badgeClass = 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
+                if (g.risk === 'medium') badgeClass = 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
+                if (g.risk === 'low') badgeClass = 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+
+                html += `
+                    <tr class="hover:bg-slate-800/40 transition">
+                        <td class="p-4 text-center font-bold text-slate-400">${g.no}</td>
+                        <td class="p-4 font-semibold text-white">${g.title}</td>
+                        <td class="p-4">
+                            <span class="inline-block px-2.5 py-1 rounded text-[11px] font-medium ${badgeClass}">${g.riskText}</span>
+                        </td>
+                        <td class="p-4 text-slate-300">${g.recommendation}</td>
+                        <td class="p-4 font-mono text-[11px] text-brand-400">${g.kpi}</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            selectLayer(1);
+            renderProducts();
+            renderGaps();
+        };
+
+        // Smooth active navigation highlighting
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('bg-brand-500', 'text-white');
+                link.classList.add('text-slate-300');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.remove('text-slate-300');
+                    link.classList.add('bg-brand-500', 'text-white');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

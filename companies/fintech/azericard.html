@@ -1,0 +1,2071 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Визуальный BA-разбор</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,d09GRgABAAAAABgMAAwAAAAAK/AAAhmaAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAAX8AAAABoAAAAabIx0hU9TLzIAABZgAAAARAAAAGDvaQxEY21hcAAAFqQAAADOAAABVAak7NdnYXNwAAAX6AAAAAgAAAAIAAAAEGdseWYAAAEcAAAUeAAAJ2R0PWXKaGVhZAAAFfwAAAA2AAAANiySqHloaGVhAAAWQAAAACAAAAAkB4IEAmhtdHgAABY0AAAADAAAAE4EAAAAbG9jYQAAFawAAABOAAAATqTPmnZtYXhwAAAVlAAAABgAAAAgADEA325hbWUAABd0AAAAaAAAAKoJHiQ0cG9zdAAAF9wAAAAMAAAAIAADAAB4nKU6bYwbx3XvzewHybs9kbfk7t3xPpa3t7t3Ot7HklySks7S6mTJlXSWTpZtOUokMYnjVI6byFYcN0GKrlE3btM6NVKkTYz+YIy4RZoGTRu0bpugJfqjiAwnyBfqH6kBov2RyAEawz+cxAhXxczukrzTxW0RQbf7dubNzJs373sICAEENKAADgDmJdMt6ZpWyEvmvO2gbXu1esPFer1aYY2yK5cqWoEGqtJ75jVBVBV5RAy7gigKaIgjsqKKwmvkuqJiR1Fvxg28Rx4R0YgH3FQVGKxrAyBKbD22VqPE31W35PDFqxVNd5FTJNMnwm6ySO8ZRVUVcj0hgk0uCvhFRkyyyIAEPk4eEQEQutCmBulCCQBzfJ+emxsQ4GKfArZTg00TNpKtvBR+ma2LbUUlnbDF4fNhPSHiBsNWFSDQhhZtUQMsOA1gyW+7v4jhMmpatVL3arbjlPjbdEuNOgfmJVmWpEJe0116IYiJOdX7JudB9VS8fMBY0Ptu0k2qrLv3zR3dN4P46yQj9WSMG8QnBG/TCUO7MmATAAsx97yh7Znx9pi8oBzRXnALeY01RZsyB5uiLbbQjXihl64zgjuKGp6MGdlhj+svxVRR2PkdI4V/2h84PBuABAa0aJe2oAzrUIMmHIItALWaY0QxkhI+m7mY8y7anDAXpQijWs2ZmDNzaOaqlliKNGRIQFotny1LgT39lqKm5LAlpEQxJYQtOaUq7SBAn/0PbgGu9Z6n+1TlFwEfEygqMW5BtAtFRVCV9JiAQCglt0AYSyvqLUBI/t76p9CIMFUF5HhvPlSgDgfhMGzCeXgQAE3Hts0S24OcbLOaS/jveqX+Wbjxpk2rpJdU06uKXrXglbySmBwg2yw70NLuBtpZ/lBqLh/uz8+lPrTMCDKsYqtoYcBfnMzeffjvD/bec7bVItDq+aTTC1SFM8tn9mEAE+OtXKGQe4trWqdoWUXfZ0/0WUu3Gwa+7/tBp5Vsvs8EQGhBi7apAUcArORs3BzXq4Kba9QjBdshlu4uuXUcucB1va0qPRgIkTwiXv3eefbdjhpvxo1d0lVUfoSEP8O7X2Kq9fD3IrI49vnXeFP3vKoABQN8flZzcISfkTywsdXIDjSqjb6RNUWHSyHT96oeKX61Um/EiuOYO4VUdzWtur7uuuvrbiWy1gwL888/L0njY1JGxI4kSSJ2hIykqJKIpNMHd+OEL1KRZnL0FiCOpiMYOUzuevppUZHHxgXaFhVZVsQ2FVRFVsQPJsBuBHwfG9jz42nYJJ0IBhF8CGiHAqigQxHKcAcAlpixyCWa6eZqtlkolDws5Uo0kb3kGEu7G2jQAyY3lD97QIH9+arCDylgyjQQOgpWMeSIBIqW32qFgK1bcJuICdAFoAYNOJ0mrO1NpVjKldQSF64SI4g7Ea5skkk6YbDYbC4if4Yt7IS+gYGihr6qYBAGkTrQoLnY8xkK6Sw2OyGQQFUMQ1F7EL25/TVom94J+8EHUCWpkOOS4bleXdO5+2AikouMqyvZju3YtizJOABzDFPXtEa98SVRYrvc/vS2+/CB/RdW2ac0Itz7J+eXV1ZbtWqd/N32p7etxcXz5fLqACI/ExS5x7Xxb45YixPLxqKgyNhVVEE4aS1qan5k39haqB+xFsfHczlRLOIfD2DIQIvvogVz0AAftuHX4TH4OHwCnoXnANCdlyVJlgp5XdN0rVpp1OuNuufWHNt2bNPF9XU3L8kNM5JyvappBSb8YlWSZNe2nVif5GrkVRvW+rrLvyNlcUzb9tgAy6zXG66m6XrVtG2HrVawJEmWWXuVVjVNZ0t6Yr3eaLDJTQL3b209apRKxqNbW/fHcOna1tb92JJlfI4KgoDPSXLY/HbWM81aNicIooCvC4IgYrg4jILfiFHwO5/atzKLW79pho/PrIzhp8wnTpMfJm34B/022tqxbAJfK5XC1pSrE82dnKxMCtr6VNu7aFkXK8d4ywSNX3sj0dq7Fsn4lWPk7+13usKdV9Qws7sFeKzm04CyswLOf35C5jw/Eq/GT6ha4eelF/qWzWVWao+zbHjDDtSlwezs1RPHt7ePn7g6OxvBK0v7t4xSURDGx+Qxofzkqc1DBy9MTk5OXjh4aPNwo3F/sSiF/8qjrxbTnuGxEZzJLExOGSiMSIoqS96RaGg0jaadqdXuwL6GJ/I4AxtwH7wXAN9WBHN77buQMMVtMLvEtT/eJbcKzD7V6okPnbe9Xy5MJ32/VZyeLrZ8/+Qw7KtK0WIks2cwnc9Ps79fLhc9uH2OCG4rqlVss/3zF16LpprOA1DOjQ4NYBP+kOvj0ClqOnOZXN0GUYQXP2Pv04idUcw0FlPpUsya9XV33nb02HvJUWgYP73YuRVi9Yy426hUEgbn8wXPyUvmgKv0PcuPx0eaSr2azljFQFF9RfXlEdHWKsVjB1lXpTxLCvkTqyu1qXUNiUzlUWH5PEds/VgUCabTefXYykqNCMRbWz2Rzw94O1+uRIIzVZ0gr6Z15XrRUhVfVXxRcFKpyckLhw5ubj6+/FptZeWYms+kEYkoLkco138sjMpUplhYn6qtrB4vFEg+f2J1zSMiwQf6LBdi7WrDDDiwDAdYDNcPnM3bfY0VRzeFEvOL4k6W+MG17e1rAXds/Bn6pz3v9C3ATi8gQfh6sjcStLavXdtuMQwebXWKVss7fdpjnrDTHZaIK1w/3g0LcA4+FGeJZj+I6rtgL6GLx/5RaOU60t52gplmL058XCsRlkjBYnFzY/UjLVXheQJ3OQmEjSga+8bKh/2TR/0r09PT01f8o7GEl+0bLP4KlzZq3hmWYZ3xahsJfLZW2yCwaz4OhUts1A27HGvL0Lz+h1fxG9GSL+6cLoJrZzUdCD/Lv6bX4Bg8HOvOvOwO8aDekOs1L3HQcVoX7ZOHcBWmRMwDNTia48o7BrusRxrwhmEzbrn0z4VRiYpErxUjDqRSiONjRCRHP+CgUzZKj26dvoB3/XYNa1sqoij8bfmRDYY6XbRLk4cXCCGR+cnO7SNqrYRPCyLKqYgR07VJSkSqqIj5rSpWg7sic7PiOA8fYT3SqNCZt4rTDHnjkbJRU3FsNhvZIULRPjwJBIxbXW5n98OhmDfMj4uRXy6IamI5qswxq+vrXj3OyQouHUqELYs+k5pQxLSA2IP8VD6L976QmlMpKcyKN5Fk0uFr7U6UIwqd8EVyi96dziDBm9K8ps7J+EL45VyeTKoUUEgLykTqF99HPNURoryx077JfUKUV2TBgC1+lonDSrIMvZ+kR1lWXExwqk6cVtwGeLlkDrOUpCamfjuABosLeWYRKKoxAFWF6YIgC/jYY1QWbgeYQSedouX3/Hv2RGDAPaSfRrb7uWerx0oaeOAAkuEnW5FH099f2tlBcAkoBAA0oAbYcATelUTGsTyzR4WFpFWXW3Ku4ZxhuchVsods207VjsTbK+GgJDLIhmImutTvBUUrN14vzRvHP0yJQIhI6PUTRqlUH89ZxUxmaW52cf7MfmHlzDwuzc4tjWRIEKaTkkZSF4hLQdSwit2zvv+gbRWbK4iIK82iZT/o+2e7RSvsNiuVi44zP13eh/tWiqVF52Kl2uyGX0yqK0kRghe/gEsM0DYNwIRj8D64ChBXrVwx3oA1KGiJVnTWriNa/VTPFaMI3rX6su5ateg7GrXHhG5VtCz6Z4Sk5TCgaUFM0TCQ06oipihew2s0LaTHxHL4bPgslYWxcVnGGA2DVGp8TEjTX7yeHmqU03ymlCik+Uwt9NEPO5iNZuoSQkhXZLUJQl55ha378iuvMEFJ7er8wjD2MPy1r32N1WZa4NM29WEFXF6XeQieiKLLmu25gxpGvh9v6MN+sM5iDla40KuJJ3KSjNrmsafnYcnTIhPpxpyNP82GJLF8gA3zqry02MaDUknrfUUrSQfRnIlS+xmz1yTbq7173+w0FxebfnNxVM8gEUh+ggS9jpxLOcc07ZgTPVO5FOaJQDCjjy42OxN54hOR3MhPTeVvEJH4zjEt7PKY1dCOOX6n7Rss2zOMxSbLyVFZnjTC1n8hMWdmTPZHcAsJihLDmVxWIMMtaJe2YR+swAacg/fD78Jz8CX4OrwMgH0HHDEE9wzT3dj/mjU7KQ8xhlqD4uNAINVB7cEdGGBMIr2BmMZ47KDU/nC9P6WLvMiWVKMqdQ+TqiCPHWu2icO97LvbN01GFDVFsdkw7LNQ59r22UfDpVgr/eTtx9qZvIk+9MHf+q4hvauqEoUBiop+YiCxk7SpCjUGcNi+nZwIZhRtX3v07M1dFPT+29+1It4YIpi/w8auQbiUEBJ2hshrJbyBXdnLFlz8FbMXukuI9B3h5f8/aTESUrd/lYQFfa44/PFsPzRF6EBAfQqwAmANbi2Gi/kDl4JDtxhIE06HPw1/mpxHJnwz4Xsa08nVwZsv/i/9mOnPxaJln0fzHTgGvwdf5HEOt0a1epzguFHgU7WTGJBlNq4W+Uw9ioFKkYpVeRxY5+FD3Mrzan6CjlerxSFhdb3icg8Rm7moxa1ouhMFV8zcUda6PijjsskkuZDwynPpbxFRqM4dnhBFUbQfP7RyzzzOnytvXHWcVRwdXZqZWcBC08Ar5kYB8+Y+LBD6SWWhEH5enR81JqcWRjK4MDdzbhWpc2JayEhSRpj+NQcXT82hs7RS3mcW8I2x+5oCO0WhVEvR3AiLKKcEmZgPl70LujAqy6PCwvKUrk+tOouP3MFSskrlnYuL85jXi7q2PkVtPfXxsezY6KxpbpeXVxEFsnbf3JxZ1KggUH1Ky2P50upd1+yZikb+snYnk72lWcyMqQoRCKTAgDbtki4oUIQ1uBNOwTbcz6OXeSmxSDWmJ3aiCnnJ3KvmR0u27ZhenRU0NE2vFiRJLqisZFQtsXKRl2MlJbPEykkFApuXL2+yP2bzeTmwM7gGUJV/7L2RPVcnjXuyZCwGPjdTHr2vVxgtTyODyI8ZRFrRLJuXb0E0z2ITA1UJeemSZTUhNO7Jfiqeg7/xA8kc4WcSCEAEAwJ+O3IA7oL74En4o8T/JvZfdhITzyP0nZ8ui9dLTNxU5oytipY44lq9Ku6odWCJMsHmBeoKDwddVatUK5WGqWqazhp54M+cSmMH32l3c3V1M5N5pDWuba6uHS2orUcyGdbW3H9QMCdIZsIUDu5vhkZiFcJWP8N9ofdm8ylxNIUE0wr9CJUEQab4EaqkkWBqVHyqmgwiwerm5uq4oTz1arY8xeCp8j589SnFGF87enRt+YgYfkGbm9XxXeKR5XayQLu/po9nnhdlHJFxDDF8Qx5BWXx+M8EDHikHPNoxwWV3FUOXjIMkYpd85aK7jNgiyDs4Slu9KB+Irlq6vGzM833WLmfTJOj0+dBJbHBzMYTFZpTrh6Aq+AKh3x5k+gKrKvP4YgE24N3wCQCMw4F9lBuSOcotzBEamTKHp54yM0euw/yJ22BmzNXp7QWB24sG4v+ljkC1b23JRiFfknDrW6quj+Pu7zfkND13jmTkH/xAzpAI+hdegeE1ngGEbVXh7ojzLIHw679k3v73Mzvn/gFbj10A75icQ51dc3Mo8Qkd6sMD8G6eGdC4MDC4IBUZJ10aV9ciM8R10XFpI7crOHLNXGNPVHHedhq6JJlWDNB/DoRshlDyc3679vPUKA0QH1tdfQzxse/7/WtT/+WHk+bevH5caLWE4zrxYwj/Cv30CDYeYKgPHSIZOexQiZ44ePAElSjOrIWpRMSItBr+bND38uT8T34yPxlELx71G7Qb59Xb8F54HH4nqSgNXeU4u6PBAq/6RxWlOJlmm/f6131RLbmQZEiePYhwNN3xSjkrSpr0Qpxmu7q6IwImELOCHWKnzxh2MyOkaatF04KihgYvrHWK1uz8/GzYnTFz2QOWvawtjSO74hxf1Bjos/QpJfj+vRsb97I/bN+WcYdvvTU2TkijQcj4WCu6hrKKH5s+Uy7fPXPx4szd5WXbbmZz6RRuh7CeSqVT+DmL5VAWviOa9d4NgHR8D2zAChyGS/A+eBJ+Hz4LX4F/4BnBjopakpnvCg1jLD3JF2x2t+JpmsjSJxZIRFUpHiusz7vu+jwLQ6oWr+HV61ZS0dsj3aAe84G2LXrM3tfZpQr71D1tuN4VRyFO1WLetJCXSLdYvOwfPX36qH+5WFTVY2trB4ZbxlnLJzTt7pp3eEQb8bcuPtQLCu4k4mRlQogAd1LA4Pgh52j4s8Ne7W5Ni9CH4P+cOOocOo6QyqZGtdH0pEIPHe9o61N8kviqBME5OnGcXNRsw1gbU5SxNcOw23PT0+XsvtTuxmI5m30+n88bmQxOnFo5qRx56AqlVMArLDb5fHOykr2Unr6ZyRh5/s/IZIbh8PVmbjp9KVv5ixwiTVG8lK1sD00wdik9nWtOViKLEghAfbgD3gkfBeB3vjvOmiVgDOgncPUd1zSD3My2HWtXaTbOBeKTFJMKjLNXeYb4B08UtJMV90Cz4p4qaCcO4OHfWBEEVUmNirPmwtnl5ZWV5eWzC+asqMjsjrD8wcNhO5tr2vYyE/FcdhimevxzkyQFWrqahN8nrY+ebFYqJ7UCW6/SPPnRBcyf9sToJnthetpOZzJpe3p6gV9kZkTvdP6Ht68QwU/zX8Mk6df+h+PVQOY+kN1/3A/vh4/Bs/Al+Df4j369kns7XoYcypP15Mc5+nDCHF/INoZ47SQ5QB/AHbxtNPSG7PQtVGzNBjmMO/jdgCvWb2tykt9r3XZg/bnE3di8l74YMf07Wm5tqrg6fmkyZszU5Vw+n9O+G7PnbfpFIVxNTSiKnn6AHcOlr37y0lcvDzWEn0FUlUxWMOJ32BWyGSrR7fSIqkRvRLqxRyP7LcKOofQJtt53Nbb25amYtslL46vFqbWc9p2YtrfrZwn5xxlZD6R1RZlIXWbkXuINjOaJFL6DSlRRR9Lb8fuzjBJDyGZYymJEVIY/2qPxR7sGwv8AsS1eVHicY2BkYGBQY7jLwMUAAkwMaAAAGt4BEQAAAAAAPAB4AKsBFgFuAdwCXwKyAzwDkAPWBDkFEgWBBggGwQcRB6cINQiLCR4JpAo8CtYL4AxeDKgNeA39DrMPBg+yEDcQ4BHbEogTsgAAAAEAAAACGZp8w20TXw889QAJBAAAAAAA4iwMmQAAAADnKD2pACD/4AQAA8AAAAAIAAIAAAAAAAB4nGNhoCYAAAGGAAV4nGNgZGBgPvD/AAMDCwMDA4MD8wEGRgZUwAgAX78DjXicY2BmYWCcwMDKwMA0k+kMAwNDP4RmfM1gzMjJgAYE0AUcHkS8jmI+8P8AgwPzAQYHBgYGRpAw8wGwrAIDAwBSXwyeeJxjYGBgYmBgYGZgYBBhYGZgBNMsjA4MDAw+DA4MrAw8DyIe5DyY9GDBg2UPtjwUehj2cM/DSw8fPHJ51PFo0qNzj649+vVY4LHB4xmP3zzheZL2pOBJ0ZNHT749FXva8UzkWdezRc8Dnqc973v163XU//8MDNQ0TX6l/DT5QvkU+Xj5ILmvcpvkfOUs5LRlT8i2ytbIOspayYrLMsk8lqmR0ZThkt4ovUJ6ubSFtKo0m9RUKS7JqZJ1Ehcl9khMFdUSOQ32N9UAAOVtghIAAHicZco7CsJAAATQl4+KjVhZpcgBJKClN7ATCws7kaCCGNnF+wvLFoFU85gZLFxVinqJhuzCWpNdWtlmV6O+Hnlm45A9T/3J0yD6pgxaR3eDjzjZznoPP283wUUviF7p3drr7P6QaRFveJxjYGbACwAAfQAEAAEAAf//AA8AAQAAAAoAFgAYAAFsYXRuAAgAAAAAAAAAAAAA) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-apple-logo:before{content:"\e516"}.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-left-right:before{content:"\e0a0"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-bank:before{content:"\e0b4"}.ph.ph-car:before{content:"\e112"}.ph.ph-certificate:before{content:"\e766"}.ph.ph-chart-line-up:before{content:"\e156"}.ph.ph-code:before{content:"\e1bc"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-credit-card:before{content:"\e1d2"}.ph.ph-crown:before{content:"\e614"}.ph.ph-device-mobile:before{content:"\e1e0"}.ph.ph-flag:before{content:"\e244"}.ph.ph-globe:before{content:"\e288"}.ph.ph-google-logo:before{content:"\e292"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-key:before{content:"\e2d6"}.ph.ph-lock:before{content:"\e2fa"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-money:before{content:"\e588"}.ph.ph-moon:before{content:"\e330"}.ph.ph-paper-plane-tilt:before{content:"\e398"}.ph.ph-plugs-connected:before{content:"\eb5a"}.ph.ph-receipt:before{content:"\e3ec"}.ph.ph-scales:before{content:"\e750"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-sparkle:before{content:"\e6a2"}.ph.ph-stack:before{content:"\e466"}.ph.ph-storefront:before{content:"\e470"}.ph.ph-sun:before{content:"\e472"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-wallet:before{content:"\e68a"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-apple-logo:before{content:"\e516"}.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-left-right:before{content:"\e0a0"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-bank:before{content:"\e0b4"}.ph-fill.ph-car:before{content:"\e112"}.ph-fill.ph-certificate:before{content:"\e766"}.ph-fill.ph-chart-line-up:before{content:"\e156"}.ph-fill.ph-code:before{content:"\e1bc"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-credit-card:before{content:"\e1d2"}.ph-fill.ph-crown:before{content:"\e614"}.ph-fill.ph-device-mobile:before{content:"\e1e0"}.ph-fill.ph-flag:before{content:"\e244"}.ph-fill.ph-globe:before{content:"\e288"}.ph-fill.ph-google-logo:before{content:"\e292"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-key:before{content:"\e2d6"}.ph-fill.ph-lock:before{content:"\e2fa"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-money:before{content:"\e588"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-paper-plane-tilt:before{content:"\e398"}.ph-fill.ph-plugs-connected:before{content:"\eb5a"}.ph-fill.ph-receipt:before{content:"\e3ec"}.ph-fill.ph-scales:before{content:"\e750"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-sparkle:before{content:"\e6a2"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-wallet:before{content:"\e68a"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 47 155 69; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const PAGE = {
+ "title": "Azericard: анализ продуктов, интеграций и бизнес-модели",
+ "logo": "AZ",
+ "brand": "AZERICARD PROCESSING",
+ "subtitle": "Processing · Acquiring · Digital payments — визуальный BA-разбор",
+ "date": "22.11.2026",
+ "heroNote": "Срез на 22.11.2026 · Механика без меняющихся цифр · Клик по карточке = детали",
+ "h1": "Azericard: визуальный разбор национального процессинга",
+ "defaultUrl": "https://www.azericard.com/az",
+ "labels": {
+  "summary": "Суть и продуктовая механика",
+  "client": "Что получает клиент / партнёр",
+  "company": "Монетизация и выгода Azericard",
+  "bullets": "Ключевые особенности, условия и ограничения"
+ },
+ "hero": {
+  "group": "model",
+  "items": [
+   {
+    "icon": "bank",
+    "color": "accent",
+    "kicker": "B2B2C",
+    "label": "Процессинг для банков",
+    "modal": {
+     "badge": "Формула 1 · Модель",
+     "title": "Клиенты Azericard — банки, а не держатели карт",
+     "summary": "Azericard с 1996 года обрабатывает карточные операции банков-партнёров. Держатель карты видит бренд своего банка, а Azericard остаётся инфраструктурой под ним.",
+     "client": "Банк получает процессинг без собственной инфраструктуры и сертификаций.",
+     "company": "Регулярная плата банков за процессинг и сервисы (анализ: тарифы не публикуются).",
+     "bullets": [
+      "Партнёры на странице «О нас» — больше десятка банков и GoldenPay",
+      "На главной заявлено больше партнёров, чем в списке",
+      "Владелец на сайте не назван; по Википедии — ABB"
+     ],
+     "url": "https://www.azericard.com/az/haqqimizda"
+    }
+   },
+   {
+    "icon": "stack",
+    "color": "sky",
+    "kicker": "Полный стек",
+    "label": "От эмиссии до SoftPOS",
+    "modal": {
+     "badge": "Формула 2 · Стек",
+     "title": "Весь карточный стек из одних рук",
+     "summary": "Эмиссия и процессинг, ATM, POS, e-commerce, Tap to Phone, P2P, Apple Pay и Google Pay, 3D Secure с push-подтверждением. С 2026 года новые функции строятся только на платформе ASUX.",
+     "client": "Банк запускает новые карточные функции без отдельных подрядчиков.",
+     "company": "Чем больше сервисов у банка, тем глубже привязка к процессору (анализ).",
+     "bullets": [
+      "PCI DSS и ISO/IEC 27001:2022",
+      "Все новые требования платёжных систем — только на ASUX",
+      "Единственный призыв на страницах — «Связаться»"
+     ],
+     "url": "https://www.azericard.com/az/xidmetler"
+    }
+   },
+   {
+    "icon": "car",
+    "color": "emerald",
+    "kicker": "Прямой канал",
+    "label": "TezOde и платёжное окно",
+    "modal": {
+     "badge": "Формула 3 · B2C",
+     "title": "Два продукта, где Azericard работает с плательщиком напрямую",
+     "summary": "TezOde (с 2022) — оплата парковки, сборов ASAN xidmət и топлива по госномеру автомобиля. Платёжное окно на azericard.com — оплата связи, интернета, ТВ и коммунальных услуг картой.",
+     "client": "Оплата без очереди, без приложения и физической карты.",
+     "company": "Собственный канал к плательщику и комиссия с платежей (анализ).",
+     "bullets": [
+      "Партнёры TezOde: парковки, АЗС, аэропорт, АЖД, ТРЦ",
+      "Поставщики в окне сгруппированы по категориям",
+      "Формы для новых партнёров TezOde нет"
+     ],
+     "url": "https://tezode.az/"
+    }
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "model",
+   "nav": "Модель",
+   "title": "Модель: архитектура и потоки ценности",
+   "hint": "Клик по узлу схемы — детали",
+   "blocks": [
+    {
+     "type": "valueflow",
+     "nodes": {
+      "L": {
+       "kicker": "1. ДЕРЖАТЕЛЬ КАРТЫ",
+       "title": "Клиент банка",
+       "sub": "Карта · телефон · госномер",
+       "color": "emerald",
+       "line": "Платит картой, телефоном или по госномеру — видит банк, а не Azericard.",
+       "modal": {
+        "badge": "Модель · Держатель карты",
+        "title": "Держатель карты и плательщик",
+        "summary": "Клиент пользуется картой своего банка в магазине, онлайн, в банкомате или через Apple Pay и Google Pay. Напрямую с Azericard он встречается в TezOde, платёжном окне и при 3DS-подтверждении.",
+        "client": "Быстрые и защищённые платежи, P2P-переводы, push вместо SMS.",
+        "company": "Каждая операция клиента — объём процессинга для банка и Azericard.",
+        "bullets": [
+         "Лояльность задают банки, не Azericard",
+         "Поддержка 194, 24/7",
+         "VIP Concierge для премиальных карт"
+        ],
+        "url": "https://www.azericard.com/az"
+       }
+      },
+      "C": {
+       "kicker": "2. ЯДРО",
+       "title": "Процессинг Azericard",
+       "sub": "Two Way Interface → ASUX",
+       "color": "accent",
+       "line": "Авторизует операции, хранит токены, проводит 3DS и переводы.",
+       "modal": {
+        "badge": "Модель · Ядро",
+        "title": "Процессинговый центр Azericard",
+        "summary": "Ядро обрабатывает карточные операции банков, передаёт их в АБС банка онлайн и подключает внешние сети. Новая платформа ASUX открыта для интеграции с начала 2026 года.",
+        "client": "Банк получает надёжную инфраструктуру и индивидуальные API.",
+        "company": "Плата за процессинг и сервисы; роль национального оператора.",
+        "bullets": [
+         "Заявлена очень высокая доступность и мониторинг 24/7",
+         "Сбой 24.06.2026 — причина не раскрыта",
+         "PCI DSS, ISO/IEC 27001:2022"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/asux"
+       }
+      },
+      "T": {
+       "kicker": "3. СЕТИ И КОШЕЛЬКИ",
+       "title": "Visa, Mastercard, Wallet",
+       "sub": "Apple Pay · Google Pay",
+       "color": "sky",
+       "line": "Международные сети и кошельки, к которым процессор подключает банки.",
+       "modal": {
+        "badge": "Модель · Сети",
+        "title": "Платёжные системы и мобильные кошельки",
+        "summary": "Azericard подключает карты банков к международным сетям и токенизирует их для Apple Pay и Google Pay. Tap to Phone сертифицирован Visa и Mastercard.",
+        "client": "Карта работает за рубежом и в телефоне.",
+        "company": "Статус сертифицированного процессора — барьер для конкурентов (анализ).",
+        "bullets": [
+         "Apple Pay — iOS, NFC",
+         "Google Pay — Android и Wear OS",
+         "Новые требования сетей реализуются только на ASUX"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/apple-pay"
+       }
+      },
+      "B": {
+       "kicker": "4. БАНКИ-ПАРТНЁРЫ",
+       "title": "Эмитенты и эквайеры",
+       "sub": "PASHA · ABB · Xalq · AccessBank",
+       "color": "amber",
+       "line": "Банки — клиенты и канал: через них сервисы доходят до людей и мерчантов.",
+       "modal": {
+        "badge": "Модель · Банки",
+        "title": "Банки-партнёры: клиенты и канал дистрибуции",
+        "summary": "Банки выпускают карты и подключают мерчантов, используя процессинг Azericard. Данные по картам приходят в их АБС через Two Way Interface или API ASUX.",
+        "client": "Готовые Apple Pay, Google Pay, 3DS-push, SoftPOS без своей разработки.",
+        "company": "Основной источник выручки Azericard (анализ).",
+        "bullets": [
+         "В ноябре 2025 объявлена новая модель межбанковской интеграции",
+         "Список включает IBA Moscow",
+         "Условия договоров не публикуются"
+        ],
+        "url": "https://www.azericard.com/az/haqqimizda"
+       }
+      },
+      "R": {
+       "kicker": "5. МЕРЧАНТЫ И ПАРТНЁРЫ",
+       "title": "Магазины, парковки, АЗС",
+       "sub": "POS · SoftPOS · TezOde",
+       "color": "purple",
+       "line": "Принимают оплату через банк-эквайер или подключаются к TezOde.",
+       "modal": {
+        "badge": "Модель · Мерчанты",
+        "title": "Мерчанты и партнёры TezOde",
+        "summary": "Магазины принимают карты через POS, Tap to Phone и e-commerce своего банка-эквайера и видят оборот в Business 360. Парковки, АЗС и ASAN xidmət подключены к TezOde.",
+        "client": "Безналичная оплата без покупки терминала; отчёты в одном кабинете.",
+        "company": "Рост безналичного оборота в сети (анализ).",
+        "bullets": [
+         "Онлайн-магазин подключается через банк (например, ABB ePOS)",
+         "Публичной документации шлюза нет",
+         "Партнёры TezOde: Parqour, Mallenom, Günəş Petrol и др."
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/business-360-portal"
+       }
+      }
+     },
+     "edges": {
+      "LC": {
+       "label": "Оплата картой / телефоном",
+       "color": "accent"
+      },
+      "CL": {
+       "label": "3DS-push, P2P, TezOde",
+       "color": "emerald"
+      },
+      "CT": {
+       "label": "Авторизация и токены",
+       "color": "sky"
+      },
+      "CB": {
+       "label": "Two Way / ASUX API",
+       "color": "amber"
+      },
+      "BR": {
+       "label": "Эквайринг мерчанта",
+       "color": "amber"
+      },
+      "CR": {
+       "label": "TezOde напрямую"
+      }
+     }
+    },
+    {
+     "type": "pillars",
+     "items": [
+      {
+       "icon": "stack",
+       "color": "accent",
+       "kicker": "Платформы",
+       "title": "Процессинг, ASUX, TezOde",
+       "tags": [
+        "Two Way Interface",
+        "ASUX",
+        "Business 360"
+       ],
+       "modal": {
+        "badge": "Модель · Платформы",
+        "title": "Платформы Azericard",
+        "summary": "Процессинговое ядро с Two Way Interface для банков, новая платформа ASUX с 2026 года, кабинет Business 360 для мерчантов и B2C-продукты TezOde и платёжное окно.",
+        "client": "Каждому участнику — свой интерфейс.",
+        "company": "Платформы закрепляют банки и мерчантов в сети Azericard.",
+        "bullets": [
+         "ASUX — индивидуальные API, HA, балансировка",
+         "Business 360 — терминалы, выписки, права сотрудников",
+         "TezOde — отдельный сайт и аккаунт"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/asux"
+       }
+      },
+      {
+       "icon": "scales",
+       "color": "amber",
+       "kicker": "Кто за что платит",
+       "title": "Банк платит процессору",
+       "tags": [
+        "Тарифы закрыты",
+        "B2B2C",
+        "Комиссия P2P"
+       ],
+       "modal": {
+        "badge": "Модель · Монетизация",
+        "title": "Кто за что платит (анализ)",
+        "summary": "Банки платят Azericard за процессинг и сервисы, мерчанты — своему банку-эквайеру. В Kart Transfer комиссия показывается клиенту до подтверждения.",
+        "client": "Клиент видит итоговую комиссию заранее.",
+        "company": "Выручка от банков плюс комиссии B2C-каналов.",
+        "bullets": [
+         "Ни одного тарифа на сайте нет",
+         "Модель выведена из описания услуг",
+         "Условия TezOde для партнёров не раскрыты"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler"
+       }
+      },
+      {
+       "icon": "sparkle",
+       "color": "emerald",
+       "kicker": "UX-сильные стороны",
+       "title": "Push вместо SMS, оплата по госномеру",
+       "tags": [
+        "3DS push",
+        "Без карты",
+        "SoftPOS"
+       ],
+       "modal": {
+        "badge": "Модель · UX",
+        "title": "Сильные стороны пользовательского пути",
+        "summary": "Онлайн-оплата подтверждается push в мобильном банке с биометрией, даже по Wi-Fi. TezOde принимает оплату по госномеру без приложения. Tap to Phone превращает смартфон в терминал.",
+        "client": "Меньше шагов и ожидания.",
+        "company": "Выше доля успешных платежей, меньше затрат на SMS.",
+        "bullets": [
+         "Push защищает от перехвата SMS-кодов",
+         "Чеки Tap to Phone — по SMS или e-mail",
+         "P2P по номеру телефона"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/3d-via-push-notification"
+       }
+      },
+      {
+       "icon": "warning-circle",
+       "color": "rose",
+       "kicker": "Аудит BA: пробелы",
+       "title": "Закрытая документация и метрики",
+       "tags": [
+        "Нет API-доков",
+        "Нет тарифов",
+        "Нет статус-страницы"
+       ],
+       "modal": {
+        "badge": "Модель · Пробелы",
+        "title": "Аудит BA: закрытость и расхождения",
+        "summary": "Публичной документации e-commerce шлюза и ASUX нет — интеграторы опираются на неофициальные библиотеки. Число партнёров на главной больше, чем в списке «О нас». Заявление о сбое 24.06.2026 не называет причину.",
+        "client": "Интегратор и мерчант не могут оценить подключение заранее.",
+        "company": "Открытость ускорила бы подключения и укрепила доверие банков.",
+        "bullets": [
+         "У всех 12 услуг только кнопка «Связаться»",
+         "Владелец на сайте не указан",
+         "Нет статус-страницы при заявленной высокой доступности"
+        ],
+        "url": "https://www.azericard.com/az/xeberler/azerikard-prosessinq-merkezinin-achiqlamasi-yenilenib"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "nav": "Продукты",
+   "title": "Продуктовая матрица: банкам, мерчантам, держателям карт",
+   "hint": "Фильтр по аудитории · клик = BA-разбор",
+   "blocks": [
+    {
+     "type": "matrix",
+     "filters": [
+      {
+       "key": "bank",
+       "label": "Для банков",
+       "short": "Банкам",
+       "color": "amber"
+      },
+      {
+       "key": "merch",
+       "label": "Для мерчантов",
+       "short": "Мерчантам",
+       "color": "purple"
+      },
+      {
+       "key": "card",
+       "label": "Держателям карт",
+       "short": "B2B2C",
+       "color": "emerald"
+      },
+      {
+       "key": "direct",
+       "label": "Прямые B2C",
+       "short": "B2C",
+       "color": "accent"
+      }
+     ],
+     "items": [
+      {
+       "cat": "bank",
+       "icon": "arrows-left-right",
+       "title": "Two Way Interface",
+       "tagline": "Операции по картам онлайн в АБС банка",
+       "tags": [
+        "Core Banking",
+        "Real time"
+       ],
+       "modal": {
+        "badge": "Для банков · Обмен",
+        "title": "Two Way Interface",
+        "summary": "Двусторонний онлайн-обмен: авторизации, балансы и история операций сразу передаются в АБС банка.",
+        "client": "Банк даёт клиенту управление картой в приложении: лимиты, блокировка, PIN, уведомления.",
+        "company": "Делает процессинг частью цифровых продуктов банка.",
+        "bullets": [
+         "Основа интернет- и мобильного банкинга",
+         "Новые функции переходят на ASUX"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/two-way-interface"
+       }
+      },
+      {
+       "cat": "bank",
+       "icon": "plugs-connected",
+       "title": "ASUX",
+       "tagline": "Платформа обмена нового поколения",
+       "tags": [
+        "API под банк",
+        "HA",
+        "С 2026"
+       ],
+       "modal": {
+        "badge": "Для банков · Платформа",
+        "title": "ASUX — Advanced Solution for Universal Exchange",
+        "summary": "Открыта для интеграции с начала 2026 года. Все новые функции и требования платёжных систем будут реализованы только на ней.",
+        "client": "Индивидуальные API под требования банка, масштабирование и мониторинг.",
+        "company": "Переводит банки на новую платформу и закрепляет их.",
+        "bullets": [
+         "High Availability, балансировка, кластеризация",
+         "Спецификаций и сроков миграции публично нет"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/asux"
+       }
+      },
+      {
+       "cat": "bank",
+       "icon": "shield-check",
+       "title": "3D via Push",
+       "tagline": "Подтверждение онлайн-оплаты в мобильном банке",
+       "tags": [
+        "3DS",
+        "Биометрия"
+       ],
+       "modal": {
+        "badge": "Для банков · Безопасность",
+        "title": "3D via Push Notification",
+        "summary": "Эволюция 3D Secure: вместо SMS-кода — push в приложении банка, подтверждение биометрией или PIN.",
+        "client": "Клиент подтверждает быстрее, даже по Wi-Fi.",
+        "company": "Банк экономит на SMS, растёт доля успешных онлайн-оплат.",
+        "bullets": [
+         "Защита от перехвата SMS",
+         "Нужна интеграция с мобильным банком"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/3d-via-push-notification"
+       }
+      },
+      {
+       "cat": "bank",
+       "icon": "money",
+       "title": "ATM Acquiring",
+       "tagline": "Обслуживание карт в банкоматах",
+       "tags": [
+        "Снятие",
+        "Внесение"
+       ],
+       "modal": {
+        "badge": "Для банков · ATM",
+        "title": "ATM Acquiring",
+        "summary": "Обслуживание карт в сети банкоматов: снятие и внесение наличных.",
+        "client": "Доступ к наличным по любой карте сети.",
+        "company": "Объём операций в банкоматах банков-партнёров.",
+        "bullets": [
+         "Детальная страница не открывалась",
+         "Условия не публикуются"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/atm-acquiring"
+       }
+      },
+      {
+       "cat": "merch",
+       "icon": "storefront",
+       "title": "POS Acquiring",
+       "tagline": "Карты и бесконтакт в точках продаж",
+       "tags": [
+        "POS",
+        "NFC"
+       ],
+       "modal": {
+        "badge": "Для мерчантов · POS",
+        "title": "POS Acquiring",
+        "summary": "Приём карт и бесконтактных платежей в физических точках продаж через банк-эквайер.",
+        "client": "Магазин принимает любые карты.",
+        "company": "Рост безналичного оборота сети.",
+        "bullets": [
+         "Детальная страница не открывалась",
+         "Подключение — через банк"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/pos-acquiring"
+       }
+      },
+      {
+       "cat": "merch",
+       "icon": "globe",
+       "title": "E-commerce Acquiring",
+       "tagline": "Карты и кошельки на сайтах и в приложениях",
+       "tags": [
+        "3DS",
+        "Подписки",
+        "Ссылки"
+       ],
+       "modal": {
+        "badge": "Для мерчантов · Онлайн",
+        "title": "E-commerce Acquiring",
+        "summary": "Приём карт и электронных кошельков на сайтах и в приложениях: виджеты, регулярные списания, платёжные ссылки, мультивалютность. Сайт заявляет API и готовые CMS-интеграции.",
+        "client": "Продажи онлайн круглосуточно, быстрое зачисление на расчётный счёт.",
+        "company": "Онлайн-оборот через процессинг Azericard.",
+        "bullets": [
+         "PCI DSS и 3D Secure",
+         "Подключение через банк-эквайер, например ABB ePOS",
+         "Публичной документации API нет"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/e-commerce-acquiring"
+       }
+      },
+      {
+       "cat": "merch",
+       "icon": "device-mobile",
+       "title": "Tap to Phone",
+       "tagline": "Смартфон вместо POS-терминала",
+       "tags": [
+        "SoftPOS",
+        "EMV"
+       ],
+       "modal": {
+        "badge": "Для мерчантов · SoftPOS",
+        "title": "Tap to Phone",
+        "summary": "Приложение превращает смартфон продавца в терминал для бесконтактной оплаты. Сертифицировано Visa и Mastercard по стандартам EMV.",
+        "client": "Микробизнес, курьеры и такси принимают карты без покупки терминала.",
+        "company": "Снижает порог входа и расширяет безналичную сеть.",
+        "bullets": [
+         "Чеки по SMS или e-mail",
+         "Подходит сезонной и уличной торговле"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/tap-to-phone"
+       }
+      },
+      {
+       "cat": "merch",
+       "icon": "chart-line-up",
+       "title": "Business 360 Portal",
+       "tagline": "Единый кабинет корпоративного клиента",
+       "tags": [
+        "Терминалы",
+        "Сверка",
+        "Права"
+       ],
+       "modal": {
+        "badge": "Для мерчантов · Кабинет",
+        "title": "Business 360 Portal",
+        "summary": "Кабинет с оборотом эквайринга в реальном времени, управлением терминалами, выписками, сверкой реестров, лимитами и правами сотрудников.",
+        "client": "Мерчант видит продажи и терминалы в одном месте.",
+        "company": "Канал допродажи: заявки на новые сервисы — из интерфейса.",
+        "bullets": [
+         "Аналитика покупок и выручки",
+         "Обращения в поддержку из кабинета"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/business-360-portal"
+       }
+      },
+      {
+       "cat": "card",
+       "icon": "apple-logo",
+       "title": "Apple Pay",
+       "tagline": "Бесконтактная оплата с iOS",
+       "tags": [
+        "Apple Wallet",
+        "NFC"
+       ],
+       "modal": {
+        "badge": "Держателям карт · Кошелёк",
+        "title": "Apple Pay",
+        "summary": "Токенизация карт банков-партнёров для оплаты с iPhone и часов через Apple Wallet.",
+        "client": "Оплата телефоном.",
+        "company": "Банки получают Apple Pay через процессора без своей интеграции (анализ).",
+        "bullets": [
+         "Детальная страница не открывалась",
+         "Подключение — через банк-эмитент"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/apple-pay"
+       }
+      },
+      {
+       "cat": "card",
+       "icon": "google-logo",
+       "title": "Google Pay",
+       "tagline": "Оплата с Android и Wear OS",
+       "tags": [
+        "Токены",
+        "NFC"
+       ],
+       "modal": {
+        "badge": "Держателям карт · Кошелёк",
+        "title": "Google Pay",
+        "summary": "Оплата в одно касание на Android и Wear OS по токенизированной карте.",
+        "client": "Оплата телефоном и часами.",
+        "company": "Ещё один сервис в стеке для банка.",
+        "bullets": [
+         "Детальная страница не открывалась",
+         "Подключение — через банк-эмитент"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/google-pay"
+       }
+      },
+      {
+       "cat": "card",
+       "icon": "paper-plane-tilt",
+       "title": "Kart Transfer",
+       "tagline": "P2P по карте, телефону или ID",
+       "tags": [
+        "Мгновенно",
+        "За рубеж"
+       ],
+       "modal": {
+        "badge": "Держателям карт · P2P",
+        "title": "Kart Transfer",
+        "summary": "Мгновенные переводы между картами любых банков внутри страны и за рубеж по номеру карты, телефона или цифровому ID — в приложениях, интернет-банке, ATM и терминалах.",
+        "client": "Деньги приходят сразу, комиссия видна до подтверждения.",
+        "company": "Комиссия с переводов и объём операций.",
+        "bullets": [
+         "Подтверждение по протоколам безопасности",
+         "Работает в каналах банков-партнёров"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/kart-transfer"
+       }
+      },
+      {
+       "cat": "card",
+       "icon": "crown",
+       "title": "VIP Concierge",
+       "tagline": "Поддержка держателей премиальных карт",
+       "tags": [
+        "Премиум",
+        "Персонально"
+       ],
+       "modal": {
+        "badge": "Держателям карт · Сервис",
+        "title": "VIP Concierge",
+        "summary": "Оперативная персональная поддержка держателей премиальных карт.",
+        "client": "Быстрое решение вопросов.",
+        "company": "Помогает банкам удерживать премиальный сегмент (анализ).",
+        "bullets": [
+         "Детальная страница не открывалась",
+         "Условия не публикуются"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/vip-concierge"
+       }
+      },
+      {
+       "cat": "direct",
+       "icon": "receipt",
+       "title": "Платёжное окно",
+       "tagline": "Оплата услуг картой на azericard.com",
+       "tags": [
+        "Связь",
+        "Интернет",
+        "ТВ"
+       ],
+       "modal": {
+        "badge": "Прямые B2C · Платежи",
+        "title": "Ödəniş pəncərəsi — платёжное окно",
+        "summary": "Витрина оплаты услуг: мобильная связь, телефон, интернет, кабельное ТВ, коммунальные и банковские услуги. Выбор услуги, ввод данных, оплата.",
+        "client": "Оплата счетов любой картой без приложения банка.",
+        "company": "Комиссия с платежей и прямой контакт с плательщиком (анализ).",
+        "bullets": [
+         "Поставщики сгруппированы по категориям",
+         "Комиссии не опубликованы"
+        ],
+        "url": "https://www.azericard.com/az/odenisler"
+       }
+      },
+      {
+       "cat": "direct",
+       "icon": "car",
+       "title": "TezOde",
+       "tagline": "Парковка, ASAN и топливо по госномеру",
+       "tags": [
+        "Без карты",
+        "Без очереди"
+       ],
+       "modal": {
+        "badge": "Прямые B2C · TezOde",
+        "title": "TezOde — платформа бесконтактных платежей",
+        "summary": "Создана Azericard в 2022 году. Оплата парковки, сборов ASAN xidmət и топлива по госномеру автомобиля в точках партнёров, автоматически и без очереди.",
+        "client": "Не нужны приложение и физическая карта.",
+        "company": "Собственный канал к плательщику вне банков (анализ).",
+        "bullets": [
+         "Регистрация на app.tezode.az",
+         "Партнёры: аэропорт, АЖД, Baku Convention Center, ТРЦ, ЖК",
+         "Тарифы и лимиты не опубликованы"
+        ],
+        "url": "https://tezode.az/"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "nav": "Стек и доверие",
+   "title": "Стек услуг, лояльность и стандарты",
+   "blocks": [
+    {
+     "type": "split",
+     "left": {
+      "span": 7,
+      "blocks": [
+       {
+        "type": "ladder",
+        "title": "Как банк наращивает стек услуг Azericard (анализ)",
+        "axis": "Глубина интеграции ↑",
+        "steps": [
+         {
+          "title": "1. Процессинг карт",
+          "sub": "Вход в сеть",
+          "color": "emerald",
+          "level": 12,
+          "text": "Эмиссия и авторизация карт банка.",
+          "modal": {
+           "badge": "Стек · 1",
+           "title": "Процессинг карт банка",
+           "summary": "Базовая услуга: банк выпускает карты и проводит операции через Azericard.",
+           "client": "Карты работают в общей сети.",
+           "company": "Базовая плата за процессинг (анализ).",
+           "bullets": [
+            "Тарифы не публикуются",
+            "Партнёры перечислены на странице «О нас»"
+           ],
+           "url": "https://www.azericard.com/az/haqqimizda"
+          }
+         },
+         {
+          "title": "2. ATM и POS",
+          "sub": "Физическая сеть",
+          "color": "sky",
+          "level": 26,
+          "text": "Банкоматы и терминалы банка-эквайера.",
+          "modal": {
+           "badge": "Стек · 2",
+           "title": "ATM и POS эквайринг",
+           "summary": "Банк обслуживает чужие карты в своих банкоматах и терминалах.",
+           "client": "Клиенты получают наличные и оплату в точках.",
+           "company": "Объём эквайринговых операций.",
+           "bullets": [
+            "Страницы ATM и POS не открывались",
+            "Отчётность — в Business 360"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/pos-acquiring"
+          }
+         },
+         {
+          "title": "3. E-commerce",
+          "sub": "Онлайн-мерчанты",
+          "color": "sky",
+          "level": 40,
+          "text": "Шлюз для сайтов: виджет, подписки, ссылки.",
+          "modal": {
+           "badge": "Стек · 3",
+           "title": "E-commerce эквайринг",
+           "summary": "Банк подключает интернет-магазины к шлюзу Azericard.",
+           "client": "Мерчант продаёт онлайн.",
+           "company": "Онлайн-оборот.",
+           "bullets": [
+            "Документация закрыта",
+            "Мультивалютность"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/e-commerce-acquiring"
+          }
+         },
+         {
+          "title": "4. SoftPOS",
+          "sub": "Микробизнес",
+          "color": "purple",
+          "level": 52,
+          "text": "Tap to Phone без терминала.",
+          "modal": {
+           "badge": "Стек · 4",
+           "title": "Tap to Phone",
+           "summary": "Банк выдаёт микробизнесу SoftPOS вместо терминала.",
+           "client": "Приём карт со смартфона.",
+           "company": "Новые мерчанты без затрат на железо.",
+           "bullets": [
+            "EMV, Visa и Mastercard",
+            "Чеки по SMS или e-mail"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/tap-to-phone"
+          }
+         },
+         {
+          "title": "5. Токены и 3DS-push",
+          "sub": "Цифровые карты",
+          "color": "accent",
+          "level": 66,
+          "text": "Apple Pay, Google Pay, push вместо SMS.",
+          "modal": {
+           "badge": "Стек · 5",
+           "title": "Токенизация и 3DS-push",
+           "summary": "Банк включает карты в Apple Pay и Google Pay и переводит 3DS на push.",
+           "client": "Оплата телефоном, быстрое подтверждение.",
+           "company": "Сервисы сверх базового процессинга (анализ).",
+           "bullets": [
+            "3D Secure 2.0",
+            "Push работает по Wi-Fi"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/3d-via-push-notification"
+          },
+          "highlight": true
+         },
+         {
+          "title": "6. Two Way Interface",
+          "sub": "Данные в АБС",
+          "color": "indigo",
+          "level": 80,
+          "text": "Операции по картам онлайн в ядре банка.",
+          "modal": {
+           "badge": "Стек · 6",
+           "title": "Two Way Interface",
+           "summary": "Операции и балансы идут в АБС банка в реальном времени.",
+           "client": "Управление картой в приложении.",
+           "company": "Процессор встроен в цифровые продукты банка.",
+           "bullets": [
+            "Лимиты, блокировка, PIN",
+            "Мгновенные уведомления"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/two-way-interface"
+          }
+         },
+         {
+          "title": "7. ASUX API",
+          "sub": "Платформа 2026+",
+          "color": "indigo",
+          "level": 94,
+          "text": "Индивидуальные API, все новые функции.",
+          "modal": {
+           "badge": "Стек · 7",
+           "title": "ASUX",
+           "summary": "Новые функции и требования платёжных систем — только на ASUX, с индивидуальными API под банк.",
+           "client": "Гибкая интеграция.",
+           "company": "Максимальная привязка банка (анализ).",
+           "bullets": [
+            "Открыта с начала 2026",
+            "Спецификации не опубликованы"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/asux"
+          },
+          "highlight": true
+         }
+        ]
+       }
+      ]
+     },
+     "right": {
+      "span": 5,
+      "blocks": [
+       {
+        "type": "rules",
+        "title": "Лояльность и доверие",
+        "style": "tinted",
+        "items": [
+         {
+          "color": "emerald",
+          "kicker": "Лояльность",
+          "cta": "У банков",
+          "title": "Своей программы лояльности нет",
+          "text": "Бонусы и кэшбэк по картам задают банки-эмитенты.",
+          "modal": {
+           "badge": "Механика · Лояльность",
+           "title": "Лояльность — на стороне банков",
+           "summary": "Azericard не ведёт бонусную программу; ближайшее — VIP Concierge и раздел «Акции» TezOde, который не открывался.",
+           "client": "Бонусы клиент получает от своего банка.",
+           "company": "Процессор нейтрален к программам банков (анализ).",
+           "bullets": [
+            "VIP Concierge — сервис, а не баллы",
+            "Акции TezOde не проверены"
+           ],
+           "url": "https://tezode.az/"
+          }
+         },
+         {
+          "color": "sky",
+          "kicker": "Доверие",
+          "cta": "Стандарты",
+          "title": "Безопасность как продукт",
+          "text": "PCI DSS, ISO 27001:2022, 3D Secure 2.0 и токенизация.",
+          "modal": {
+           "badge": "Механика · Безопасность",
+           "title": "Безопасность — главный аргумент для банков",
+           "summary": "Сайт выносит стандарты в отдельный блок: PCI DSS, ISO/IEC 27001:2022, 3D Secure 2.0, токенизация.",
+           "client": "Защищённые платежи.",
+           "company": "Сертификации — барьер входа для конкурентов (анализ).",
+           "bullets": [
+            "ISO 27001:2022 — с ноября 2024",
+            "Мониторинг 24/7"
+           ],
+           "url": "https://www.azericard.com/az"
+          }
+         }
+        ]
+       },
+       {
+        "type": "rules",
+        "title": "Стандарты и правила",
+        "items": [
+         {
+          "icon": "lock",
+          "color": "sky",
+          "title": "PCI DSS",
+          "text": "Стандарт защиты карточных данных.",
+          "modal": {
+           "badge": "Стандарт",
+           "title": "PCI DSS",
+           "summary": "Инфраструктура соответствует PCI DSS.",
+           "client": "Данные карт защищены.",
+           "company": "Обязательное условие для работы с сетями.",
+           "bullets": [
+            "Указан на главной",
+            "Применяется и к e-commerce"
+           ],
+           "url": "https://www.azericard.com/az"
+          }
+         },
+         {
+          "icon": "certificate",
+          "color": "indigo",
+          "title": "ISO/IEC 27001:2022",
+          "text": "Система управления ИБ по последней версии.",
+          "modal": {
+           "badge": "Стандарт",
+           "title": "ISO/IEC 27001:2022",
+           "summary": "Сертификация системы управления информационной безопасностью по версии 2022 года.",
+           "client": "Доверие к обработке данных.",
+           "company": "Аргумент в продажах банкам.",
+           "bullets": [
+            "Новость от 7 ноября 2024",
+            "Указан на главной"
+           ],
+           "url": "https://www.azericard.com/az"
+          }
+         },
+         {
+          "icon": "shield-check",
+          "color": "emerald",
+          "title": "3D Secure 2.0",
+          "text": "Аутентификация онлайн-платежей.",
+          "modal": {
+           "badge": "Стандарт",
+           "title": "3D Secure 2.0",
+           "summary": "Протокол подтверждения онлайн-оплат; есть push-вариант.",
+           "client": "Защита от мошенничества.",
+           "company": "Меньше спорных операций у банков.",
+           "bullets": [
+            "Push вместо SMS",
+            "Используется в e-commerce"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/3d-via-push-notification"
+          }
+         },
+         {
+          "icon": "key",
+          "color": "purple",
+          "title": "Токенизация",
+          "text": "Замена номера карты токеном в кошельках.",
+          "modal": {
+           "badge": "Стандарт",
+           "title": "Токенизация",
+           "summary": "Карты в Apple Pay и Google Pay хранятся как токены.",
+           "client": "Номер карты не передаётся продавцу.",
+           "company": "Основа мобильных платежей.",
+           "bullets": [
+            "Apple Pay и Google Pay",
+            "Указана на главной"
+           ],
+           "url": "https://www.azericard.com/az"
+          }
+         },
+         {
+          "icon": "device-mobile",
+          "color": "amber",
+          "title": "EMV для SoftPOS",
+          "text": "Tap to Phone сертифицирован Visa и Mastercard.",
+          "modal": {
+           "badge": "Стандарт",
+           "title": "EMV-сертификация Tap to Phone",
+           "summary": "SoftPOS соответствует международным стандартам EMV.",
+           "client": "Безопасная оплата на телефоне продавца.",
+           "company": "Можно продавать SoftPOS банкам.",
+           "bullets": [
+            "Сертификат Visa и Mastercard",
+            "Бесконтактные карты и смартфоны"
+           ],
+           "url": "https://www.azericard.com/az/xidmetler/tap-to-phone"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "nav": "Потоки",
+   "title": "Процессные потоки",
+   "hint": "Акций Azericard на сайте нет",
+   "blocks": [
+    {
+     "type": "flows",
+     "cols": 3,
+     "items": [
+      {
+       "color": "accent",
+       "tag": "Поток 1 · Онлайн-оплата",
+       "title": "Оплата на сайте с 3DS-push",
+       "steps": [
+        "Карта на сайте",
+        "Шлюз Azericard",
+        {
+         "text": "3DS: push в банке",
+         "gate": true
+        },
+        "Биометрия / PIN",
+        "Авторизация"
+       ],
+       "modal": {
+        "badge": "Поток · E-commerce",
+        "title": "Онлайн-оплата с подтверждением push",
+        "summary": "Покупатель вводит карту на сайте мерчанта, шлюз запускает 3D Secure, и в мобильном банке появляется push. После подтверждения операция авторизуется.",
+        "client": "Подтверждение без SMS-задержек.",
+        "company": "Выше доля успешных оплат.",
+        "bullets": [
+         "Дорожки: покупатель → мерчант → шлюз → банк-эмитент",
+         "Узкое место: интеграция push с приложением банка",
+         "Порядок шагов внутри систем — анализ"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/3d-via-push-notification"
+       }
+      },
+      {
+       "color": "emerald",
+       "tag": "Поток 2 · TezOde",
+       "title": "Оплата парковки по госномеру",
+       "steps": [
+        "Регистрация в TezOde",
+        "Въезд на парковку",
+        {
+         "text": "Распознан госномер",
+         "gate": true
+        },
+        "Автосписание",
+        "Выезд без очереди"
+       ],
+       "modal": {
+        "badge": "Поток · TezOde",
+        "title": "Оплата парковки по госномеру",
+        "summary": "Пользователь регистрируется в TezOde, а на парковке партнёра оплата списывается автоматически по госномеру.",
+        "client": "Без приложения, карты и очереди.",
+        "company": "Прямой B2C-канал Azericard.",
+        "bullets": [
+         "Партнёры парковок: Parqour, Mallenom",
+         "Узкое место: распознавание номера у партнёра",
+         "Детали шагов — анализ по описанию TezOde"
+        ],
+        "url": "https://tezode.az/"
+       }
+      },
+      {
+       "color": "amber",
+       "tag": "Поток 3 · P2P",
+       "title": "Перевод Kart Transfer",
+       "steps": [
+        "Номер карты / телефона",
+        "Расчёт комиссии",
+        {
+         "text": "Подтверждение",
+         "gate": true
+        },
+        "Обработка онлайн",
+        "Зачисление сразу"
+       ],
+       "modal": {
+        "badge": "Поток · P2P",
+        "title": "Перевод с карты на карту",
+        "summary": "Клиент указывает карту, телефон или ID получателя, видит комиссию, подтверждает перевод, и деньги приходят в реальном времени.",
+        "client": "Мгновенный перевод любому банку, в том числе за рубеж.",
+        "company": "Комиссия с переводов.",
+        "bullets": [
+         "Каналы: приложения, интернет-банк, ATM, терминалы",
+         "Обязательное подтверждение протоколом безопасности"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/kart-transfer"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "nav": "Интеграции",
+   "title": "Интеграции и партнёры",
+   "blocks": [
+    {
+     "type": "bento",
+     "title": "Технический слой",
+     "cols": 4,
+     "items": [
+      {
+       "icon": "arrows-left-right",
+       "color": "amber",
+       "title": "Two Way Interface",
+       "mono": true,
+       "tags": [
+        "online",
+        "Core Banking"
+       ],
+       "modal": {
+        "badge": "Для банков · Обмен",
+        "title": "Two Way Interface",
+        "summary": "Двусторонний онлайн-обмен: авторизации, балансы и история операций сразу передаются в АБС банка.",
+        "client": "Банк даёт клиенту управление картой в приложении: лимиты, блокировка, PIN, уведомления.",
+        "company": "Делает процессинг частью цифровых продуктов банка.",
+        "bullets": [
+         "Основа интернет- и мобильного банкинга",
+         "Новые функции переходят на ASUX"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/two-way-interface"
+       }
+      },
+      {
+       "icon": "plugs-connected",
+       "color": "accent",
+       "title": "ASUX API",
+       "mono": true,
+       "tags": [
+        "custom API",
+        "HA",
+        "LB"
+       ],
+       "modal": {
+        "badge": "Для банков · Платформа",
+        "title": "ASUX — Advanced Solution for Universal Exchange",
+        "summary": "Открыта для интеграции с начала 2026 года. Все новые функции и требования платёжных систем будут реализованы только на ней.",
+        "client": "Индивидуальные API под требования банка, масштабирование и мониторинг.",
+        "company": "Переводит банки на новую платформу и закрепляет их.",
+        "bullets": [
+         "High Availability, балансировка, кластеризация",
+         "Спецификаций и сроков миграции публично нет"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/asux"
+       }
+      },
+      {
+       "icon": "code",
+       "color": "sky",
+       "title": "E-commerce gateway",
+       "mono": true,
+       "tags": [
+        "tr_type",
+        "p_sign",
+        "backref"
+       ],
+       "modal": {
+        "badge": "Техника · Шлюз",
+        "title": "E-commerce gateway: что известно",
+        "summary": "Официальной документации нет. Неофициальная Ruby-библиотека показывает запрос с терминалом и секретным ключом, типы операций tr_type 0 (авторизация) и 21 (завершение), подпись p_sign и возврат на backref.",
+        "client": "Разработчик может ориентироваться на сторонний код.",
+        "company": "Закрытость удерживает интеграции у банков-эквайеров (анализ).",
+        "bullets": [
+         "Библиотека не связана с Azericard",
+         "Последний копирайт — 2023, данные могут устареть",
+         "Хосты и алгоритм подписи в README не указаны"
+        ],
+        "url": "https://github.com/NARKOZ/azericard"
+       }
+      },
+      {
+       "icon": "shield-check",
+       "color": "emerald",
+       "title": "3DS 2.0 + push",
+       "mono": true,
+       "tags": [
+        "3DS2",
+        "push",
+        "biometric"
+       ],
+       "modal": {
+        "badge": "Для банков · Безопасность",
+        "title": "3D via Push Notification",
+        "summary": "Эволюция 3D Secure: вместо SMS-кода — push в приложении банка, подтверждение биометрией или PIN.",
+        "client": "Клиент подтверждает быстрее, даже по Wi-Fi.",
+        "company": "Банк экономит на SMS, растёт доля успешных онлайн-оплат.",
+        "bullets": [
+         "Защита от перехвата SMS",
+         "Нужна интеграция с мобильным банком"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/3d-via-push-notification"
+       }
+      },
+      {
+       "icon": "key",
+       "color": "purple",
+       "title": "Токенизация",
+       "mono": true,
+       "tags": [
+        "Apple Pay",
+        "Google Pay"
+       ],
+       "modal": {
+        "badge": "Держателям карт · Кошелёк",
+        "title": "Apple Pay",
+        "summary": "Токенизация карт банков-партнёров для оплаты с iPhone и часов через Apple Wallet.",
+        "client": "Оплата телефоном.",
+        "company": "Банки получают Apple Pay через процессора без своей интеграции (анализ).",
+        "bullets": [
+         "Детальная страница не открывалась",
+         "Подключение — через банк-эмитент"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/apple-pay"
+       }
+      },
+      {
+       "icon": "device-mobile",
+       "color": "rose",
+       "title": "SoftPOS",
+       "mono": true,
+       "tags": [
+        "EMV",
+        "NFC"
+       ],
+       "modal": {
+        "badge": "Для мерчантов · SoftPOS",
+        "title": "Tap to Phone",
+        "summary": "Приложение превращает смартфон продавца в терминал для бесконтактной оплаты. Сертифицировано Visa и Mastercard по стандартам EMV.",
+        "client": "Микробизнес, курьеры и такси принимают карты без покупки терминала.",
+        "company": "Снижает порог входа и расширяет безналичную сеть.",
+        "bullets": [
+         "Чеки по SMS или e-mail",
+         "Подходит сезонной и уличной торговле"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/tap-to-phone"
+       }
+      },
+      {
+       "icon": "chart-line-up",
+       "color": "indigo",
+       "title": "Business 360",
+       "mono": true,
+       "tags": [
+        "reports",
+        "terminals"
+       ],
+       "modal": {
+        "badge": "Для мерчантов · Кабинет",
+        "title": "Business 360 Portal",
+        "summary": "Кабинет с оборотом эквайринга в реальном времени, управлением терминалами, выписками, сверкой реестров, лимитами и правами сотрудников.",
+        "client": "Мерчант видит продажи и терминалы в одном месте.",
+        "company": "Канал допродажи: заявки на новые сервисы — из интерфейса.",
+        "bullets": [
+         "Аналитика покупок и выручки",
+         "Обращения в поддержку из кабинета"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/business-360-portal"
+       }
+      },
+      {
+       "icon": "warning-circle",
+       "color": "slate",
+       "title": "Публичных доков нет",
+       "mono": true,
+       "tags": [
+        "no sandbox",
+        "contact form"
+       ],
+       "modal": {
+        "badge": "Техника · Пробел",
+        "title": "Документация, песочница и SDK не опубликованы",
+        "summary": "Ни на azericard.com, ни на tezode.az, ни на странице ABB ePOS нет описания API, тестовой среды или SDK. Единственный путь — форма «Связаться».",
+        "client": "Интегратор не может начать работу сам.",
+        "company": "Портал разработчика ускорил бы подключения (анализ).",
+        "bullets": [
+         "ABB ePOS тоже предлагает только связаться",
+         "Две параллельные платформы: Two Way и ASUX"
+        ],
+        "url": "https://abb-bank.az/en/biznes/korporativ/online-xidmetler-korporativ/elektron-ticaret"
+       }
+      }
+     ]
+    },
+    {
+     "type": "bento",
+     "title": "Партнёрские контуры",
+     "cols": 3,
+     "items": [
+      {
+       "icon": "bank",
+       "color": "amber",
+       "title": "Банки-партнёры",
+       "tags": [
+        "PASHA",
+        "ABB",
+        "Xalq",
+        "AccessBank"
+       ],
+       "foot": [
+        "Банку: готовый стек",
+        "Azericard: выручка"
+       ],
+       "modal": {
+        "badge": "Партнёры · Банки",
+        "title": "Банки на процессинге Azericard",
+        "summary": "На странице «О нас»: PASHA Bank, Premium Bank, Ziraat Bankası, Bank Avrasiya, TuranBank, Yelo Bank, Rabitəbank, ABB, Xalq Bank, Bank Respublika, AccessBank, AFB Bank, Expressbank, IBA Moscow.",
+        "client": "Процессинг без своей инфраструктуры.",
+        "company": "Основной источник выручки (анализ).",
+        "bullets": [
+         "На главной заявлено больше партнёров, чем в списке",
+         "Новая модель межбанковской интеграции — ноябрь 2025"
+        ],
+        "url": "https://www.azericard.com/az/haqqimizda"
+       }
+      },
+      {
+       "icon": "wallet",
+       "color": "sky",
+       "title": "GoldenPay",
+       "tags": [
+        "Платёжный сервис"
+       ],
+       "foot": [
+        "Сервису: процессинг",
+        "Azericard: оборот"
+       ],
+       "modal": {
+        "badge": "Партнёры · Финтех",
+        "title": "GoldenPay",
+        "summary": "Единственный небанковский партнёр в списке «О нас».",
+        "client": "Доступ к карточной инфраструктуре.",
+        "company": "Оборот от финтеха.",
+        "bullets": [
+         "Условия не раскрыты",
+         "Роль в экосистеме не описана"
+        ],
+        "url": "https://www.azericard.com/az/haqqimizda"
+       }
+      },
+      {
+       "icon": "credit-card",
+       "color": "purple",
+       "title": "Платёжные сети",
+       "tags": [
+        "Visa",
+        "Mastercard",
+        "Amex"
+       ],
+       "foot": [
+        "Клиенту: карта в мире",
+        "Azericard: статус"
+       ],
+       "modal": {
+        "badge": "Партнёры · Сети",
+        "title": "Международные платёжные системы",
+        "summary": "Tap to Phone сертифицирован Visa и Mastercard; ABB ePOS принимает Visa, Mastercard и American Express.",
+        "client": "Карты работают за рубежом.",
+        "company": "Сертифицированный процессор.",
+        "bullets": [
+         "Требования сетей — только на ASUX",
+         "Список сетей на сайте Azericard не приведён"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/tap-to-phone"
+       }
+      },
+      {
+       "icon": "device-mobile",
+       "color": "emerald",
+       "title": "Apple и Google",
+       "tags": [
+        "Apple Pay",
+        "Google Pay"
+       ],
+       "foot": [
+        "Клиенту: оплата телефоном",
+        "Банку: без своей интеграции"
+       ],
+       "modal": {
+        "badge": "Партнёры · Кошельки",
+        "title": "Apple Pay и Google Pay",
+        "summary": "Azericard токенизирует карты банков для обоих кошельков.",
+        "client": "Оплата телефоном и часами.",
+        "company": "Сервис в стеке для банков.",
+        "bullets": [
+         "iOS, Android, Wear OS",
+         "Условия партнёрства не публикуются"
+        ],
+        "url": "https://www.azericard.com/az/xidmetler/google-pay"
+       }
+      },
+      {
+       "icon": "car",
+       "color": "accent",
+       "title": "Партнёры TezOde",
+       "tags": [
+        "Парковки",
+        "АЗС",
+        "ASAN"
+       ],
+       "foot": [
+        "Клиенту: без очереди",
+        "Azericard: прямой канал"
+       ],
+       "modal": {
+        "badge": "Партнёры · TezOde",
+        "title": "Партнёры TezOde",
+        "summary": "Parqour, Mallenom, аэропорт имени Гейдара Алиева, АЖД, Baku Convention Center, Günəş Petrol, ASAN xidmət, торговые центры и жилые комплексы.",
+        "client": "Оплата по госномеру.",
+        "company": "Собственная B2C-сеть.",
+        "bullets": [
+         "Формы для новых партнёров нет",
+         "Раздел «Партнёры» не открывался"
+        ],
+        "url": "https://tezode.az/"
+       }
+      },
+      {
+       "icon": "flag",
+       "color": "slate",
+       "title": "Госпроекты",
+       "tags": [
+        "COP29",
+        "ASAN xidmət"
+       ],
+       "foot": [
+        "Государству: инфраструктура",
+        "Azericard: репутация"
+       ],
+       "modal": {
+        "badge": "Партнёры · Государство",
+        "title": "Государственные и национальные проекты",
+        "summary": "Azericard обеспечил платёжную инфраструктуру для участников COP29 (ноябрь 2024) и принимает сборы ASAN xidmət через TezOde.",
+        "client": "Безналичные платежи на крупных событиях и в госуслугах.",
+        "company": "Роль национального оператора.",
+        "bullets": [
+         "Новость о COP29 не открывалась — по заголовку",
+         "ASAN — через TezOde"
+        ],
+        "url": "https://www.azericard.com/az/xeberler/cop29-maliyye-helleri"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Сайт Azericard",
+   "links": [
+    {
+     "text": "Главная",
+     "url": "https://www.azericard.com/az"
+    },
+    {
+     "text": "О нас",
+     "url": "https://www.azericard.com/az/haqqimizda"
+    },
+    {
+     "text": "Услуги",
+     "url": "https://www.azericard.com/az/xidmetler"
+    },
+    {
+     "text": "Платёжное окно",
+     "url": "https://www.azericard.com/az/odenisler"
+    },
+    {
+     "text": "Новость: межбанковская интеграция",
+     "url": "https://www.azericard.com/az/xeberler/banklararasi-emekdasliq"
+    },
+    {
+     "text": "Заявление о сбое 24.06.2026",
+     "url": "https://www.azericard.com/az/xeberler/azerikard-prosessinq-merkezinin-achiqlamasi-yenilenib"
+    }
+   ]
+  },
+  {
+   "title": "Страницы услуг",
+   "links": [
+    {
+     "text": "E-commerce Acquiring",
+     "url": "https://www.azericard.com/az/xidmetler/e-commerce-acquiring"
+    },
+    {
+     "text": "Business 360 Portal",
+     "url": "https://www.azericard.com/az/xidmetler/business-360-portal"
+    },
+    {
+     "text": "ASUX",
+     "url": "https://www.azericard.com/az/xidmetler/asux"
+    },
+    {
+     "text": "Two Way Interface",
+     "url": "https://www.azericard.com/az/xidmetler/two-way-interface"
+    },
+    {
+     "text": "Kart Transfer",
+     "url": "https://www.azericard.com/az/xidmetler/kart-transfer"
+    },
+    {
+     "text": "Tap to Phone",
+     "url": "https://www.azericard.com/az/xidmetler/tap-to-phone"
+    },
+    {
+     "text": "3D via Push",
+     "url": "https://www.azericard.com/az/xidmetler/3d-via-push-notification"
+    }
+   ]
+  },
+  {
+   "title": "Внешние источники",
+   "links": [
+    {
+     "text": "TezOde",
+     "url": "https://tezode.az/"
+    },
+    {
+     "text": "ABB — E-commerce (ePOS)",
+     "url": "https://abb-bank.az/en/biznes/korporativ/online-xidmetler-korporativ/elektron-ticaret"
+    },
+    {
+     "text": "GitHub NARKOZ/azericard (неофициально)",
+     "url": "https://github.com/NARKOZ/azericard"
+    },
+    {
+     "text": "Wikipedia — AzeriCard",
+     "url": "https://en.wikipedia.org/wiki/AzeriCard"
+    }
+   ]
+  }
+ ]
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>
+
+</body></html>

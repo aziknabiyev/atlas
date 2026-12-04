@@ -1,0 +1,948 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>BA-разбор COMFY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-u-up-left:before{content:"\e08a"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-clockwise:before{content:"\e094"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-bank:before{content:"\e0b4"}.ph.ph-briefcase:before{content:"\e0ee"}.ph.ph-calendar-x:before{content:"\e10c"}.ph.ph-chat-circle-text:before{content:"\e16e"}.ph.ph-chats-circle:before{content:"\e17e"}.ph.ph-clock:before{content:"\e19a"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-credit-card:before{content:"\e1d2"}.ph.ph-device-mobile:before{content:"\e1e0"}.ph.ph-gift:before{content:"\e276"}.ph.ph-hand-coins:before{content:"\ea8c"}.ph.ph-house-line:before{content:"\e2c4"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-lock-key:before{content:"\e2fe"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-map-pin:before{content:"\e316"}.ph.ph-moon:before{content:"\e330"}.ph.ph-package:before{content:"\e390"}.ph.ph-prohibit:before{content:"\e3de"}.ph.ph-receipt:before{content:"\e3ec"}.ph.ph-recycle:before{content:"\e75a"}.ph.ph-robot:before{content:"\e762"}.ph.ph-scales:before{content:"\e750"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-shopping-cart:before{content:"\e41e"}.ph.ph-sparkle:before{content:"\e6a2"}.ph.ph-stack:before{content:"\e466"}.ph.ph-storefront:before{content:"\e470"}.ph.ph-sun:before{content:"\e472"}.ph.ph-tag:before{content:"\e478"}.ph.ph-television:before{content:"\e754"}.ph.ph-text-aa:before{content:"\e6ee"}.ph.ph-truck:before{content:"\e4b4"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-u-up-left:before{content:"\e08a"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-clockwise:before{content:"\e094"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-bank:before{content:"\e0b4"}.ph-fill.ph-briefcase:before{content:"\e0ee"}.ph-fill.ph-calendar-x:before{content:"\e10c"}.ph-fill.ph-chat-circle-text:before{content:"\e16e"}.ph-fill.ph-chats-circle:before{content:"\e17e"}.ph-fill.ph-clock:before{content:"\e19a"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-credit-card:before{content:"\e1d2"}.ph-fill.ph-device-mobile:before{content:"\e1e0"}.ph-fill.ph-gift:before{content:"\e276"}.ph-fill.ph-hand-coins:before{content:"\ea8c"}.ph-fill.ph-house-line:before{content:"\e2c4"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-lock-key:before{content:"\e2fe"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-map-pin:before{content:"\e316"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-package:before{content:"\e390"}.ph-fill.ph-prohibit:before{content:"\e3de"}.ph-fill.ph-receipt:before{content:"\e3ec"}.ph-fill.ph-recycle:before{content:"\e75a"}.ph-fill.ph-robot:before{content:"\e762"}.ph-fill.ph-scales:before{content:"\e750"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-shopping-cart:before{content:"\e41e"}.ph-fill.ph-sparkle:before{content:"\e6a2"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-tag:before{content:"\e478"}.ph-fill.ph-television:before{content:"\e754"}.ph-fill.ph-text-aa:before{content:"\e6ee"}.ph-fill.ph-truck:before{content:"\e4b4"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 30 142 62; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const U = {
+  home: 'https://comfy.ua/ua/',
+  about: 'https://comfy.ua/ua/landing/aboutus.html',
+  bonus: 'https://comfy.ua/ua/landing/welcom.html',
+  cashbox: 'https://comfy.ua/ua/keshbechnytsia/',
+  actions: 'https://comfy.ua/ua/actions/',
+  bf: 'https://comfy.ua/ua/black-friday/',
+  credit: 'https://comfy.ua/ua/landing/crediting.html',
+  delivery: 'https://comfy.ua/ua/landing/courier_delivery_self.html',
+  pay: 'https://comfy.ua/ua/landing/oplata.html',
+  trade: 'https://comfy.ua/ua/tradein-products/',
+  partners: 'https://comfy.ua/ua/landing/partners.html',
+  pdp: 'https://comfy.ua/ua/kofemashina-philips-ep3347-90.html',
+  refurb: 'https://comfy.ua/ua/gadgets-refurbished/',
+  outlet: 'https://comfy.ua/ua/outlet/',
+  soft: 'https://comfy.ua/ua/software-and-subscriptions/',
+  gift: 'https://comfy.ua/ua/gift-cards/',
+  corp: 'https://comfy.ua/ua/landing/for_corporate_clients.html',
+  fMarket: 'https://forbes.ua/news/comfy-zapuskaje-marketpleis-iz-tovarami-vid-partneriv-23092026-42298',
+  f2025: 'https://forbes.ua/news/vitorg-comfy-u-2025-mu-perevishchiv-558-mlrd-grn-tse-na-17-bilshe-nizh-rik-tomu-26022026-36662',
+  fQ1: 'https://forbes.ua/news/comfy-u-pershomu-kvartali-narostiv-vitorg-na-28-do-14-mlrd-grn-11052026-38715'
+};
+
+const PAGE = {
+  title: 'BA-разбор COMFY',
+  logo: 'CF',
+  brand: 'COMFY · COMFY.UA',
+  subtitle: 'Омниканальный ритейл техники · Маркетплейс · Рассрочка — визуальный BA-разбор',
+  date: '23.11.2026',
+  heroNote: 'Срез на 23.11.2026 · Механика без меняющихся цифр · Клик по карточке = детали',
+  h1: 'COMFY: визуальный разбор бизнес-модели и UX сайта',
+  defaultUrl: U.home,
+  labels: {
+    summary: 'Суть и механика',
+    client: 'Что получает клиент / партнёр',
+    company: 'Монетизация и выгода COMFY',
+    bullets: 'Условия, ограничения и наблюдения'
+  },
+  hero: { group: 'model', items: [
+    { icon: 'storefront', color: 'accent', kicker: 'Магазин рядом', label: 'Наличие = товар за час', modal: {
+      badge: 'Формула 1 · Омниканал',
+      title: 'Сеть магазинов как склад последней мили',
+      summary: 'Карточка товара показывает наличие в магазинах выбранного города и время готовности. Самовывоз бесплатный и при наличии готов примерно через час; магазины и «Comfy точки» работают как пункты выдачи онлайн-заказов.',
+      client: 'Покупатель видит, где товар есть прямо сейчас, и забирает его в тот же день без оплаты доставки.',
+      company: 'Онлайн-заказ приводит человека в магазин, где возможна допродажа; сеть заменяет собственную курьерскую логистику.',
+      bullets: ['Заказ до 19:00 можно забрать в тот же день.', 'Заказ ждёт в пункте выдачи ограниченное число дней.', 'Если товара нет, клиент выбирает дату привоза.'],
+      url: U.delivery } },
+    { icon: 'hand-coins', color: 'amber', kicker: 'Двигатель чека', label: 'Рассрочка на любой товар', modal: {
+      badge: 'Формула 2 · Финансирование покупки',
+      title: 'Каждый товар COMFY доступен в кредит или частями',
+      summary: 'На карточке рядом с ценой стоит ежемесячный платёж, а на отдельной странице сравниваются продукты рассрочки более десяти банков. Договор подписывается электронно, в том числе через Дія.Підпис.',
+      client: 'Дорогая техника покупается сейчас, а платится частями, часто без комиссии.',
+      company: 'Выше конверсия и средний чек; банки берут на себя кредитный риск.',
+      bullets: ['Минимальная сумма и число платежей зависят от банка.', 'Большинство продуктов — только при самовывозе из магазина.', 'Бонусы нельзя списать при кредите и оплате частями.', 'Для товаров маркетплейса рассрочка недоступна.'],
+      url: U.credit } },
+    { icon: 'gift', color: 'emerald', kicker: 'Удержание', label: 'Бонусы через приложение', modal: {
+      badge: 'Формула 3 · Лояльность',
+      title: 'Бонусная карта по номеру телефона и сезонная «Кешбечниця»',
+      summary: 'Бонус начисляется с каждого чека и тратится на следующую покупку. Сезонная механика «Кешбечниця» платит растущую награду за серию покупок и активируется только в приложении.',
+      client: 'Скидка на следующую покупку вплоть до полной стоимости товара.',
+      company: 'Повторные покупки, установки приложения и данные о клиенте для персональных цен.',
+      bullets: ['1 бонус = 1 гривна.', 'Бонусы становятся доступны не сразу после покупки.', 'Списание — от минимальной суммы чека.', 'Неиспользованные бонусы сгорают через год.'],
+      url: U.bonus } }
+  ] },
+  sections: [
+    { id: 'model', nav: 'Модель', title: 'Модель: участники и потоки ценности', hint: 'Клик по узлу схемы или карточке — детали', blocks: [
+      { type: 'valueflow',
+        nodes: {
+          L: { kicker: '1. ПОКУПАТЕЛЬ', title: 'Покупатель техники', sub: 'Сайт · приложение · магазин', color: 'emerald',
+               line: 'Выбирает онлайн, забирает в магазине или получает доставкой; платит сразу или частями.', modal: {
+            badge: 'Модель · Клиент', title: 'Покупатель: онлайн-выбор, офлайн-получение',
+            summary: 'По данным компании, большинство клиентов выбирают товар до визита в магазин. Сайт и приложение — витрина, магазин — точка получения и консультации.',
+            client: 'Сравнение, отзывы, наличие и платёж в месяц на одной странице, получение в удобном месте.',
+            company: 'Онлайн-трафик и данные о выборе, офлайн-допродажи сервисов и аксессуаров.',
+            bullets: ['Вход по телефону даёт бонусы и персональную цену.', 'Поддержка: телефон, чат на сайте, Telegram, Viber, Messenger.', 'Сайт работает на украинском и русском.'],
+            url: U.about } },
+          C: { kicker: '2. ЯДРО', title: 'COMFY', sub: 'Ритейл + маркетплейс', color: 'accent',
+               line: 'Зарабатывает на марже товаров, сервисах и подписках, а теперь и на продавцах маркетплейса.', modal: {
+            badge: 'Модель · Ядро', title: 'COMFY: омниканальный ритейлер, который становится маркетплейсом',
+            summary: 'Компания продаёт официальную технику через сеть магазинов, сайт и приложение. С осени 2026 года на сайте продаются и товары сторонних продавцов.',
+            client: 'Сертифицированная техника с официальной гарантией и единые правила покупки во всех каналах.',
+            company: 'Маржа товаров, платные сервисы, подписки, вознаграждение от банков-партнёров (оценка) и комиссия продавцов маркетплейса.',
+            bullets: ['Юрлицо — ТОВ «КОМФІ ТРЕЙД».', 'Компания называет себя лидером продаж техники в Украине.', 'Цифры масштаба — данные самой компании.'],
+            url: U.about } },
+          T: { kicker: '3. БАНКИ', title: 'Банки-партнёры', sub: 'Кредит и оплата частями', color: 'sky',
+               line: 'Финансируют покупку клиента и платят COMFY полную стоимость товара.', modal: {
+            badge: 'Модель · Финансы', title: 'Банки: рассрочка и POS-кредит',
+            summary: 'Продукты рассрочки нескольких банков сравниваются на одной странице: число платежей, комиссия, минимальная сумма. На логотипах — ПУМБ, УкрСиббанк, izibank, Альянс и другие.',
+            client: 'Покупка без накоплений, часто без комиссии.',
+            company: 'COMFY получает выручку сразу, риск несёт банк.',
+            bullets: ['Подпись договора электронно.', 'Многие продукты — только самовывоз.', 'Кто платит за 0% (банк или магазин), не публикуется.'],
+            url: U.credit } },
+          B: { kicker: '4. БРЕНДЫ И ПРОДАВЦЫ', title: 'Бренды и продавцы', sub: 'Скидки · маркетплейс', color: 'amber',
+               line: 'Бренды дают скидки и подарки в акциях; продавцы маркетплейса отгружают сами.', modal: {
+            badge: 'Модель · Поставщики', title: 'Бренды и продавцы маркетплейса',
+            summary: 'Большая часть акций — брендовые: скидка на линейку производителя на одну-две недели. Маркетплейс работает по модели дропшиппинга: продавец отправляет заказ сам, без складов COMFY.',
+            client: 'Больше скидок и ассортимента, продавец указан на карточке.',
+            company: 'Часть скидки оплачивает бренд (оценка), маркетплейс расширяет ассортимент без запасов.',
+            bullets: ['Товары разных продавцов оплачиваются отдельными заказами.', 'Публичных условий для продавцов на сайте нет — только e-mail.', 'Компания ставит цель кратно расширить число продавцов.'],
+            url: U.fMarket } },
+          R: { kicker: '5. ИНФРАСТРУКТУРА', title: 'Логистика и сервис', sub: 'Почты · курьеры · сервис', color: 'purple',
+               line: 'Национальные почты и курьеры доставляют туда, где нет магазина.', modal: {
+            badge: 'Модель · Инфраструктура', title: 'Логистические партнёры',
+            summary: 'Кроме самовывоза доступны курьер COMFY, iPOST в день заказа, Нова Пошта, Укрпошта и Meest — отделения, почтоматы и курьеры.',
+            client: 'Получение в любом городе и в удобный формат.',
+            company: 'Охват страны без собственной сети в каждом городе.',
+            bullets: ['Доставка в отделение часто идёт по акции за 1 ₴.', 'Курьер COMFY платный.', 'Доставку нельзя оплатить бонусами.'],
+            url: U.delivery } }
+        },
+        edges: {
+          LC: { label: 'Оплата · данные', color: 'accent' },
+          CL: { label: 'Товар · бонусы · сервис', color: 'emerald' },
+          CT: { label: 'Заявка на кредит', color: 'sky' },
+          CB: { label: 'Спрос · витрина', color: 'amber' },
+          CR: { label: 'Доставка' }
+        } },
+      { type: 'pillars', cols: 4, items: [
+        { icon: 'stack', color: 'accent', kicker: 'Каналы', title: 'Магазины, сайт, приложение', tags: ['Омниканал', 'Comfy точки', 'Маркетплейс'], modal: {
+          badge: 'Модель · Каналы', title: 'Где COMFY встречает клиента',
+          summary: 'Сеть магазинов по всей стране, сайт, приложение iOS/Android и пункты выдачи «Comfy точки». Приложение компания продвигает как основной канал лояльности.',
+          client: 'Один аккаунт по номеру телефона во всех каналах.',
+          company: 'Приложение снижает стоимость повторного контакта и даёт push-канал.',
+          bullets: ['Некоторые акции доступны только через приложение.', 'Онлайн-доля продаж растёт, по данным компании.', 'Магазины работают и как пункты выдачи.'],
+          url: U.f2025 } },
+        { icon: 'scales', color: 'amber', kicker: 'Кто за что платит', title: 'Клиент, банк, бренд', tags: ['Маржа', 'Банки', 'Co-op бренды'], modal: {
+          badge: 'Модель · Экономика', title: 'Кто оплачивает выгоду клиента',
+          summary: 'Клиент платит за товар и сервисы. Банк платит за товар при рассрочке. Бренды, по оценке аналитика, финансируют часть скидок в брендовых акциях.',
+          client: 'Скидка, рассрочка и бонус складываются в одну цену.',
+          company: 'Собственная маржа защищена: часть промо оплачивают партнёры.',
+          bullets: ['Распределение затрат на скидки не публикуется — это оценка.', 'Сервисы (гарантия, Comfy Care) — высокомаржинальная допродажа.', 'Бонусы — затрата COMFY, отложенная до следующей покупки.'],
+          url: U.actions } },
+        { icon: 'sparkle', color: 'emerald', kicker: 'UX-сильные стороны', title: 'Карточка товара', tags: ['Наличие за час', 'Платёж в месяц', 'ИИ-сводка отзывов'], modal: {
+          badge: 'Модель · UX', title: 'Сильные стороны интерфейса',
+          summary: 'Карточка товара сразу отвечает на четыре вопроса: где есть, когда привезут, сколько в месяц и что говорят покупатели. Корзина открывается сбоку и не уводит со страницы.',
+          client: 'Решение о покупке без переходов между страницами.',
+          company: 'Короче путь до корзины, выше конверсия и допродажа.',
+          bullets: ['Отзывы с меткой «Куплено в Comfy» и фото покупателей.', 'Аксессуары «Дешевше разом» и сервисы на карточке.', 'Фильтры со счётчиками и кнопкой «Запропонуй».'],
+          url: U.pdp } },
+        { icon: 'warning-circle', color: 'rose', kicker: 'Аудит BA: пробелы', title: 'Контент и доступность', tags: ['Разные даты акции', 'Чужие тексты', 'Обязательный вход'], modal: {
+          badge: 'Модель · Пробелы', title: 'Что нашлось при проверке сайта',
+          summary: 'В пиковую неделю на сайте расходятся даты акции, телефоны и тексты карточек. Оформление требует вход по телефону до выбора доставки.',
+          client: 'Риск запутаться в сроках акции и потерять доверие к описанию товара.',
+          company: 'Жалобы, лишняя нагрузка на поддержку и потеря заказов на шаге входа.',
+          bullets: ['Баннеры и SEO-текст «Чорна п\'ятниця» дают разные даты.', 'На карточке Philips внизу — описание другой модели; ИИ-сводка называет не то число отзывов.', 'Перемешанные буквы «ЧОНРА П\'ЯИНТЦЯ» стоят в тексте ссылок — экранный диктор читает бессмыслицу.', 'Страница «Партнерам» — только e-mail, без условий для продавцов.'],
+          url: U.bf } }
+      ] }
+    ] },
+    { id: 'products', nav: 'Продукты', title: 'Продуктовая матрица', hint: 'Фильтр по типу · клик по карточке — детали', blocks: [
+      { type: 'matrix', cols: 4,
+        filters: [
+          { key: 'retail', label: 'Каталог и форматы', short: 'Каталог', color: 'accent' },
+          { key: 'fin', label: 'Оплата и финансирование', short: 'Финансы', color: 'sky' },
+          { key: 'svc', label: 'Сервисы и подписки', short: 'Сервисы', color: 'purple' },
+          { key: 'get', label: 'Получение', short: 'Получение', color: 'emerald' },
+          { key: 'b2b', label: 'Новые модели и B2B', short: 'Новое', color: 'amber' }
+        ],
+        items: [
+          { cat: 'retail', icon: 'device-mobile', title: 'Техника и электроника', tagline: 'Смартфоны, ноутбуки, ТВ, кухня, дом', tags: ['Официальная гарантия', 'Сертификаты'], modal: {
+            badge: 'Каталог · Ядро', title: 'Основной каталог техники',
+            summary: 'Тринадцать разделов каталога: от смартфонов и энергообеспечения до техники для кухни и дома. Продаётся только официальная сертифицированная техника.',
+            client: 'Официальная гарантия производителя и возврат в течение 14 дней.',
+            company: 'Основной источник маржи и трафика.',
+            bullets: ['Каждый товар доступен в рассрочку.', 'На плитке — бонус за покупку.', 'Есть сравнение и избранное.'],
+            url: U.home } },
+          { cat: 'retail', icon: 'house-line', title: 'Дом, посуда, химия, зоотовары', tagline: 'Выход за пределы техники', tags: ['Частая покупка', 'Малый чек'], modal: {
+            badge: 'Каталог · Расширение', title: 'Категории частого спроса',
+            summary: 'Посуда, бытовая химия, текстиль, товары для дома и животных, детские товары. Эти категории дают повод заходить чаще, чем раз в несколько лет.',
+            client: 'Мелкие покупки там же, где и техника, с бонусами.',
+            company: 'Частота визитов и заполнение уровней «Кешбечниці».',
+            bullets: ['Маркетплейс должен расширить смежные категории.', 'Минимальный чек для бонусов отсекает самые мелкие покупки.', 'Для детских товаров идёт отдельная распродажа.'],
+            url: U.home } },
+          { cat: 'retail', icon: 'recycle', title: 'Восстановленные гаджеты', tagline: 'Refurbished-техника дешевле новой', tags: ['Refurbished', 'Цена ниже'], modal: {
+            badge: 'Каталог · Refurbished', title: 'Раздел восстановленных гаджетов',
+            summary: 'Отдельная витрина восстановленной техники. По данным компании, refurbished-планшеты — одна из самых быстрорастущих категорий.',
+            client: 'Брендовый гаджет дешевле нового.',
+            company: 'Новый ценовой сегмент без снижения цен на новую технику.',
+            bullets: ['Условия гарантии на refurbished не проверялись.', 'Раздел вынесен на главную.', 'Связан с логикой Trade-In.'],
+            url: U.refurb } },
+          { cat: 'retail', icon: 'tag', title: 'Розпродаж и КРАЩ', tagline: 'Уценка, аутлет, ограниченные цены', tags: ['Таймер', 'Аутлет'], modal: {
+            badge: 'Каталог · Распродажа', title: 'Аутлет и раздел «КРАЩ»',
+            summary: '«КРАЩ» — товары с минимальной ценой и таймером обратного отсчёта, «Розпродаж» — уценка и аутлет в магазинах и онлайн.',
+            client: 'Самая низкая цена на ограниченный срок.',
+            company: 'Расчистка стока и чувство срочности для конверсии.',
+            bullets: ['Метка «КРАЩ» видна на карточке товара.', 'Есть отдельный фильтр «КРАЩ online».', 'Таймер стоит на главной.'],
+            url: U.outlet } },
+          { cat: 'fin', icon: 'credit-card', title: 'Оплата', tagline: 'Наличные, карта онлайн, безнал', tags: ['При получении', 'Карта'], modal: {
+            badge: 'Финансы · Оплата', title: 'Способы оплаты',
+            summary: 'Наличными в магазине и при получении, картой на сайте через платёжный сервис, безналичным счётом для компаний.',
+            client: 'Выбор между предоплатой и оплатой при получении.',
+            company: 'Широкий выбор снижает отказы на шаге оплаты.',
+            bullets: ['Товар, оплаченный онлайн, выдаётся с идентификацией получателя.', 'Товары маркетплейса оплачиваются отдельно по каждому продавцу.', 'Для маркетплейса возможна заморозка средств платёжным сервисом.'],
+            url: U.pay } },
+          { cat: 'fin', icon: 'bank', title: 'Кредит и оплата частями', tagline: 'Продукты нескольких банков в одном окне', tags: ['Дія.Підпис', 'Досрочно'], modal: {
+            badge: 'Финансы · Рассрочка', title: 'Кредит и оплата частями',
+            summary: 'Таблица сравнения продуктов банков: число платежей, комиссия, минимальная и максимальная сумма. Многие продукты — без комиссии или с символической.',
+            client: 'Платёж в месяц виден на карточке, договор подписывается онлайн.',
+            company: 'Рост конверсии дорогих товаров; деньги поступают сразу.',
+            bullets: ['Большинство продуктов — только самовывоз.', 'Нельзя совместить со списанием бонусов.', 'Не применяется к товарам маркетплейса.', 'Досрочное погашение доступно.'],
+            url: U.credit } },
+          { cat: 'fin', icon: 'gift', title: 'Подарочные карты', tagline: 'Подарок в виде суммы на покупку', tags: ['Подарок', 'Предоплата'], modal: {
+            badge: 'Финансы · Подарки', title: 'Подарочные карты COMFY',
+            summary: 'Подарочные карты вынесены в шапку сайта. Условия карт на странице не проверялись.',
+            client: 'Готовый подарок, когда не знаешь, какую технику выбрать.',
+            company: 'Предоплата и новый покупатель, который приходит потратить карту.',
+            bullets: ['Ссылка в верхнем меню.', 'Сезонный спрос перед праздниками.', 'Условия не открывались.'],
+            url: U.gift } },
+          { cat: 'svc', icon: 'shield-check', title: 'Продлённая гарантия и Comfy Care', tagline: 'Защита техники после покупки', tags: ['Допродажа', 'Ремонт'], modal: {
+            badge: 'Сервисы · Защита', title: 'Продлённая гарантия, Comfy Care, «Хеппі-сервіс»',
+            summary: 'На карточке и в корзине предлагаются: продление гарантии ещё на год, Comfy Care на два года (ремонт или частичная компенсация), «Хеппі-сервіс» с бесплатным ремонтом негарантийной поломки.',
+            client: 'Спокойствие за дорогую технику после окончания гарантии.',
+            company: 'Высокомаржинальная допродажа к каждому чеку.',
+            bullets: ['Предлагается сразу после добавления в корзину.', 'Цена зависит от товара.', 'Comfy Care не распространяется на смартфоны и планшеты.'],
+            url: U.pdp } },
+          { cat: 'svc', icon: 'television', title: 'Подписки и софт', tagline: 'sweet.tv, Culinara, программы', tags: ['Цифровой товар', 'Партнёры'], modal: {
+            badge: 'Сервисы · Подписки', title: 'Сервисы, подписки и софт',
+            summary: 'Отдельный раздел цифровых товаров: ТВ-подписки sweet.tv, кулинарный сервис Culinara, программы. sweet.tv участвует в акции на главной.',
+            client: 'Подписка вместе с телевизором или кухонной техникой.',
+            company: 'Комиссия с цифровых сервисов без логистики.',
+            bullets: ['Акция sweet.tv: купи тариф ниже — получи выше.', 'Culinara предлагается к кухонной технике.', 'Условия подписок не проверялись.'],
+            url: U.soft } },
+          { cat: 'svc', icon: 'arrows-clockwise', title: 'Trade-In', tagline: 'Старое устройство в зачёт нового', tags: ['Смартфоны', 'Ноутбуки'], modal: {
+            badge: 'Сервисы · Trade-In', title: 'Обмен старого на новое',
+            summary: 'Страница Trade-In показывает каталог товаров, участвующих в программе, с фильтрами. Как оценивается старое устройство, на открытой странице не объяснено.',
+            client: 'Новый смартфон дешевле за счёт старого.',
+            company: 'Повод обновиться раньше и сырьё для refurbished-витрины (оценка).',
+            bullets: ['Пробел UX: нет калькулятора оценки на странице.', 'Есть фильтр «Персональная цена» после входа.', 'Основные категории — смартфоны, ноутбуки, планшеты.'],
+            url: U.trade } },
+          { cat: 'get', icon: 'storefront', title: 'Самовывоз', tagline: 'Бесплатно, при наличии — примерно через час', tags: ['Comfy точки', 'День в день'], modal: {
+            badge: 'Получение · Самовывоз', title: 'Самовывоз из магазина или Comfy точки',
+            summary: 'Бесплатно для любого товара. При наличии заказ готов примерно через час, заказ до вечера — в тот же день.',
+            client: 'Быстро и без оплаты доставки.',
+            company: 'Трафик в магазин и дешёвая последняя миля.',
+            bullets: ['Заказ хранится несколько дней.', 'Доставку можно заказать в магазине после оплаты.', 'Нужен номер заказа из SMS или Viber.'],
+            url: U.delivery } },
+          { cat: 'get', icon: 'truck', title: 'Доставка', tagline: 'Курьер COMFY, iPOST, почты', tags: ['Почтоматы', 'Курьер'], modal: {
+            badge: 'Получение · Доставка', title: 'Доставка по Украине',
+            summary: 'Курьер COMFY к указанному времени, iPOST в день заказа, Нова Пошта, Укрпошта и Meest — отделения, почтоматы, курьеры.',
+            client: 'Получение в любом городе.',
+            company: 'Охват без магазинов в каждом городе.',
+            bullets: ['Акция «доставка за 1 ₴» в отделение.', 'Курьер COMFY — платный.', 'Сроки и цена видны на карточке.'],
+            url: U.delivery } },
+          { cat: 'b2b', icon: 'storefront', title: 'Маркетплейс', tagline: 'Товары сторонних продавцов', tags: ['Дропшиппинг', 'С 2026'], modal: {
+            badge: 'Новое · Маркетплейс', title: 'Маркетплейс COMFY',
+            summary: 'Покупатель видит на сайте и в приложении товары COMFY и партнёров; продавец указан на карточке. Продавец доставляет сам, без складов COMFY.',
+            client: 'Шире ассортимент в знакомом магазине.',
+            company: 'Комиссия с продавцов без запасов; компания называет это стратегическим ответом на изменения рынка.',
+            bullets: ['Заказ формируется отдельно на каждого продавца.', 'Рассрочка для товаров маркетплейса недоступна.', 'Комиссии для продавцов не публикуются.'],
+            url: U.fMarket } },
+          { cat: 'b2b', icon: 'briefcase', title: 'Корпоративным клиентам', tagline: 'Безналичный счёт и сервис для бизнеса', tags: ['Безнал', 'B2B'], modal: {
+            badge: 'B2B · Компании', title: 'Покупка для бизнеса',
+            summary: 'Оплата безналичным счётом; доставка после поступления денег. На карточке есть сервис «Хеппі-сервіс для бізнесу».',
+            client: 'Документы для бухгалтерии и сервис для техники компании.',
+            company: 'Крупные чеки и корпоративные закупки.',
+            bullets: ['Отгрузка — после оплаты счёта.', 'Отдельной B2B-витрины не найдено.', 'Условия не открывались.'],
+            url: U.corp } }
+        ] }
+    ] },
+    { id: 'money', nav: 'Монетизация', title: 'Монетизация и лояльность', hint: 'Лестница — позиция на шкале, не реальные цифры', blocks: [
+      { type: 'split', left: { span: 7, blocks: [
+        { type: 'ladder', title: 'Как COMFY наращивает доход с одного клиента', axis: 'Доход с клиента ↑', steps: [
+          { title: '1. Вход по телефону', sub: 'Данные клиента', color: 'emerald', level: 12, text: 'Бонусы за вход и персональная цена.', modal: {
+            badge: 'Лестница · 1', title: 'Вход по телефону на шаге оформления',
+            summary: 'Оформление начинается с номера телефона или Google: за это обещан бонус на заказ.',
+            client: 'Бонусы и автоматическая привязка бонусной карты.', company: 'Идентифицированный клиент и канал коммуникаций.',
+            bullets: ['Без входа заказ не оформить.', 'Поддерживается вход через Google.', 'Код приходит сообщением или звонком.'], url: U.home } },
+          { title: '2. Товар со скидкой', sub: 'Трафик', color: 'emerald', level: 25, text: 'Акции, КРАЩ, доставка за 1 ₴.', modal: {
+            badge: 'Лестница · 2', title: 'Промо-цена как точка входа',
+            summary: 'Почти каждый популярный товар показан с зачёркнутой ценой; доставка в отделение по акции стоит символически.',
+            client: 'Видимая экономия.', company: 'Трафик и конверсия; часть скидок — за счёт брендов (оценка).',
+            bullets: ['Скидки обозначены суммой и процентом.', 'Таймеры усиливают срочность.', 'Сроки акций различаются по каналам.'], url: U.actions } },
+          { title: '3. Аксессуары', sub: 'Дешевше разом', color: 'amber', level: 40, text: 'Комплект к основному товару.', modal: {
+            badge: 'Лестница · 3', title: 'Аксессуары и комплекты',
+            summary: 'Блок «Дешевше разом» на карточке и «Це може знадобитися» в корзине.',
+            client: 'Всё нужное в одном заказе.', company: 'Рост чека на категориях с высокой маржой (оценка).',
+            bullets: ['Показывается сразу после добавления в корзину.', 'Подбирается к модели.', 'Часть аксессуаров со скидкой.'], url: U.pdp } },
+          { title: '4. Рассрочка', sub: 'Больше чек', color: 'sky', level: 55, text: 'Дорогая модель становится доступной.', modal: {
+            badge: 'Лестница · 4', title: 'Рассрочка поднимает выбор на модель дороже',
+            summary: 'Платёж в месяц показан рядом с ценой, поэтому сравнивается не цена, а ежемесячная сумма.',
+            client: 'Лучшая модель без накоплений.', company: 'Выше средний чек; банк платит сразу.',
+            bullets: ['Только товары продавца COMFY.', 'Чаще — самовывоз.', 'Бонусы не списываются.'], url: U.credit } },
+          { title: '5. Сервис и защита', sub: 'Высокая маржа', color: 'purple', level: 72, highlight: true, text: 'Гарантия, Comfy Care, Хеппі-сервіс.', modal: {
+            badge: 'Лестница · 5', title: 'Сервисные продукты',
+            summary: 'Продление гарантии и программы ремонта предлагаются на карточке и в корзине под заголовком «Страховка ніколи не зайва».',
+            client: 'Защита после окончания гарантии.', company: 'Одна из самых маржинальных строк чека (оценка).',
+            bullets: ['Несколько тарифов на выбор.', 'Сроки — один-два года.', 'Есть вариант для бизнеса.'], url: U.pdp } },
+          { title: '6. Подписки', sub: 'Цифровые сервисы', color: 'purple', level: 82, text: 'sweet.tv, Culinara, софт.', modal: {
+            badge: 'Лестница · 6', title: 'Подписки к технике',
+            summary: 'ТВ- и кулинарные подписки продаются к телевизорам и кухонной технике.',
+            client: 'Контент сразу вместе с устройством.', company: 'Комиссия без логистики и склада.',
+            bullets: ['Промо «тариф выше за ту же цену».', 'Раздел «Сервіси, підписки та софт».', 'Условия не проверялись.'], url: U.soft } },
+          { title: '7. Маркетплейс', sub: 'Комиссия продавцов', color: 'accent', level: 95, highlight: true, text: 'Доход без запасов.', modal: {
+            badge: 'Лестница · 7', title: 'Комиссия маркетплейса',
+            summary: 'Продавцы отгружают сами, COMFY даёт витрину и трафик.',
+            client: 'Шире ассортимент.', company: 'Доход с чужих товаров без складских затрат.',
+            bullets: ['Модель — дропшиппинг.', 'Комиссии не публикуются.', 'Цель — кратный рост числа продавцов.'], url: U.fMarket } }
+        ] } ] },
+        right: { span: 5, blocks: [
+          { type: 'rules', title: 'Две механики лояльности', style: 'tinted', items: [
+            { color: 'emerald', kicker: 'Постоянная', cta: 'Бонусная карта', title: 'Бонус с каждого чека', text: 'Карта = номер телефона; бонус виден на каждой плитке товара.', modal: {
+              badge: 'Лояльность · Бонусы', title: 'Бонусная программа COMFY',
+              summary: 'Бонусы начисляются за каждый чек и тратятся на следующие покупки в магазине и онлайн. На акционные товары с картой бонусы выше.',
+              client: 'Оплата следующей покупки бонусами вплоть до полной стоимости.', company: 'Возврат клиента и данные о покупках для персональных предложений.',
+              bullets: ['1 бонус = 1 гривна.', 'Доступны через две недели после покупки.', 'Нужен минимальный чек для списания.', 'Сгорают через год.'], url: U.bonus } },
+            { color: 'amber', kicker: 'Сезонная', cta: 'Только в приложении', title: 'Кешбечниця', text: 'Пять уровней: чем больше покупок, тем больше награда.', modal: {
+              badge: 'Лояльность · Кешбечниця', title: '«Кешбечниця»: серия покупок осенью',
+              summary: 'Активируется в приложении. Каждый уровень требует больше покупок и большей общей суммы; награда растёт быстрее порога первого уровня.',
+              client: 'Бонусы на новогодние подарки.', company: 'Частота покупок в пиковый сезон и установки приложения.',
+              bullets: ['Один день = одна покупка.', 'Только товары продавца COMFY.', 'Бонусы начисляются после окончания сбора и действуют ограниченно.'], url: U.cashbox } }
+          ] },
+          { type: 'rules', title: 'Правила и ограничения', items: [
+            { icon: 'clock', color: 'slate', title: 'Отложенная доступность', text: 'Бонус работает не сразу после покупки.', modal: { badge: 'Правила', title: 'Бонусы доступны не сразу', summary: 'Бонусы можно потратить только через две недели после начисления, если акция не задаёт другой срок.', client: 'Бонус — для следующей, а не текущей покупки.', company: 'Защита от возвратов и стимул вернуться.', bullets: ['Срок действия — год.', 'У акционных бонусов свои сроки.'], url: U.bonus } },
+            { icon: 'receipt', color: 'slate', title: 'Минимальный чек', text: 'Списание — от минимальной суммы.', modal: { badge: 'Правила', title: 'Минимальная сумма для списания', summary: 'Бонусами можно оплатить до 100% товара, но только в чеке выше порога.', client: 'Крупная скидка на покупку выше порога.', company: 'Бонус не тратится на мелочь.', bullets: ['Порог одинаков для магазина и сайта.', 'Доставку бонусами не оплатить.'], url: U.bonus } },
+            { icon: 'prohibit', color: 'rose', title: 'Не с рассрочкой', text: 'Кредит и бонусы не совмещаются.', modal: { badge: 'Правила', title: 'Бонусы и кредит несовместимы', summary: 'При оформлении кредита или оплаты частями бонусы не списываются. На карточке это не показано — только в FAQ.', client: 'Нужно выбрать: рассрочка или бонусы.', company: 'Экономия на бонусах в самых дорогих чеках.', bullets: ['Пробел UX: нет предупреждения на шаге оплаты.', 'Правило описано только в FAQ бонусной программы.'], url: U.bonus } },
+            { icon: 'arrow-u-up-left', color: 'slate', title: 'Возврат', text: 'Бонусы за возвращённый товар снимаются.', modal: { badge: 'Правила', title: 'Бонусы при возврате и обмене', summary: 'При возврате начисленные бонусы снимаются, потраченные — возвращаются на счёт. При обмене расчёт переносится на новый товар.', client: 'Потраченные бонусы не теряются.', company: 'Нет злоупотреблений через возвраты.', bullets: ['Возврат — 14 дней по закону.', 'При обмене бонусный расчёт переносится на новый товар.'], url: U.bonus } },
+            { icon: 'chat-circle-text', color: 'emerald', title: 'Бонус за отзыв', text: 'Отзыв о товаре вознаграждается бонусами.', modal: { badge: 'Правила', title: 'Бонусы за отзыв', summary: 'На карточке стоит плашка с бонусами за отзыв о купленном товаре.', client: 'Бонус за пару минут.', company: 'Свежий пользовательский контент и SEO.', bullets: ['Отзывы помечаются «Куплено в Comfy».', 'Условия плашки не открывались.'], url: U.pdp } }
+          ] }
+        ] } }
+    ] },
+    { id: 'promo', nav: 'Акции и потоки', title: 'Акции и процессные потоки', hint: 'Акции — архетипы механик, не конкретные даты', blocks: [
+      { type: 'campaigns', cols: 4, items: [
+        { color: 'accent', kicker: 'Флагман · раз в год', title: 'Чорна п\'ятниця', text: 'Неделя скидок на тысячи товаров, единый стиль всего сайта.', modal: {
+          badge: 'Акции · Флагман', title: '«Чорна п\'ятниця» в COMFY',
+          summary: 'Весь сайт переходит в стиль акции: бегущая строка, отдельная главная, метки на карточках. Акцию дополняют оплата частями и доставка по символической цене.',
+          client: 'Максимальные скидки года на подарки к праздникам.', company: 'Пик выручки и заказов; по данным компании, прошлогодняя неделя дала рост выручки, заказов и чека.',
+          bullets: ['Даты на баннерах и в тексте страницы расходятся.', 'Перемешанные буквы названия — в тексте сайта.', 'Скидки обозначены суммой и процентом.'], url: U.bf } },
+        { color: 'amber', kicker: 'Постоянно · 1–2 недели', title: 'Брендовые скидки', text: 'Скидка на линейку одного производителя.', modal: {
+          badge: 'Акции · Бренды', title: 'Брендовые акции',
+          summary: 'Основной поток акций: «до −N% на телевизоры бренда X», «купи пылесос — получи насадки». Список с фильтрами: скидки, кешбэки, подарки, розыгрыши, сервис.',
+          client: 'Постоянный выбор выгодных предложений.', company: 'Часть скидки — бюджет бренда (оценка), трафик в категорию.',
+          bullets: ['На карточке акции — отсчёт дней до конца.', 'Есть отдельная страница правил акций.', 'Встречаются опечатки в названиях акций.'], url: U.actions } },
+        { color: 'emerald', kicker: 'Сезон · приложение', title: 'Кешбечниця', text: 'Растущая награда за серию покупок.', modal: {
+          badge: 'Акции · Лояльность', title: '«Кешбечниця»',
+          summary: 'Игровая механика с уровнями: каждая покупка заполняет копилку, награда растёт с уровнем.',
+          client: 'Бонусы на подарки.', company: 'Частота покупок и установки приложения.',
+          bullets: ['Активация только в приложении.', 'Начисление после окончания сбора.', 'Короткий срок действия бонусов.'], url: U.cashbox } },
+        { color: 'sky', kicker: 'Постоянно · сервис', title: 'Доставка за 1 ₴', text: 'Символическая цена доставки в отделение.', modal: {
+          badge: 'Акции · Доставка', title: 'Доставка за 1 гривну',
+          summary: 'Метка «Доставка за 1₴» стоит на тысячах товаров и есть как отдельный фильтр.',
+          client: 'Нет барьера цены доставки.', company: 'Конверсия в городах без магазина.',
+          bullets: ['Действует для отделений почт.', 'Курьер COMFY — платный.', 'Условия акции не открывались.'], url: U.home } }
+      ] },
+      { type: 'flows', cols: 2, items: [
+        { color: 'accent', tag: 'Поток 1 · Онлайн-заказ', title: 'От карточки до получения', steps: ['Карточка: наличие и платёж', 'Корзина + сервисы', { text: 'Шлюз: вход по телефону', gate: true }, 'Доставка и оплата', { text: 'Есть в магазине?', gate: true }, 'Получение'], modal: {
+          badge: 'Поток 1 · Заказ', title: 'Онлайн-заказ с самовывозом',
+          summary: 'Покупатель видит наличие на карточке, кладёт товар в корзину, проходит вход по телефону и выбирает получение и оплату. Если товар есть в магазине, он готов примерно через час.',
+          client: 'Быстрое получение без доставки.', company: 'Трафик в магазин и данные клиента.',
+          bullets: ['Покупатель: карточка → корзина → вход → выбор получения.', 'Сайт: допродажа сервисов, бонус за вход.', 'Магазин: сборка или заказ к дате.', 'Узкое место: обязательный вход до выбора доставки; шаги после входа — допущение.'], url: U.delivery } },
+        { color: 'emerald', tag: 'Поток 2 · Лояльность', title: 'Бонус: от чека до списания', steps: ['Покупка по телефону', 'Начисление', { text: 'Возврат?', gate: true }, 'Ожидание', { text: 'Чек выше порога?', gate: true }, 'Списание'], modal: {
+          badge: 'Поток 2 · Бонусы', title: 'Путь бонуса',
+          summary: 'Бонус начисляется за чек, ждёт две недели, при возврате снимается, а тратится только в чеке выше порога и не при рассрочке.',
+          client: 'Скидка на следующую покупку.', company: 'Повторная покупка и защита от злоупотреблений.',
+          bullets: ['Касса/сайт: идентификация по номеру телефона.', 'Бонусная система: начисление, блокировка на срок, сгорание через год.', 'Кабинет: баланс и история.', 'Узкое место: бонус не помогает в текущей покупке.'], url: U.bonus } }
+      ] }
+    ] },
+    { id: 'ux', nav: 'UI/UX', title: 'UI/UX сайта: что работает и что мешает', hint: 'Проверена десктопная версия 23.11.2026', blocks: [
+      { type: 'bento', title: 'Что работает', cols: 3, items: [
+        { icon: 'map-pin', color: 'emerald', title: 'Наличие в городе на карточке', tags: ['Время готовности', 'Число магазинов'], text: 'Ответ «где и когда» до корзины.', modal: { badge: 'UX · Сильная сторона', title: 'Наличие и сроки на карточке', summary: 'Под названием товара — наличие в магазинах выбранного города и время готовности; справа — способы получения с датами и ценами.', client: 'Не нужно идти в корзину, чтобы узнать срок.', company: 'Меньше брошенных корзин из-за неожиданных условий.', bullets: ['Город меняется в шапке.', 'Есть вкладка наличия по магазинам.'], url: U.pdp } },
+        { icon: 'robot', color: 'emerald', title: 'ИИ-сводка отзывов', tags: ['Отзывы', 'Фото покупателей'], text: 'Главные плюсы товара одной фразой.', modal: { badge: 'UX · Сильная сторона', title: 'Сводка отзывов, созданная ИИ', summary: 'Над отзывами — короткое резюме и доля рекомендующих; ниже фото покупателей и отзывы с меткой «Куплено в Comfy».', client: 'Быстрое решение без чтения сотен отзывов.', company: 'Выше доверие и конверсия.', bullets: ['Пробел: в сводке указано не то число отзывов, что в счётчике.', 'Есть сортировка отзывов по дате и полезности.'], url: U.pdp } },
+        { icon: 'shopping-cart', color: 'emerald', title: 'Боковая корзина', tags: ['Без перехода', 'Допродажа'], text: 'Две кнопки и рекомендации в одной панели.', modal: { badge: 'UX · Сильная сторона', title: 'Панель «Товар додано до кошика»', summary: 'После «Купити» сбоку открывается панель: «Перейти до кошика», «Оформити замовлення», аксессуары и сервисы.', client: 'Можно продолжить покупки без потери страницы.', company: 'Допродажа в самый тёплый момент.', bullets: ['Внизу страницы появляется липкая плашка корзины.', 'Страховка сразу после добавления может раздражать.'], url: U.pdp } }
+      ] },
+      { type: 'bento', title: 'Что мешает', cols: 3, items: [
+        { icon: 'text-aa', color: 'rose', title: 'Перемешанные буквы в тексте', tags: ['Доступность', 'Поиск'], text: 'Креатив акции попал в настоящий текст ссылок.', modal: { badge: 'UX · Проблема', title: '«ЧОНРА П\'ЯИНТЦЯ» в тексте сайта', summary: 'Название акции с перемешанными буквами записано текстом, а не картинкой: так его читает экранный диктор и так его видит поиск по странице.', client: 'Незрячий пользователь слышит бессмыслицу.', company: 'Риск по доступности и потеря поиска по слову «чорна».', bullets: ['Решение: креатив в графике или CSS, в тексте и aria-label — правильное написание.', 'Касается шапки, бегущей строки и плитки категории.'], url: U.home } },
+        { icon: 'calendar-x', color: 'rose', title: 'Разные даты и телефоны', tags: ['Сроки акции', 'Контакты'], text: 'Баннер и текст страницы спорят о датах.', modal: { badge: 'UX · Проблема', title: 'Несогласованный контент', summary: 'Даты «Чорної п\'ятниці» на баннерах и в тексте страницы различаются; в FAQ бонусной программы указан другой номер горячей линии, чем в шапке. Страница 404 по умолчанию на русском.', client: 'Путаница в сроках и контактах.', company: 'Жалобы и нагрузка на поддержку.', bullets: ['Нужен единый источник дат и контактов для всех шаблонов.', 'Перед акцией — проверка контента.'], url: U.bf } },
+        { icon: 'lock-key', color: 'rose', title: 'Вход до оформления', tags: ['Телефон обязателен', 'Шаг 0'], text: '«3 шага» начинаются с четвёртого — входа.', modal: { badge: 'UX · Проблема', title: 'Обязательная авторизация', summary: 'Перед «Оформлення замовлення у 3 кроки» нужно ввести телефон и код или войти через Google; гостевого заказа не видно.', client: 'Лишний шаг перед покупкой.', company: 'Потеря части заказов на шаге входа.', bullets: ['Вход мотивирован бонусом.', 'Гипотеза для A/B: телефон как поле заказа, подтверждение позже.'], url: U.home } }
+      ] }
+    ] },
+    { id: 'partners', nav: 'Партнёры', title: 'Партнёры и каналы', hint: 'Публичного API для партнёров не найдено', blocks: [
+      { type: 'bento', cols: 3, items: [
+        { icon: 'bank', color: 'sky', title: 'Банки', tags: ['Рассрочка', 'POS-кредит'], foot: ['Клиенту: покупка частями', 'COMFY: оплата сразу'], modal: { badge: 'Партнёры · Банки', title: 'Банки-партнёры', summary: 'Несколько банков с продуктами кредита и оплаты частями; сравнение на одной странице.', client: 'Выбор условий рассрочки.', company: 'Конверсия и чек без кредитного риска.', bullets: ['На логотипах — ПУМБ, УкрСиббанк, izibank, Альянс и др.', 'Электронная подпись.'], url: U.credit } },
+        { icon: 'package', color: 'amber', title: 'Бренды-производители', tags: ['Акции', 'Подарки'], foot: ['Клиенту: скидки', 'COMFY: бюджет бренда'], modal: { badge: 'Партнёры · Бренды', title: 'Бренды', summary: 'Samsung, Philips, Lenovo, ASUS, LG, Sony, HyperX и другие участвуют в брендовых акциях.', client: 'Скидки и подарки.', company: 'Совместное финансирование промо (оценка).', bullets: ['Акции на 1–2 недели.', 'Брендовые страницы на сайте.'], url: U.actions } },
+        { icon: 'storefront', color: 'amber', title: 'Продавцы маркетплейса', tags: ['Дропшиппинг', 'Комиссия'], foot: ['Продавцу: трафик COMFY', 'COMFY: комиссия'], modal: { badge: 'Партнёры · Маркетплейс', title: 'Продавцы маркетплейса', summary: 'Отгружают заказы напрямую покупателю; оплата — отдельным заказом на продавца.', client: 'Больше ассортимента.', company: 'Доход без запасов.', bullets: ['Вход для продавцов — e-mail на странице «Партнерам».', 'Условия не опубликованы.'], url: U.partners } },
+        { icon: 'truck', color: 'purple', title: 'Логистика', tags: ['Нова Пошта', 'Укрпошта', 'Meest', 'iPOST'], foot: ['Клиенту: любой город', 'COMFY: охват'], modal: { badge: 'Партнёры · Логистика', title: 'Службы доставки', summary: 'Отделения, почтоматы и курьеры национальных почт плюс iPOST для доставки в день заказа.', client: 'Удобный формат получения.', company: 'Охват страны без своих складов в каждом городе.', bullets: ['Цена и дата видны на карточке.', 'Отдельные почтоматы и отделения для Meest.'], url: U.delivery } },
+        { icon: 'television', color: 'purple', title: 'Цифровые сервисы', tags: ['sweet.tv', 'Culinara'], foot: ['Клиенту: контент', 'COMFY: комиссия'], modal: { badge: 'Партнёры · Цифра', title: 'Подписки', summary: 'ТВ-подписки и кулинарный сервис продаются вместе с техникой.', client: 'Контент сразу с устройством.', company: 'Доход без логистики.', bullets: ['Акция sweet.tv на главной.', 'Culinara предлагается в сервисах к кухонной технике.'], url: U.soft } },
+        { icon: 'chats-circle', color: 'sky', title: 'Каналы поддержки', tags: ['Telegram', 'Viber', 'Messenger', 'Чат'], foot: ['Клиенту: ответ в мессенджере', 'COMFY: дешевле звонка'], modal: { badge: 'Каналы · Поддержка', title: 'Поддержка', summary: 'Бесплатные номера, чат на сайте и боты в мессенджерах, ежедневно.', client: 'Удобный канал связи.', company: 'Ниже стоимость обращения.', bullets: ['Номер в FAQ бонусов отличается от номера в шапке.', 'Работает ежедневно с утра до вечера.'], url: U.home } }
+      ] }
+    ] }
+  ],
+  sources: [
+    { title: 'Сайт COMFY', links: [
+      { text: 'Главная', url: U.home }, { text: 'Про компанію', url: U.about }, { text: 'Бонусна програма', url: U.bonus },
+      { text: 'Кешбечниця', url: U.cashbox }, { text: 'Акції', url: U.actions }, { text: 'Чорна п\'ятниця', url: U.bf } ] },
+    { title: 'Условия покупки', links: [
+      { text: 'Кредит і оплата частинами', url: U.credit }, { text: 'Доставка', url: U.delivery }, { text: 'Оплата', url: U.pay },
+      { text: 'Trade In', url: U.trade }, { text: 'Партнерам', url: U.partners }, { text: 'Карточка Philips EP3347/90', url: U.pdp } ] },
+    { title: 'Новости', links: [
+      { text: 'Forbes.ua: запуск маркетплейса', url: U.fMarket }, { text: 'Forbes.ua: итоги 2025', url: U.f2025 }, { text: 'Forbes.ua: I квартал 2026', url: U.fQ1 } ] }
+  ]
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>
+
+</body></html>

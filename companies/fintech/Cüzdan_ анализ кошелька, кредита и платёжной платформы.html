@@ -1,0 +1,809 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Cüzdan: анализ кошелька, кредита и платёжной платформы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-bank:before{content:"\e0b4"}.ph.ph-chart-line-up:before{content:"\e156"}.ph.ph-code:before{content:"\e1bc"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-credit-card:before{content:"\e1d2"}.ph.ph-device-mobile:before{content:"\e1e0"}.ph.ph-gift:before{content:"\e276"}.ph.ph-globe:before{content:"\e288"}.ph.ph-hand-coins:before{content:"\ea8c"}.ph.ph-hand-pointing:before{content:"\e29a"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-lightbulb:before{content:"\e2dc"}.ph.ph-link:before{content:"\e2e2"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-moon:before{content:"\e330"}.ph.ph-paper-plane-tilt:before{content:"\e398"}.ph.ph-plugs-connected:before{content:"\eb5a"}.ph.ph-qr-code:before{content:"\e3e6"}.ph.ph-scales:before{content:"\e750"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-sparkle:before{content:"\e6a2"}.ph.ph-stack:before{content:"\e466"}.ph.ph-storefront:before{content:"\e470"}.ph.ph-sun:before{content:"\e472"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-users-three:before{content:"\e68e"}.ph.ph-wallet:before{content:"\e68a"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-bank:before{content:"\e0b4"}.ph-fill.ph-chart-line-up:before{content:"\e156"}.ph-fill.ph-code:before{content:"\e1bc"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-credit-card:before{content:"\e1d2"}.ph-fill.ph-device-mobile:before{content:"\e1e0"}.ph-fill.ph-gift:before{content:"\e276"}.ph-fill.ph-globe:before{content:"\e288"}.ph-fill.ph-hand-coins:before{content:"\ea8c"}.ph-fill.ph-hand-pointing:before{content:"\e29a"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-lightbulb:before{content:"\e2dc"}.ph-fill.ph-link:before{content:"\e2e2"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-paper-plane-tilt:before{content:"\e398"}.ph-fill.ph-plugs-connected:before{content:"\eb5a"}.ph-fill.ph-qr-code:before{content:"\e3e6"}.ph-fill.ph-scales:before{content:"\e750"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-sparkle:before{content:"\e6a2"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-users-three:before{content:"\e68e"}.ph-fill.ph-wallet:before{content:"\e68a"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 10 127 176; --accent-2: 65 199 242; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const U = {
+  home: 'https://www.cuzdan.az/',
+  tar: 'https://www.cuzdan.az/tarifler',
+  kredit: 'https://www.cuzdan.az/onlayn-kredit',
+  rules: 'https://www.cuzdan.az/istifade-qaydalari',
+  biz: 'https://www.cuzdan.az/biznes',
+  about: 'https://www.cuzdan.az/biznes/haqqimizda',
+  pbl: 'https://www.cuzdan.az/biznes/mehsullar/pay-by-link',
+  api: 'https://www.cuzdan.az/biznes/mehsullar/api',
+  faq: 'https://www.cuzdan.az/biznes/tez-tez-verilen-suallar',
+  newsPt: 'https://www.cuzdan.az/biznes/xeberler/cuzdan-funksiyali-odenis-platformasini-istifadeye-verdi',
+  newsLic: 'https://www.cuzdan.az/biznes/xeberler/cuzdan-lisenziya-aldi',
+  pt: 'https://ai.paytabs.com/pr/cuzdan-llc-partners-with-paytabs-group-to-power-azerbaijans-digital-payments-future/',
+  ap: 'https://thearabianpost.com/cuzdan-unveils-paytabs-backed-payment-orchestration-platform/',
+  techaz: 'https://tech.az/en/posts/it-launched-a-payment-platform-with-wallet-functionality-5769',
+  panel: 'https://merchant.cuzdan.az/merchant/login'
+};
+
+const PAGE = {
+  title: 'Cüzdan: анализ кошелька, кредита и платёжной платформы',
+  logo: 'CÜ',
+  brand: 'CÜZDAN E-MONEY',
+  subtitle: 'Wallet · Online credit · Merchant payments — визуальный BA-разбор',
+  date: '18.11.2026',
+  heroNote: 'Срез на 18.11.2026 · Механика без меняющихся цифр · Клик по карточке = детали',
+  h1: 'Cüzdan: визуальный разбор кошелька и платёжной платформы',
+  defaultUrl: U.home,
+  labels: {
+    summary: 'Суть и продуктовая механика',
+    client: 'Что получает клиент / партнёр',
+    company: 'Монетизация и выгода Cüzdan',
+    bullets: 'Ключевые особенности, условия и ограничения'
+  },
+  hero: { group: 'model', items: [
+    { icon: 'wallet', color: 'accent', kicker: 'Единый счёт', label: 'Платёжный счёт Cüzdan',
+      modal: { badge: 'Формула 1 · Ядро', title: 'Платёжный счёт Cüzdan как точка сборки',
+        summary: 'Всё, что делает клиент, проходит через электронно-денежный платёжный счёт: переводы, QR, платежи и зачисление кредита. Счёт открывается сразу, а полный доступ даёт идентификация в приложении.',
+        client: 'Один баланс для переводов, платежей и полученного кредита, выписка 24/7 в личном кабинете.',
+        company: 'Деньги остаются внутри экосистемы: комиссия возникает, когда клиент выводит их на карту.',
+        bullets: ['Без идентификации действуют низкие лимиты по обороту и остатку, переводы и наличные недоступны.', 'Идентификация: анкета, фото удостоверения, видеозвонок с сотрудником.', 'Счёт получает уникальный номер и номер клиента.'],
+        url: U.rules } },
+    { icon: 'hand-coins', color: 'emerald', kicker: 'Кредит на баланс', label: 'Embafinans → кошелёк',
+      modal: { badge: 'Формула 2 · Кредит', title: 'Кредит партнёра зачисляется на баланс кошелька',
+        summary: 'Онлайн-кредит выдаёт BOKT «Embafinans», а Cüzdan даёт канал: заявка, подпись SİMA и зачисление на свой баланс. На зачисление Cüzdan берёт свой сервисный сбор.',
+        client: 'Кредит без банка и визита в офис, круглосуточно, с первым платежом со второго месяца.',
+        company: 'Сервисный сбор с суммы выдачи и новые деньги на балансе, которые можно тратить внутри Cüzdan.',
+        bullets: ['Кредитор и решение — на стороне Embafinans.', 'Условия видны в оферте до подписи.', 'Одобрение не гарантировано.'],
+        url: U.kredit } },
+    { icon: 'plugs-connected', color: 'sky', kicker: 'Оркестрация', label: 'Платформа на PayTabs',
+      modal: { badge: 'Формула 3 · B2B', title: 'Приём платежей на технологии PayTabs',
+        summary: 'Cüzdan Biznes построен на платформе оркестрации PayTabs Group и подключён к крупным банкам-эквайерам. Приём и выплаты работают в боевом режиме с октября 2025.',
+        client: 'Мерчант получает приём всех карт через одну интеграцию и бесплатное подключение.',
+        company: 'Индивидуальная комиссия с оборота мерчанта без собственной разработки процессинга.',
+        bullets: ['Маршрутизация платежей между несколькими провайдерами (по Arabian Post).', 'Банки-эквайеры не названы.', 'Для PayTabs это вход на рынок Азербайджана.'],
+        url: U.newsPt } }
+  ] },
+  sections: [
+    { id: 'model', nav: 'Модель', title: 'Модель: два фронта на одном счёте', hint: 'Клик по узлу схемы открывает разбор',
+      blocks: [
+        { type: 'valueflow', nodes: {
+          L: { kicker: '1. КЛИЕНТ (B2C)', title: 'Приложение Cüzdan', sub: 'Переводы · QR · кредит', color: 'emerald',
+            line: 'Физлицо держит баланс, переводит по номеру и получает кредит прямо на счёт.',
+            modal: { badge: 'Узел · Клиент', title: 'Физлицо в приложении Cüzdan',
+              summary: 'Мобильный кошелёк: перевод по номеру телефона, запрос денег, QR-переводы, пополнение мобильного и коммунальные платежи. Здесь же — заявка на онлайн-кредит.',
+              client: 'Переводы между кошельками без комиссии и без ограничений по времени.',
+              company: 'База пользователей, на которой зарабатывают вывод на карту и выдача кредита.',
+              bullets: ['Регистрация по номеру телефона.', 'Пополнение мобильного без комиссии.', 'Полный функционал — после идентификации.'],
+              url: U.home } },
+          C: { kicker: '2. ЯДРО', title: 'Cüzdan MMC (ЭДО)', sub: 'Счёт · идентификация · правила', color: 'accent',
+            line: 'Лицензированная электронно-денежная организация держит счета и правила.',
+            modal: { badge: 'Узел · Ядро', title: '«Cüzdan» MMC — электронно-денежная организация',
+              summary: 'Компания работает с 2024 года и получила лицензию ЭДО Центрального банка Азербайджана. Она выпускает электронные деньги, ведёт платёжные счета и подключает мерчантов.',
+              client: 'Регулируемый поставщик с публичными тарифами и правилами.',
+              company: 'Доходы с вывода на карту, сервисного сбора по кредиту и эквайринга.',
+              bullets: ['Номер лицензии на сайте — EPT-033, в релизе PayTabs — EPT-014: расхождение.', 'Владелец на сайте не раскрыт.', 'Директор — Мустафа Балтаджы.'],
+              url: U.about } },
+          T: { kicker: '3. РЕГУЛЯТОР / ИНФРА', title: 'ЦБ · банки · карты', sub: 'Лицензия · эквайринг · SİMA', color: 'sky',
+            line: 'Лицензия ЦБ, банки-эквайеры, сети Visa/Mastercard/Amex и подпись SİMA.',
+            modal: { badge: 'Узел · Инфраструктура', title: 'Регулятор и платёжная инфраструктура',
+              summary: 'Деятельность идёт по лицензии ЦБ, приём карт — через банки-эквайеры, подписание кредита — через цифровую подпись SİMA.',
+              client: 'Привычные карты для пополнения и оплаты, подпись без визита в офис.',
+              company: 'Не нужно строить собственный процессинг и сеть приёма.',
+              bullets: ['Принимаются карты Visa, Mastercard, American Express.', 'Названия банков-эквайеров не публикуются.', 'Пополнение счёта картой — без комиссии.'],
+              url: U.faq } },
+          B: { kicker: '4. МЕРЧАНТ (B2B)', title: 'Cüzdan Biznes', sub: 'Virtual POS · Link · API', color: 'amber',
+            line: 'Магазины и сервисы принимают карты через Virtual POS, ссылки и API.',
+            modal: { badge: 'Узел · Мерчант', title: 'Мерчант в Cüzdan Biznes',
+              summary: 'Бизнес подаёт заявку онлайн, загружает документы и получает Virtual POS, Pay by Link или API, а операции видит в Cüzdan Panel.',
+              client: 'Без платы за подключение и абонентской платы, выплата продаж в тот же день по желанию.',
+              company: 'Индивидуальная комиссия с каждой оплаты.',
+              bullets: ['Ставка зависит от оборота и модели сайта.', 'Выплаты — на банковский счёт в согласованные сроки.', 'Поддержка 24/7.'],
+              url: U.biz } },
+          R: { kicker: '5. ПАРТНЁРЫ', title: 'PayTabs · Embafinans', sub: 'Технология · кредит', color: 'purple',
+            line: 'PayTabs даёт платформу, Embafinans — кредитные деньги.',
+            modal: { badge: 'Узел · Партнёры', title: 'Ключевые партнёры: PayTabs и Embafinans',
+              summary: 'PayTabs Group — технологический партнёр платёжной платформы. BOKT «Embafinans» — кредитор онлайн-кредита. Другие корпоративные партнёры описаны только по отраслям.',
+              client: 'Кредит и приём карт без похода в банк.',
+              company: 'Продукты без собственного кредитного баланса и разработки процессинга.',
+              bullets: ['Отрасли партнёров: производство, ритейл, потребкредитование.', 'Имена корпоративных партнёров не раскрыты.', 'Список партнёров для оплаты из кошелька не опубликован.'],
+              url: U.pt } }
+        }, edges: {
+          LC: { label: 'Баланс · вывод на карту', color: 'accent' },
+          CL: { label: 'Переводы 0 · кредит', color: 'emerald' },
+          CT: { label: 'Лицензия · эквайринг', color: 'sky' },
+          CB: { label: 'Virtual POS · Panel', color: 'amber' },
+          BR: { label: 'Партнёрская сеть', color: 'amber' },
+          TR: { label: 'Технология PayTabs', color: 'sky' },
+          CR: { label: 'Кредит Embafinans' }
+        } },
+        { type: 'pillars', items: [
+          { icon: 'stack', color: 'accent', kicker: 'Как связаны продукты', title: 'Счёт объединяет всё', tags: ['Кредит на баланс', 'P2P и QR', 'Panel для бизнеса'],
+            modal: { badge: 'Модель · Связи', title: 'Как продукты связаны между собой',
+              summary: 'Сильнейшая связка — «кредит → баланс кошелька». Кошелёк и бизнес-приём на сайте связаны слабо: оплата балансом у мерчантов не описана.',
+              client: 'Полученный кредит сразу доступен для переводов и платежей.',
+              company: 'Кредит наполняет балансы, которые иначе пришлось бы пополнять картой.',
+              bullets: ['Кошелёк ↔ кошелёк: перевод по номеру, запрос, QR.', 'Кошелёк ↔ карта: пополнение без комиссии, вывод с комиссией.', 'Бизнес → счёт: упоминается, но выплата идёт на банковский счёт.'],
+              url: U.home } },
+          { icon: 'scales', color: 'amber', kicker: 'Кто за что платит', title: 'Платят вывод и выдача', tags: ['Вывод на карту', 'Сбор с кредита', 'Комиссия мерчанта'],
+            modal: { badge: 'Модель · Монетизация', title: 'Кто и за что платит Cüzdan',
+              summary: 'Внутри кошелька движение денег бесплатно. Платит клиент при выводе на карту и при зачислении кредита, а мерчант — с каждой оплаты.',
+              client: 'Бесплатные пополнение и переводы внутри Cüzdan.',
+              company: 'Три видимых источника: вывод, сбор по кредиту, эквайринг.',
+              bullets: ['Сервисный сбор по кредиту — самый крупный видимый источник.', 'Тарифы мерчантов индивидуальные и не публикуются.', 'Доход с остатков и агентские — не раскрыты (анализ).'],
+              url: U.tar } },
+          { icon: 'sparkle', color: 'emerald', kicker: 'UX-сильные стороны', title: 'Коротко и без банка', tags: ['Кредит 24/7', 'Подпись SİMA', 'Ссылка без сайта'],
+            modal: { badge: 'Модель · UX', title: 'Сильные стороны пользовательского опыта',
+              summary: 'Короткие пути: перевод по номеру, кредит онлайн в четыре шага, оплата по ссылке без сайта у продавца.',
+              client: 'Меньше шагов и никаких визитов в офис.',
+              company: 'Высокая конверсия заявок и быстрый старт мерчантов (анализ).',
+              bullets: ['Все условия кредита видны до подписи.', 'Подключение мерчанта онлайн с загрузкой документов.', 'Выплата продаж за день по желанию.'],
+              url: U.kredit } },
+          { icon: 'warning-circle', color: 'rose', kicker: 'Аудит BA: пробелы', title: 'Контур не замкнут', tags: ['Нет оплаты балансом', 'Нет лояльности', 'API за формой'],
+            modal: { badge: 'Модель · Пробелы', title: 'Пробелы, найденные в BA-аудите',
+              summary: 'Кошелёк и бизнес-приём не замкнуты в один цикл, а публичной информации для партнёров мало.',
+              client: 'Клиенту не видно, где можно потратить баланс.',
+              company: 'Деньги уходят на карты, интеграторы ждут ответа по форме.',
+              bullets: ['Страницы «Магазины», «Cüzdanı kəşf et», «Договоры» пустые.', 'Нет программы лояльности и кешбэка.', 'Документация API только по заявке; QR-приём для магазинов не описан.', 'Номер лицензии расходится между сайтом и релизом PayTabs.'],
+              url: U.home } }
+        ] }
+      ] },
+    { id: 'products', nav: 'Продукты', title: 'Продуктовая матрица B2C и B2B', hint: 'Фильтр по типу · клик = разбор',
+      blocks: [
+        { type: 'matrix', cols: 4,
+          filters: [
+            { key: 'wallet', label: 'Кошелёк B2C', short: 'Кошелёк', color: 'emerald' },
+            { key: 'credit', label: 'Кредит', short: 'Кредит', color: 'accent' },
+            { key: 'biz', label: 'Бизнес B2B', short: 'B2B', color: 'amber' }
+          ],
+          items: [
+            { cat: 'wallet', icon: 'paper-plane-tilt', title: 'Перевод по номеру', tagline: 'Деньги другу по мобильному номеру', tags: ['0 внутри Cüzdan', '24/7'],
+              modal: { badge: 'Кошелёк · P2P', title: 'Перевод по номеру телефона', summary: 'Достаточно ввести мобильный номер получателя. Переводы между счетами Cüzdan бесплатны и работают круглосуточно.', client: 'Мгновенный перевод без реквизитов карты и скрытых комиссий.', company: 'Рост числа кошельков: получатель тоже должен открыть счёт (анализ).', bullets: ['Работает только между кошельками Cüzdan.', 'Есть разовый, дневной и месячный лимит.', 'Нужна идентификация отправителя.'], url: U.home } },
+            { cat: 'wallet', icon: 'hand-pointing', title: 'Запрос денег', tagline: 'Отправить другу запрос на сумму', tags: ['Выбор контакта', 'Одним кликом'],
+              modal: { badge: 'Кошелёк · P2P', title: 'Запрос денег (pul istə)', summary: 'Пользователь выбирает номер друга, вводит сумму и отправляет запрос; друг оплачивает его из своего кошелька.', client: 'Удобно делить счёт или вернуть долг.', company: 'Повод для второго человека зайти в приложение и пополнить кошелёк.', bullets: ['Три шага: контакт, сумма, отправка.', 'Оплата запроса — обычным переводом.'], url: U.home } },
+            { cat: 'wallet', icon: 'qr-code', title: 'QR-переводы', tagline: 'Сканируй QR или покажи свой', tags: ['Свой QR', 'Мгновенно'],
+              modal: { badge: 'Кошелёк · QR', title: 'Перевод по QR-коду', summary: 'Клиент сканирует QR-код получателя или создаёт свой, чтобы принять деньги.', client: 'Быстрый перевод без набора номера.', company: 'Основа для будущего QR-приёма в магазинах (анализ).', bullets: ['QR описан как P2P-инструмент.', 'QR-приём для торговых точек на сайте не описан.'], url: U.home } },
+            { cat: 'wallet', icon: 'device-mobile', title: 'Пополнение мобильного', tagline: 'Баланс номера без комиссии', tags: ['Без комиссии'],
+              modal: { badge: 'Кошелёк · Платежи', title: 'Пополнение мобильного номера', summary: 'Клиент вводит номер и пополняет баланс оператора из кошелька.', client: 'Пополнение без комиссии.', company: 'Частый повод открыть приложение; возможное агентское вознаграждение от оператора не раскрыто.', bullets: ['Достаточно ввести номер.', 'Операторы на сайте не перечислены.'], url: U.home } },
+            { cat: 'wallet', icon: 'lightbulb', title: 'Коммунальные платежи', tagline: 'Счета за дом из приложения', tags: ['Повседневные платежи'],
+              modal: { badge: 'Кошелёк · Платежи', title: 'Коммунальные и повседневные платежи', summary: 'После регистрации клиент оплачивает и отслеживает коммунальные и повседневные платежи в приложении.', client: 'Все регулярные счета в одном месте.', company: 'Регулярная активность и остатки на счёте.', bullets: ['Список поставщиков на сайте не опубликован.', 'Правила допускают оплату партнёров и сборов.'], url: U.rules } },
+            { cat: 'wallet', icon: 'credit-card', title: 'Пополнение и вывод', tagline: 'Карта → кошелёк бесплатно, обратно — с %', tags: ['Ввод 0', 'Вывод с комиссией'],
+              modal: { badge: 'Кошелёк · Карты', title: 'Пополнение картой и вывод на карту', summary: 'Пополнение счёта банковской картой бесплатно. Вывод на карту стоит процент от суммы с небольшим минимумом.', client: 'Деньги заходят в кошелёк без потерь.', company: 'Комиссия при выходе денег из экосистемы.', bullets: ['Есть разовый, дневной и месячный лимит.', 'Тарифы обновлены летом 2026 года.'], url: U.tar } },
+            { cat: 'credit', icon: 'hand-coins', title: 'Онлайн-кредит', tagline: 'Кредит Embafinans на баланс Cüzdan', tags: ['До 6 мес.', 'SİMA', 'Первый месяц 0'],
+              modal: { badge: 'Кредит · Партнёрский', title: 'Безбанковский онлайн-кредит', summary: 'Заявка онлайн 24/7, оценку проводит BOKT «Embafinans», договор подписывается через SİMA, деньги поступают на баланс кошелька.', client: 'Кредит без визита в банк, первый платёж со второго месяца.', company: 'Сервисный сбор с суммы, зачисленной на баланс.', bullets: ['Сумма в коридоре от сотен до нескольких тысяч манатов.', 'Ставка и график — в индивидуальной оферте.', 'Оценивают доход, кредитную историю, просрочки и долговую нагрузку.', 'Первый бесплатный месяц входит в общий срок.'], url: U.kredit } },
+            { cat: 'biz', icon: 'storefront', title: 'Virtual POS', tagline: 'Интернет-эквайринг всех карт', tags: ['Visa · MC · Amex', 'Онлайн-заявка'],
+              modal: { badge: 'B2B · Эквайринг', title: 'Cüzdan Virtual POS', summary: 'Одна интеграция для приёма всех банковских карт на сайте. Подключение онлайн с загрузкой документов.', client: 'Нет платы за подключение, установку и абонентской платы.', company: 'Комиссия с каждой оплаты по индивидуальной ставке.', bullets: ['Ставка зависит от оборота и модели сайта.', 'Выплата продаж за день по желанию.', 'Поддержка 24/7 при интеграции и после.'], url: U.biz } },
+            { cat: 'biz', icon: 'link', title: 'Pay by Link', tagline: 'Оплата по ссылке без сайта', tags: ['SMS · e-mail', 'Соцсети'],
+              modal: { badge: 'B2B · Ссылки', title: 'Cüzdan Pay by Link', summary: 'Продавец создаёт ссылку в Cüzdan Panel и отправляет её клиенту по SMS, e-mail или в соцсетях.', client: 'Продажи в соцсетях и на заказ без своего сайта.', company: 'Охват малого бизнеса без сайта.', bullets: ['Три шага: создать ссылку, отправить, получить оплату.', 'Подходит для Instagram- и WhatsApp-продаж.'], url: U.pbl } },
+            { cat: 'biz', icon: 'code', title: 'Cüzdan API', tagline: 'Платёжная интеграция по заявке', tags: ['Документация по форме'],
+              modal: { badge: 'B2B · API', title: 'Cüzdan API', summary: 'Страница API обещает быструю и безопасную интеграцию, но сведения выдаются только после заявки.', client: 'Глубокая интеграция приёма платежей в свой продукт.', company: 'Крупные мерчанты и интеграторы с большим оборотом.', bullets: ['Нет публичного портала разработчика.', 'Протокол, среды и вебхуки не описаны.'], url: U.api } },
+            { cat: 'biz', icon: 'chart-line-up', title: 'Cüzdan Panel', tagline: 'Кабинет операций и отчётов', tags: ['Отчёты', 'Ссылки'],
+              modal: { badge: 'B2B · Кабинет', title: 'Cüzdan Panel', summary: 'Единая панель мерчанта: операции, отчёты и создание платёжных ссылок.', client: 'Всё управление продажами в одном окне.', company: 'Удержание мерчантов через удобный инструмент (анализ).', bullets: ['Вход по логину.', 'Из панели создаются ссылки Pay by Link.'], url: U.panel } }
+          ] }
+      ] },
+    { id: 'money', nav: 'Монетизация', title: 'Монетизация и стимулы', hint: 'Лояльности нет — стимулируют цены',
+      blocks: [
+        { type: 'split', left: { span: 7, blocks: [
+          { type: 'ladder', title: 'Как Cüzdan зарабатывает по мере роста клиента', axis: 'Доход на клиента ↑', steps: [
+            { title: '1. Регистрация = 0', sub: 'Вход без идентификации', color: 'emerald', level: 10, text: 'Счёт с низкими лимитами, без переводов.',
+              modal: { badge: 'Лестница · 1', title: 'Регистрация без идентификации', summary: 'Счёт открывается сразу, но с ограничениями по обороту и остатку.', client: 'Можно попробовать сервис без документов.', company: 'Дешёвый вход в воронку.', bullets: ['Переводы и наличные недоступны.', 'Для снятия ограничений — идентификация.'], url: U.rules } },
+            { title: '2. Пополнение = 0', sub: 'Деньги заходят бесплатно', color: 'emerald', level: 20, text: 'Карта → кошелёк без комиссии.',
+              modal: { badge: 'Лестница · 2', title: 'Бесплатное пополнение', summary: 'Пополнение картой без комиссии наполняет счёт.', client: 'Нет потерь при вводе денег.', company: 'Остатки на счетах.', bullets: ['Действуют лимиты на разовые и месячные суммы.', 'Принимаются банковские карты.'], url: U.tar } },
+            { title: '3. Переводы = 0', sub: 'Сеть внутри Cüzdan', color: 'emerald', level: 30, text: 'P2P, запрос, QR между кошельками.',
+              modal: { badge: 'Лестница · 3', title: 'Бесплатные переводы', summary: 'Переводы между кошельками бесплатны и привлекают новых пользователей.', client: 'Бесплатная отправка друзьям.', company: 'Сетевой эффект: каждый получатель — новый счёт.', bullets: ['Работает только внутри Cüzdan.', 'Отправителю нужна идентификация.'], url: U.tar } },
+            { title: '4. Платежи', sub: 'Мобильный и коммуналка', color: 'sky', level: 40, text: 'Регулярные платежи держат баланс в деле.',
+              modal: { badge: 'Лестница · 4', title: 'Повседневные платежи', summary: 'Мобильный и коммунальные платежи создают регулярную активность.', client: 'Все счета в одном приложении.', company: 'Возможные агентские вознаграждения — не раскрыты.', bullets: ['Пополнение мобильного без комиссии.', 'Поставщики коммунальных услуг не перечислены.'], url: U.home } },
+            { title: '5. Вывод на карту', sub: 'Платный выход', color: 'amber', level: 60, text: 'Процент с суммы, небольшой минимум.',
+              modal: { badge: 'Лестница · 5', title: 'Вывод на карту', summary: 'Выход денег из экосистемы платный.', client: 'Деньги можно забрать в любой банк.', company: 'Стабильная комиссия с вывода.', bullets: ['Процент с суммы и минимальная плата.', 'Действуют разовый, дневной и месячный лимиты.'], url: U.tar } },
+            { title: '6. Эквайринг', sub: 'Мерчанты B2B', color: 'amber', level: 75, text: 'Индивидуальная комиссия с оборота.', highlight: true,
+              modal: { badge: 'Лестница · 6', title: 'Комиссия мерчантов', summary: 'Мерчант платит комиссию с каждой оплаты; подключение бесплатное.', client: 'Нет фиксированных расходов.', company: 'Доход растёт с оборотом мерчанта.', bullets: ['Ставка зависит от оборота и модели бизнеса.', 'Тарифы мерчантов не публикуются.'], url: U.faq } },
+            { title: '7. Кредит', sub: 'Сервисный сбор', color: 'accent', level: 95, text: 'Заметный процент с выдачи на баланс.', highlight: true,
+              modal: { badge: 'Лестница · 7', title: 'Сервисный сбор по кредиту', summary: 'При зачислении кредита Embafinans на баланс Cüzdan удерживает сервисный сбор с суммы — максимальный доход на клиента.', client: 'Кредит без банка за минуты.', company: 'Самый крупный видимый источник дохода.', bullets: ['Сбор показан в оферте до подписи.', 'Проценты по кредиту получает кредитор.'], url: U.kredit } }
+          ] }
+        ] }, right: { span: 5, blocks: [
+          { type: 'rules', title: 'Стимулы вместо лояльности', style: 'tinted', items: [
+            { color: 'emerald', kicker: 'Цена', cta: 'Детали', title: 'Ноль внутри', text: 'Пополнение и переводы между кошельками бесплатны.',
+              modal: { badge: 'Стимул · Цена', title: 'Бесплатное движение внутри Cüzdan', summary: 'Вместо бонусов компания делает бесплатными вход денег и переводы.', client: 'Нет комиссий в повседневных операциях.', company: 'Деньги дольше остаются в экосистеме.', bullets: ['Платный только вывод на карту.', 'Тарифы действуют с лета 2026 года.'], url: U.tar } },
+            { color: 'accent', kicker: 'Акция', cta: 'Детали', title: 'Возьми сейчас — плати позже', text: 'Первый платёж по кредиту со второго месяца.',
+              modal: { badge: 'Стимул · Акция', title: '«İndi al, 2 ay sonra ödə»', summary: 'Баннер на главной: кредит с первым платежом через два месяца. Срок акции не указан.', client: 'Отсрочка первого платежа.', company: 'Больше заявок на кредит и сборов.', bullets: ['Показывается на главной на дату среза.', 'Бесплатный месяц входит в срок кредита.'], url: U.kredit } }
+          ] },
+          { type: 'rules', title: 'Правила счёта', items: [
+            { icon: 'gift', color: 'slate', title: 'Бонусов и кешбэка нет', text: 'Ни сайт, ни правила не описывают программу лояльности.',
+              modal: { badge: 'Лояльность', title: 'Программа лояльности отсутствует', summary: 'В правилах и на сайте нет бонусов, баллов или кешбэка.', client: 'Нет вознаграждения за активность.', company: 'Возможность: кешбэк за оплату у мерчантов (анализ).', bullets: ['Удержание держится на нулевых тарифах.', 'Бонусы не упоминаются ни в тарифах, ни в правилах.'], url: U.rules } },
+            { icon: 'shield-check', color: 'sky', title: 'Идентификация открывает лимиты', text: 'Видеоидентификация снимает ограничения счёта.',
+              modal: { badge: 'Правило', title: 'Идентификация', summary: 'Анкета, фото удостоверения и видеозвонок с сотрудником снимают ограничения.', client: 'Полный доступ к переводам и лимитам.', company: 'Соответствие AML-требованиям и доступ к кредиту.', bullets: ['Делается в разделе «Eyniləşdirmə» приложения.', 'Без неё переводы и наличные недоступны.'], url: U.rules } }
+          ] }
+        ] } }
+      ] },
+    { id: 'flows', nav: 'Процессы', title: 'Ключевые процессные потоки', hint: 'Шлюз = развилка или узкое место',
+      blocks: [
+        { type: 'flows', cols: 3, items: [
+          { color: 'accent', tag: 'Поток 1 · Кредит', title: 'Онлайн-кредит на баланс', steps: ['ФИН, документ, номер', { text: 'Шлюз: оценка Embafinans', gate: true }, 'Оферта со сбором', 'Подпись SİMA', 'Деньги на балансе'],
+            modal: { badge: 'Поток · Кредит', title: 'Онлайн-кредит в 4 шага', summary: 'Заявка на сайте или в приложении, оценка кредитором, проверка оферты, подпись SİMA и зачисление на кошелёк.', client: 'Весь путь онлайн, условия видны до подписи.', company: 'Сбор возникает в момент зачисления.', bullets: ['Узкое место — оценка: нужен официальный доход и чистая кредитная история.', 'При дополнительной проверке клиента уведомляют.'], url: U.kredit } },
+          { color: 'amber', tag: 'Поток 2 · B2B', title: 'Подключение мерчанта', steps: ['Онлайн-заявка', 'Документы', { text: 'Шлюз: оценка ставки', gate: true }, 'Virtual POS / API', 'Выплата на счёт'],
+            modal: { badge: 'Поток · Мерчант', title: 'От заявки до первой выплаты', summary: 'Мерчант подаёт заявку и документы, отдел продаж предлагает ставку, затем активируется приём.', client: 'Подключение бесплатно, выплаты за день по желанию.', company: 'Ставка подбирается под оборот.', bullets: ['Узкое место — ручная оценка и закрытая документация API.', 'Вывод средств — на банковский счёт мерчанта.'], url: U.faq } },
+          { color: 'emerald', tag: 'Поток 3 · Продажа', title: 'Оплата по ссылке', steps: ['Ссылка в Panel', 'SMS / e-mail / соцсети', 'Оплата картой', 'Деньги мерчанту'],
+            modal: { badge: 'Поток · Pay by Link', title: 'Продажа по ссылке', summary: 'Продавец создаёт ссылку на товар и отправляет её клиенту, клиент платит картой.', client: 'Продажи без сайта.', company: 'Комиссия с каждой оплаты.', bullets: ['Оплата балансом Cüzdan в потоке не описана.', 'Сайт продавцу не нужен.'], url: U.pbl } }
+        ] }
+      ] },
+    { id: 'integrations', nav: 'Интеграции', title: 'Каналы интеграции и партнёры', hint: 'Клик = что получает каждая сторона',
+      blocks: [
+        { type: 'bento', title: 'Технические каналы', cols: 4, items: [
+          { icon: 'storefront', color: 'amber', title: 'Virtual POS', mono: true, tags: ['card acquiring', 'Visa/MC/Amex'],
+            modal: { badge: 'Канал · Эквайринг', title: 'Virtual POS', summary: 'Приём карт на сайте через одну интеграцию.', client: 'Все карты, без фиксированных платежей.', company: 'Комиссия с оборота.', bullets: ['Документация — по заявке.', 'Подключение бесплатно.'], url: U.biz } },
+          { icon: 'code', color: 'sky', title: 'Cüzdan API', mono: true, tags: ['по заявке', 'docs закрыты'],
+            modal: { badge: 'Канал · API', title: 'Cüzdan API', summary: 'Платёжная интеграция без публичной документации.', client: 'Глубокая интеграция.', company: 'Крупные клиенты.', bullets: ['Нет описания авторизации, сред и вебхуков.', 'Связь — через форму заявки.'], url: U.api } },
+          { icon: 'link', color: 'emerald', title: 'Pay by Link', mono: true, tags: ['SMS', 'e-mail', 'social'],
+            modal: { badge: 'Канал · Ссылки', title: 'Pay by Link', summary: 'Ссылки из Panel без интеграции.', client: 'Старт без разработки.', company: 'Малый бизнес без сайта.', bullets: ['Не требует сайта.', 'Ссылки создаются в Cüzdan Panel.'], url: U.pbl } },
+          { icon: 'plugs-connected', color: 'purple', title: 'Оркестрация PayTabs', mono: true, tags: ['pay-in', 'pay-out', 'routing'],
+            modal: { badge: 'Канал · Платформа', title: 'Платформа оркестрации PayTabs', summary: 'Основа всех B2B-каналов: приём и выплаты через несколько банков-эквайеров.', client: 'Стабильный приём.', company: 'Меньше зависимости от одного банка (анализ).', bullets: ['Запуск — октябрь 2025.', 'Банки не названы.'], url: U.ap } }
+        ] },
+        { type: 'bento', title: 'Партнёрские контуры', cols: 3, items: [
+          { icon: 'globe', color: 'purple', title: 'PayTabs Group', text: 'Технология платёжной платформы.', foot: ['Клиенту: приём карт', 'Cüzdan: готовый процессинг'],
+            modal: { badge: 'Партнёр · Технология', title: 'PayTabs Group', summary: 'Технологический партнёр с платформой оркестрации; для PayTabs это выход на рынок Азербайджана.', client: 'Мерчанты получают платформу международного уровня.', company: 'Запуск без собственной разработки.', bullets: ['Источники — пресс-релизы обеих сторон.', 'Сведений о долях в капитале нет.'], url: U.pt } },
+          { icon: 'bank', color: 'accent', title: 'BOKT «Embafinans»', text: 'Кредитор онлайн-кредита.', foot: ['Клиенту: кредит без банка', 'Cüzdan: сервисный сбор'],
+            modal: { badge: 'Партнёр · Кредит', title: 'BOKT «Embafinans» QSC', summary: 'Небанковская кредитная организация оценивает заявки и выдаёт кредиты, которые зачисляются на баланс Cüzdan.', client: 'Кредит онлайн с подписью SİMA.', company: 'Сбор и наполнение балансов.', bullets: ['Договор кредита не открыт.', 'Одобрение не гарантировано.'], url: U.kredit } },
+          { icon: 'users-three', color: 'amber', title: 'Корпоративная сеть', text: 'Производство, ритейл, потребкредит — без названий.', foot: ['Клиенту: —', 'Cüzdan: первые мерчанты'],
+            modal: { badge: 'Партнёр · Сеть', title: 'Корпоративные партнёры', summary: 'Пресс-релизы называют сильных партнёров в производстве, ритейле и потребкредитовании, но не поимённо.', client: 'Не раскрыто.', company: 'Готовая база для первых мерчантов (анализ).', bullets: ['Список партнёров не опубликован.', 'Упомянуты только отрасли.'], url: U.techaz } }
+        ] }
+      ] }
+  ],
+  sources: [
+    { title: 'Cüzdan — кошелёк и кредит', links: [
+      { text: 'Главная', url: U.home }, { text: 'Тарифы и лимиты', url: U.tar }, { text: 'Онлайн-кредит', url: U.kredit }, { text: 'Правила пользования', url: U.rules } ] },
+    { title: 'Cüzdan Biznes', links: [
+      { text: 'Cüzdan Biznes', url: U.biz }, { text: 'О нас', url: U.about }, { text: 'Pay by Link', url: U.pbl }, { text: 'Cüzdan API', url: U.api }, { text: 'FAQ', url: U.faq } ] },
+    { title: 'Новости и пресса', links: [
+      { text: 'Запуск платформы с PayTabs', url: U.newsPt }, { text: 'Лицензия ЭДО', url: U.newsLic }, { text: 'Релиз PayTabs', url: U.pt }, { text: 'The Arabian Post', url: U.ap }, { text: 'tech.az', url: U.techaz } ] }
+  ]
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>
+
+</body></html>

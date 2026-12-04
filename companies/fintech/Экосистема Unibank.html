@@ -1,0 +1,405 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Экосистема Unibank</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: аналитический обзор — липкая навигация, разделы в одну колонку шириной ~1080, схемы в своих скролл-контейнерах */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --sunk:#eaeef0; --line:#d5dde1;
+  --fg:#14202a; --muted:#56656f; --accent:#0e7c74; --accent-soft:#d8efec;
+  --imp:#b4232f; --imp-soft:#fbe4e5; --ask:#a15c00; --ask-soft:#fdf0db;
+  --minor:#5b6873; --minor-soft:#e8ecef; --ok:#2d7a3e; --ok-soft:#e1f2e4;
+  --h1:#fdf0db; --h2:#f7cf8a; --h3:#e9963a; --h4:#c4581f;
+  --f-display:"Montserrat",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1519; --surface:#172026; --sunk:#1e2a31; --line:#2c3a42;
+  --fg:#e5ecef; --muted:#9aaab3; --accent:#3cc4b5; --accent-soft:#163a37;
+  --imp:#ff7a82; --imp-soft:#3a1d21; --ask:#f2b25c; --ask-soft:#3a2c17;
+  --minor:#a9b6be; --minor-soft:#25323a; --ok:#79cf8a; --ok-soft:#1b3322;
+  --h1:#3a2c17; --h2:#6b4a1c; --h3:#a8641f; --h4:#d9792c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1519; --surface:#172026; --sunk:#1e2a31; --line:#2c3a42;
+  --fg:#e5ecef; --muted:#9aaab3; --accent:#3cc4b5; --accent-soft:#163a37;
+  --imp:#ff7a82; --imp-soft:#3a1d21; --ask:#f2b25c; --ask-soft:#3a2c17;
+  --minor:#a9b6be; --minor-soft:#25323a; --ok:#79cf8a; --ok-soft:#1b3322;
+  --h1:#3a2c17; --h2:#6b4a1c; --h3:#a8641f; --h4:#d9792c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+h2{font-size:24px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+.mono,.id{font-family:var(--f-mono);font-size:12px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--muted);font-size:16px}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px;padding:6px 10px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+header.hero{padding-block:36px 28px;display:grid;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.chain span{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.chain .cur{border-color:var(--accent);color:var(--accent);font-weight:600}
+.chain i{color:var(--muted);font-style:normal}
+section{padding-block:30px;border-top:1px solid var(--line);display:grid;gap:16px}
+section>*,.g2>*,.g3>*{min-width:0}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g2.laygrid{grid-template-columns:1.45fr 1fr}
+@media (max-width:820px){.g2,.g3,.g2.laygrid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+/* findings */
+.fi-filters{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:500 13px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:820px){.fgrid{grid-template-columns:1fr}}
+.find{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;border-left:4px solid var(--sev)}
+.find[data-l="imp"]{--sev:var(--imp);--sev-soft:var(--imp-soft)}
+.find[data-l="ask"]{--sev:var(--ask);--sev-soft:var(--ask-soft)}
+.find[data-l="minor"]{--sev:var(--minor);--sev-soft:var(--minor-soft)}
+.find[data-l="ok"]{--sev:var(--ok);--sev-soft:var(--ok-soft)}
+.lvlpill{justify-self:start;font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--sev);background:var(--sev-soft);padding:2px 8px;border-radius:4px}
+.find p{font-size:14px}
+.find .fix{color:var(--muted);font-size:13px}
+/* diagrams */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg text{font-family:var(--f-body)}
+.lay-node{cursor:pointer}
+.lay-node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.25}
+.lay-node.dash rect{stroke-dasharray:5 4}
+.lay-node:hover rect,.lay-node:focus rect{stroke:var(--accent)}
+.lay-node.on rect{stroke:var(--accent);stroke-width:2.5}
+.lay-node:focus{outline:none}
+.lay-band{fill:var(--sunk)}
+.lay-band.acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.t-ink{fill:var(--fg)} .t-mut{fill:var(--muted)}
+.detail{display:grid;gap:8px}
+.detail .badge{justify-self:start;font:600 11px var(--f-mono);color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px}
+.detail ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.detail .who{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}
+.detail .who b{font-weight:600;color:var(--muted)}
+/* matrix */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.tbl table{min-width:640px}
+.chip{display:inline-block;font:600 11px var(--f-mono);padding:2px 7px;border-radius:4px;background:var(--sunk);color:var(--fg);margin:1px 2px 1px 0;white-space:nowrap}
+.chip.b{background:var(--accent-soft);color:var(--accent)}
+.chip.p{background:var(--ask-soft);color:var(--ask)}
+tr.dim{opacity:.28}
+/* heatmap */
+.hm td.c{text-align:center;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:13px;color:var(--fg)}
+.hm td.cap{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+/* tiers */
+.tier{display:grid;gap:6px}
+.tier .n{font:700 20px var(--f-display)}
+.tier ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:3px}
+/* calc */
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media (max-width:820px){.calc{grid-template-columns:1fr}}
+.calc label{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;font-size:14px;padding-block:5px;border-bottom:1px dashed var(--line)}
+.calc input{font:500 14px var(--f-mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;text-align:right}
+.calc input:focus-visible{outline:2px solid var(--accent)}
+.res{display:grid;gap:10px}
+.resrow{display:grid;grid-template-columns:84px 1fr 72px;gap:10px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.resrow .v{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.tag{font:600 11px var(--f-mono);color:var(--ask);background:var(--ask-soft);padding:2px 7px;border-radius:4px;justify-self:start}
+.note{font-size:13px;color:var(--muted)}
+/* flows */
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps .s{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.steps .a{color:var(--muted)}
+.steps .s.q{border-style:dashed;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:13px;display:grid;gap:10px}
+footer ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.themebtn{margin-left:auto}
+@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .25s ease}}
+</style>
+
+<nav class="nav" aria-label="Разделы"><div class="wrap">
+  <a href="#zam">Замечания</a><a href="#sloi">Слои</a><a href="#integr">Интеграции</a><a href="#cashback">Кешбэк</a><a href="#process">Процессы</a><a href="#gaps">Пробелы</a><a href="#src">Источники</a>
+  <button class="btn themebtn" id="themeBtn" type="button" aria-label="Сменить тему">Тема</button>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Unibank · визуальный обзор анализа экосистемы</div>
+  <h1>Unibank связывает продукты через одно приложение, а не через бренды</h1>
+  <p class="lead">Карта строится на документе «Экосистема Unibank: продукты, интеграции, партнёры». Схемы показывают, какие продукты на какой общий сервис опираются, что получает клиент и партнёр, и где документ или сам сайт банка расходятся.</p>
+  <div class="meta"><span>Основа: анализ от 16.11.2026</span><span>Факты: unibank.az, открытые 16.11.2026</span><span>Метрики: заявления банка</span></div>
+  <div class="chain" aria-label="Цепочка документов"><span>unibank.az</span><i>→</i><span>Анализ экосистемы (Docs)</span><i>→</i><span class="cur">Визуальный обзор</span></div>
+</header>
+
+<section id="zam">
+  <div class="eyebrow">1 · Сверка</div>
+  <h2>Замечания</h2>
+  <p class="lead">Сверка документа с сайтом банка и внутри самого документа. Главное: партнёру не на что опереться при интеграции, а часть фактов об экосистеме взята не с сайта банка.</p>
+  <div class="fi-filters" role="group" aria-label="Фильтр замечаний">
+    <button class="btn" data-f="all" aria-pressed="true" type="button">Все</button>
+    <button class="btn" data-f="imp" aria-pressed="false" type="button">Важно</button>
+    <button class="btn" data-f="ask" aria-pressed="false" type="button">Уточнить</button>
+    <button class="btn" data-f="minor" aria-pressed="false" type="button">Мелочь</button>
+    <button class="btn" data-f="ok" aria-pressed="false" type="button">ОК</button>
+  </div>
+  <div class="fgrid" id="finds"></div>
+</section>
+
+<section id="sloi">
+  <div class="eyebrow">2 · Структура</div>
+  <h2>Слои экосистемы</h2>
+  <p class="lead">Нажмите на любой блок: справа появится, что он даёт клиенту, партнёру и банку. Пунктир — связь, которой нет на unibank.az.</p>
+  <div class="g2 laygrid">
+    <div class="panel scroll" style="padding:8px"><svg id="laySvg" viewBox="0 0 640 520" width="100%" style="min-width:560px;display:block" role="img" aria-label="Слои экосистемы Unibank"></svg></div>
+    <div class="panel detail" id="layDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="integr">
+  <div class="eyebrow">3 · Связи</div>
+  <h2>Матрица интеграций</h2>
+  <p class="lead">Восемь связей из документа. Фильтр по линии связи гасит остальные строки. Почти каждая строка проходит через UBank.</p>
+  <div class="fi-filters" role="group" aria-label="Фильтр по линии">
+    <button class="btn" data-m="all" aria-pressed="true" type="button">Все линии</button>
+    <button class="btn" data-m="bonus" aria-pressed="false" type="button">Бонусы</button>
+    <button class="btn" data-m="credit" aria-pressed="false" type="button">Платёж и кредит</button>
+    <button class="btn" data-m="pay" aria-pressed="false" type="button">Платёж</button>
+  </div>
+  <div class="tbl"><table id="mx"><thead><tr><th>Связь</th><th>Что интегрировано</th><th>Линия</th><th>Через UBank</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="cashback">
+  <div class="eyebrow">4 · Лояльность</div>
+  <h2>Кешбэк по уровням</h2>
+  <p class="lead">Ставка зависит от уровня клиента, а уровень — от оборота плюс остатка, депозита или кредита. Самые высокие ставки — у небольших партнёров (Amigo lounge, Bouton), у SOCAR и сетей — 1–3%.</p>
+  <div class="g3">
+    <div class="panel tier"><span class="mono t-mut">Classic</span><div class="n">Базовый</div><ul><li>Нужно только активировать в UBank</li><li>«Прочие покупки» — без кешбэка</li></ul></div>
+    <div class="panel tier"><span class="mono">Pro</span><div class="n">300 AZN оборота</div><ul><li>+ одно: ср. остаток ≥ 500 AZN, кредит наличными, депозит 500 AZN или оборот 600 AZN</li></ul></div>
+    <div class="panel tier" style="border-color:var(--accent)"><span class="mono" style="color:var(--accent)">Premium</span><div class="n">800 AZN оборота</div><ul><li>+ одно: ср. остаток ≥ 3000 AZN, кредит наличными, депозит 3000 AZN или оборот 1500 AZN</li><li>0,5% на прочие покупки</li></ul></div>
+  </div>
+  <div class="tbl"><table class="hm" id="hm"><thead><tr><th>Партнёр / категория</th><th style="text-align:center">Classic</th><th style="text-align:center">Pro</th><th style="text-align:center">Premium</th><th style="text-align:right">Потолок, AZN/мес</th></tr></thead><tbody></tbody></table></div>
+  <div class="legend"><span><i style="background:var(--h1)"></i>до 2%</span><span><i style="background:var(--h2)"></i>2–4%</span><span><i style="background:var(--h3)"></i>4–8%</span><span><i style="background:var(--h4)"></i>8% и выше</span><span>Потолки Bouton и прочих мелких партнёров — по общему правилу «до 20 AZN», кроме явно названных.</span></div>
+
+  <div class="panel">
+    <div class="calc">
+      <div>
+        <h3 style="margin-bottom:6px">Сколько вернётся за месяц</h3>
+        <span class="tag">пример</span>
+        <p class="note" style="margin-block:8px">Введите траты по категориям. Расчёт: трата × ставка уровня, но не выше потолка. Правило «от 40 AZN за покупку» и условия переходов не учтены.</p>
+        <div id="calcIn"></div>
+      </div>
+      <div class="res" id="calcOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="eyebrow">5 · Процессы</div>
+  <h2>Как идут деньги и бонусы</h2>
+  <p class="lead">Цикл кешбэка по дорожкам: клиент, приложение, банк, партнёр. Порядок шагов внутри банка — реконструкция BA по условиям на сайте.</p>
+  <div class="panel scroll" style="padding:8px"><svg id="swim" viewBox="0 0 940 340" width="100%" style="min-width:820px;display:block" role="img" aria-label="Цикл кешбэка по ролям"></svg></div>
+  <div class="g2">
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>Подключение партнёра к приёму оплат</h3>
+      <div class="steps"><span class="s">Онлайн-заявка</span><span class="a">→</span><span class="s">Документы компании + удостоверение</span><span class="a">→</span><span class="s">Банк подтверждает</span><span class="a">→</span><span class="s">Установка POS / запуск e-com ≤ 3 раб. дня</span><span class="a">→</span><span class="s q">Рассрочка UCard и кешбэк: условия не опубликованы</span></div>
+      <p class="note">Источник: страницы POS / Smart-касса и E-commerce. Последний шаг — пробел (см. «Пробелы», №3).</p>
+    </div>
+    <div class="panel" style="display:grid;gap:10px">
+      <h3>Покупка в рассрочку через Split</h3>
+      <div class="steps"><span class="s">Покупка UCard ≥ 20 AZN</span><span class="a">→</span><span class="s">Уведомление в UBank (5 дней)</span><span class="a">→</span><span class="s">Выбор срока 2–24 мес.</span><span class="a">→</span><span class="s">Комиссия в 1-й месяц: 0% на 2–3 мес., 32% на 24 мес.</span><span class="a">→</span><span class="s">Раздел «Долг»</span></div>
+      <p class="note">Источник: страница Split. У магазинов-партнёров рассрочка своя: 0% на 1–18 мес., у техники 10% на 24 мес.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="eyebrow">6 · Пробелы</div>
+  <h2>Что мешает партнёру и клиенту</h2>
+  <p class="lead">Рекомендации и KPI — предложение BA, не данные банка.</p>
+  <div class="tbl"><table id="gapT"><thead><tr><th>№</th><th>Пробел</th><th>Риск</th><th>Рекомендация</th><th>KPI</th></tr></thead><tbody></tbody></table></div>
+</section>
+</div>
+
+<footer><div class="wrap" style="display:grid;gap:10px">
+  <h3 id="src">Источники</h3>
+  <ul>
+    <li><a href="https://unibank.az/ru/cards/cashback" target="_blank" rel="noopener">Кешбэк</a>, <a href="https://unibank.az/ru/cards/view/1998/ucard" target="_blank" rel="noopener">UCard</a>, <a href="https://unibank.az/ru/menus/294/bol" target="_blank" rel="noopener">Split</a>, <a href="https://unibank.az/ru/cards/ucardpartners" target="_blank" rel="noopener">партнёры UCard</a>, <a href="https://unibank.az/ru/ubank/index" target="_blank" rel="noopener">UBank</a>, <a href="https://unibank.az/ru/aboutBank" target="_blank" rel="noopener">О банке</a></li>
+    <li><a href="https://unibank.az/ru/menus/227/onlayn_biznes_e_commerce_" target="_blank" rel="noopener">E-commerce</a>, <a href="https://unibank.az/ru/corporatemenus/31/pos_terminal_smart_kassa" target="_blank" rel="noopener">POS / Smart-касса</a>, <a href="https://unibank.az/ru/corporatemenus/585/upos" target="_blank" rel="noopener">UPOS</a>, <a href="https://unibank.az/ru/corporatemenus/172/ubank_biznes" target="_blank" rel="noopener">UBank Biznes</a></li>
+    <li><a href="https://unibank.az/ru/news/view/2705/unibank_ob_yavil_finansovie_rezultati_za_tretiy_kvartal" target="_blank" rel="noopener">Итоги III квартала 2026</a>, <a href="https://unibank.az/ru/news/view/2703/hranite_sredstva_na_karte_unibank_i_poluchayte_dohod_do_7_" target="_blank" rel="noopener">Доход до 7% на карте</a>, <a href="https://unibank.az/ru/campaigns/view/2165" target="_blank" rel="noopener">«Приветственный кешбэк»</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Unibank_(Azerbaijan)" target="_blank" rel="noopener">Wikipedia</a> (владельцы, Leobank — без сносок), <a href="https://openbankingtracker.com/provider/unibank-cb/apis" target="_blank" rel="noopener">Open Banking Tracker</a></li>
+  </ul>
+  <p>Страница — аналитический обзор, не сайт банка. Выгоды банка, порядок внутренних шагов, рекомендации и KPI — анализ. Калькулятор считает пример.</p>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Замечания ---------- */
+const FINDS=[
+ {l:'imp',t:'Нет публичных материалов для интеграции',p:'Для e-commerce не опубликованы протокол, тестовая среда, вебхуки и тарифы. Open Banking Tracker не находит у банка ни портала, ни API.',fix:'Запросить у банка пакет: docs e-com, sandbox, тарифы, сроки расчётов. Без него оценка интеграции — только по встрече.'},
+ {l:'imp',t:'Leobank и владельцы — не с сайта банка',p:'Что Unibank — соучредитель Leobank, и кто акционеры, взято из Википедии, где у этих строк нет сносок. На unibank.az Leobank не упоминается.',fix:'Проверить по годовому отчёту или сайту Leobank, до этого держать связь пунктиром.'},
+ {l:'imp',t:'Условия для партнёра кешбэка и рассрочки не описаны',p:'Сайт показывает ставки клиенту, но не говорит, кто платит кешбэк и сколько платит магазин за рассрочку 0%.',fix:'Вопрос к банку: модель финансирования кешбэка и MDR для партнёров рассрочки.'},
+ {l:'ask',t:'Две даты лицензии',p:'«О банке»: лицензия от 8 января 2003. Подвал сайта: лицензия №73 от 14 декабря 2010.',fix:'Уточнить, какая действующая; в документе показаны обе.'},
+ {l:'ask',t:'«Albalı kart» без страницы',p:'Карта есть в списке карт с кешбэком, но её нет в каталоге карт.',fix:'Уточнить, что это: кобренд, архивная карта или ошибка.'},
+ {l:'ask',t:'Потолки кешбэка у части партнёров',p:'Для Bouton, Lilac, ByTelecom, My Shops, Hill, Saena потолок явно не назван; в документе стоит общий «до 20 AZN». Bouton назван дважды: в группе «50 AZN».',fix:'Сверить с полными условиями программы (PDF не открывался).'},
+ {l:'minor',t:'Обрезанная цифра в новости за III квартал',p:'«объём бизнес-кредитов приблизился к c» — сумма пропущена на странице банка.',fix:'В документе взят только рост +44% и доля около 48%.'},
+ {l:'minor',t:'Подписи схемы плотные',p:'На схеме в документе блок «Кредит, вклад» сокращён, чтобы не выходил за рамку.',fix:'Здесь слой «Продукты» дан с полными подписями.'},
+ {l:'ok',t:'Ставки кешбэка и условия уровней',p:'Таблица лояльности в документе совпадает с сайтом по всем 19 категориям и трём уровням.',fix:'—'},
+ {l:'ok',t:'Кампания актуальна',p:'«Приветственный кешбэк» — для кредитных UCard, оформленных в октябре–ноябре 2026; на 16.11.2026 активна.',fix:'—'}
+];
+const LBL={imp:'ВАЖНО',ask:'УТОЧНИТЬ',minor:'МЕЛОЧЬ',ok:'ОК'};
+function drawFinds(f){
+  $('#finds').innerHTML=FINDS.filter(x=>f==='all'||x.l===f).map(x=>`<article class="find" data-l="${x.l}"><span class="lvlpill">${LBL[x.l]}</span><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p>${x.fix!=='—'?`<p class="fix">${esc(x.fix)}</p>`:''}</article>`).join('');
+}
+drawFinds('all');
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFinds(b.dataset.f);}));
+
+/* ---------- Слои ---------- */
+const BANDS=[
+ {y:20,label:'Клиенты',acc:0},{y:104,label:'Продукты',acc:0},{y:188,label:'Связанные',acc:0},
+ {y:272,label:['Общие','сервисы'],acc:1},{y:356,label:'Партнёры',acc:0},{y:440,label:['Инфра-','структура'],acc:0}
+];
+const NODES=[
+ {id:'retail',b:0,x:130,w:240,t:'Частные клиенты',badge:'Клиенты',s:'Более 2,4 млн клиентов всего, +14% г/г (заявление банка).',c:'Карта, кредит, вклад и платежи в одном приложении.',p:'Покупатели с кешбэком и рассрочкой.',k:'Остатки, обороты, проценты по кредитам (анализ).',li:['Число клиентов — на 30.09.2026','Источник: новость об итогах III квартала']},
+ {id:'biz',b:0,x:380,w:240,t:'Предприниматели и юрлица',badge:'Клиенты',s:'Предприниматели +36%, юрлица +12% г/г.',c:'РКО, POS, e-commerce, бизнес-кредиты, UBank Biznes.',p:'—',k:'Бизнес-кредиты уже около 48% портфеля.',li:['Бизнес-кредиты +44% г/г','Микрокредиты в бизнес-портфеле +49%']},
+ {id:'ucard',b:1,x:130,w:118,t:'UCard + Split',badge:'Продукт',s:'Мультивалютная дебетовая и кредитная карта.',c:'Лимит до 30 000 AZN, до 72 дней без процентов, 4 валюты, Split.',p:'Продажи в рассрочку без своего кредита.',k:'Кредитный портфель и комиссии Split (анализ).',li:['Ставка 27–29,49%','Бесплатный выпуск, заказ онлайн','Split от 20 AZN: 0% на 2–3 мес., 32% на 24 мес.']},
+ {id:'digital',b:1,x:254,w:118,t:'Digital card',badge:'Продукт',s:'Виртуальная карта в UBank.',c:'Бесплатно, AZN, баланс до 15 000 AZN.',p:'—',k:'Онлайн-оборот без пластика.',li:['Только для клиентов с картой или счётом','Кешбэк начисляется']},
+ {id:'miles',b:1,x:378,w:118,t:'Unimiles',badge:'Продукт',s:'Мильная карта.',c:'Мили на билет любой авиалинии.',p:'—',k:'Удержание путешественников.',li:['1000 приветственных миль — Black Edition','Кешбэк не начисляется']},
+ {id:'loans',b:1,x:502,w:118,t:'Кредиты, вклады',badge:'Продукт',s:'Кредит наличными и вклады.',c:'Кредит до 70 000 AZN от 9%; вклады до 10%.',p:'—',k:'Основной доход банка (анализ).',li:['Кредит открывает уровни Pro/Premium','Депозит 500 / 3000 AZN тоже']},
+ {id:'leo',b:2,x:130,w:240,t:'Leobank',dash:1,badge:'Связанный · не подтверждено',s:'Необанк, соучреждён в 2021 (по Википедии).',c:'—',p:'—',k:'—',li:['На unibank.az не упоминается','Сайт Leobank не открывался']},
+ {id:'unicap',b:2,x:380,w:240,t:'Unicapital',badge:'Дочерняя компания',s:'Названа на странице «О банке».',c:'—',p:'—',k:'—',li:['Сайт не открывался','Связь с UBank не показана']},
+ {id:'ubank',b:3,x:130,w:158,t:'UBank',badge:'Общий сервис',s:'Мобильное приложение — точка входа во все продукты.',c:'Платежи, гос. и коммунальные, парковка, страховка, Split, кешбэк.',p:'Поставщики услуг получают оплаты через каталог.',k:'Регулярные входы; без входа 30 дней кешбэк не выплачивается.',li:['Сюда перенесены платежи «Портала Государственных Платежей»','Apple Pay / Google Pay добавляются отсюда']},
+ {id:'cb',b:3,x:296,w:158,t:'Кешбэк',badge:'Общий сервис',s:'Classic / Pro / Premium.',c:'До 30% у партнёров, 0,5% на прочее (Premium).',p:'Трафик из UBank.',k:'Оборот + остатки, депозиты, кредит ради уровня.',li:['Активация обязательна','Выплата от 10 AZN на одну карту']},
+ {id:'acq',b:3,x:462,w:158,t:'Приём карт',badge:'Общий сервис',s:'POS, Smart-касса, UPOS, e-commerce.',c:'Оплата картой, NFC, рассрочка UCard.',p:'E-com за 3 раб. дня, кредит до 150% оборота POS.',k:'Эквайринг, остатки, данные для кредита.',li:['Тарифы не опубликованы','Docs для разработчика не опубликованы']},
+ {id:'mcb',b:4,x:130,w:118,t:'Кешбэк-партнёры',badge:'Партнёры',s:'SOCAR, Bravo, Trendyol, Temu, аптеки и др.',c:'1–30% кешбэка.',p:'Клиенты из UBank.',k:'—',li:['19 категорий']},
+ {id:'mins',b:4,x:254,w:118,t:'Рассрочка',badge:'Партнёры',s:'Более 1000 магазинов (заявлено).',c:'0% на 1–18 мес.',p:'Продажи в рассрочку.',k:'Кредитный портфель по картам.',li:['Kontakt Home, Adidas, Swarovski…']},
+ {id:'gov',b:4,x:378,w:118,t:'Госплатежи',badge:'Партнёры',s:'Гос., коммунальные, парковка, страховка.',c:'Всё в UBank.',p:'—',k:'Частота входов.',li:['Платежи «Портала Государственных Платежей»']},
+ {id:'dfi',b:4,x:502,w:118,t:'FMO, ЕБРР, фонды',badge:'Фондирование',s:'Долгосрочные деньги для бизнес-кредитов.',c:'Льготные и «зелёные» кредиты.',p:'—',k:'FMO — 50 млн USD на 4 года.',li:['Фонд энергоэффективности — 5%','Зелёный кредит — от 12%']},
+ {id:'sch',b:5,x:130,w:158,t:'Visa, Mastercard',badge:'Инфраструктура',s:'Платёжные системы и NFC.',c:'—',p:'—',k:'—',li:['POS принимает Visa, Mastercard, NFC']},
+ {id:'wal',b:5,x:296,w:158,t:'Apple / Google Pay',badge:'Инфраструктура',s:'Кошельки для оплаты телефоном.',c:'Без комиссии.',p:'—',k:'—',li:['На сайте есть PDF «GooglePay api Unibank» (не открывался)']},
+ {id:'term',b:5,x:462,w:158,t:'UTM, терминалы',badge:'Инфраструктура',s:'Банкоматы UTM, терминалы банка и MilliÖn/eManat.',c:'Пополнение UCard.',p:'—',k:'—',li:['MilliÖn/eManat: до 200 AZN бесплатно']}
+];
+(function(){
+  const s=$('#laySvg');let h='';
+  BANDS.forEach(b=>{
+    h+=`<rect class="lay-band${b.acc?' acc':''}" x="8" y="${b.y}" width="624" height="70" rx="10"/>`;
+    const L=Array.isArray(b.label)?b.label:[b.label];
+    L.forEach((t,i)=>h+=`<text class="t-ink" x="22" y="${b.y+39+(i-(L.length-1)/2)*17}" font-size="13" font-weight="600" font-family="Montserrat,sans-serif">${t}</text>`);
+  });
+  NODES.forEach(n=>{
+    const b=BANDS[n.b];
+    h+=`<g class="lay-node${n.dash?' dash':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x}" y="${b.y+15}" width="${n.w}" height="40" rx="8"/><text class="t-ink" x="${n.x+n.w/2}" y="${b.y+40}" text-anchor="middle" font-size="12.5" ${b.acc?'font-weight="600"':''}>${esc(n.t)}</text></g>`;
+  });
+  s.innerHTML=h;
+  const show=id=>{
+    const n=NODES.find(x=>x.id===id);
+    s.querySelectorAll('.lay-node').forEach(g=>g.classList.toggle('on',g.dataset.id===id));
+    $('#layDetail').innerHTML=`<span class="badge">${esc(n.badge)}</span><h3>${esc(n.t)}</h3><p>${esc(n.s)}</p><div class="who"><b>Клиент</b><span>${esc(n.c)}</span><b>Партнёр</b><span>${esc(n.p)}</span><b>Банк</b><span>${esc(n.k)}</span></div><ul>${n.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  };
+  s.addEventListener('click',e=>{const g=e.target.closest('.lay-node');if(g)show(g.dataset.id)});
+  s.addEventListener('keydown',e=>{const g=e.target.closest('.lay-node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id)}});
+  show('ubank');
+})();
+
+/* ---------- Матрица ---------- */
+const MX=[
+ ['UBank ↔ Кешбэк','Активация, история, цели Pro/Premium; без входа 30 дней кешбэк не выплачивается','bonus',1],
+ ['UBank ↔ UCard','Split, пополнение, PIN, разблокировка, Apple Pay / Google Pay, обмен валют','credit',1],
+ ['UCard ↔ магазины-партнёры','Рассрочка до 24 мес. в более чем 1000 магазинах','credit',0],
+ ['Кешбэк ↔ вклады, кредит','Уровень Pro/Premium: оборот + остаток, депозит или активный кредит','bonus',1],
+ ['Остаток карты ↔ вклады, зарплата','6–7% за депозит/Topla, остаток или оборот; 7% сразу зарплатным клиентам','bonus',0],
+ ['POS ↔ бизнес-кредит','Онлайн-кредит без комиссии до 150% оборота POS','credit',0],
+ ['POS / e-com ↔ UCard, кешбэк','Продавец принимает рассрочку UCard и участвует в кешбэке','pay',0],
+ ['UBank / UBank Biznes ↔ госплатежи','Платежи закрываемого «Портала Государственных Платежей»','pay',1]
+];
+const MN={bonus:['Бонусы','b'],credit:['Платёж и кредит','p'],pay:['Платёж','']};
+function drawMx(f){
+  $('#mx tbody').innerHTML=MX.map(r=>`<tr class="${f!=='all'&&r[2]!==f?'dim':''}"><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="chip ${MN[r[2]][1]}">${MN[r[2]][0]}</span></td><td class="mono">${r[3]?'да':'нет'}</td></tr>`).join('');
+}
+drawMx('all');
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMx(b.dataset.m);}));
+
+/* ---------- Кешбэк ---------- */
+const CB=[
+ ['Amigo lounge',5,10,30,100],['Bouton',5,10,15,50],['ByTelecom',5,5,10,20],['Lilac',3,5,10,20],['Dünyagöz',3,5,8,100],
+ ['My Shops',4,5,6,20],['Bravo',1.5,3,5,20],['Аптеки Buta, Aloe',3,4,5,50],['Аптеки Kanon, Zəfəran, Günəbaxan',3,4,5,50],
+ ['Hill',3,5,5,20],['Kids Station',5,5,5,50],['Saena',2,3,5,20],['Fryday',2.5,3.5,4.5,40],['BAKKU Coffee',4,4,4,30],
+ ['Рестораны',2,3,4,20],['SOCAR',1,2,3,10],['Trendyol',2,2.5,3,20],['Temu',.5,2.5,3,20],['Fast Food',1,1.5,2,20],['Прочие покупки',0,0,.5,20]
+];
+const heat=v=>v===0?'transparent':v<2?'var(--h1)':v<4?'var(--h2)':v<8?'var(--h3)':'var(--h4)';
+const fmt=v=>v===0?'—':String(v).replace('.',',')+'%';
+$('#hm tbody').innerHTML=CB.map(r=>`<tr><td>${esc(r[0])}</td>${[1,2,3].map(i=>`<td class="c" style="background:${heat(r[i])}${r[i]>=8?';color:#fff':''}">${fmt(r[i])}</td>`).join('')}<td class="cap">${r[4]}</td></tr>`).join('');
+
+const CALC=[['SOCAR','SOCAR',150],['Bravo','Bravo',300],['Рестораны','Рестораны',120],['Trendyol','Trendyol',80],['Аптеки Buta, Aloe','Аптеки Buta, Aloe',40],['Прочие покупки','Прочие покупки',250]];
+$('#calcIn').innerHTML=CALC.map((c,i)=>`<label for="cin${i}"><span>${esc(c[0])}, AZN</span><input id="cin${i}" type="number" min="0" step="10" inputmode="numeric" value="${c[2]}"></label>`).join('');
+function calc(){
+  const tiers=['Classic','Pro','Premium'];const tot=[0,0,0];
+  CALC.forEach((c,i)=>{const v=Math.max(0,+document.getElementById('cin'+i).value||0);const r=CB.find(x=>x[0]===c[1]);
+    for(let t=0;t<3;t++)tot[t]+=Math.min(v*r[t+1]/100,r[4]);});
+  const mx=Math.max(...tot,1);
+  $('#calcOut').innerHTML=`<h3>Кешбэк за месяц, AZN</h3>`+tiers.map((t,i)=>`<div class="resrow"><span>${t}</span><div class="bar"><i style="width:${tot[i]/mx*100}%"></i></div><span class="v">${tot[i].toFixed(2).replace('.',',')}</span></div>`).join('')+
+  `<p class="note">Выплата на карту — от 10 AZN и только при входе в UBank за последние 30 дней.${tot[0]<10?' На Classic этот пример не дотягивает до 10 AZN за месяц.':''}</p>`;
+}
+document.getElementById('calcIn').addEventListener('input',calc);calc();
+
+/* ---------- Swimlane ---------- */
+(function(){
+  const L=['Клиент','UBank','Банк','Партнёр'],lh=72,top=20,x0=110;
+  const N=[
+   {l:0,x:130,t:['Получает','карту Unibank']},
+   {l:1,x:260,t:['Активирует','кешбэк']},
+   {l:3,x:390,t:['Оплата','картой']},
+   {l:2,x:520,t:['Начисляет по','категории и уровню'],q:1},
+   {l:2,x:670,t:['1-го числа →','кешбэк-баланс']},
+   {l:1,x:800,t:['Вывод на карту','от 10 AZN']}
+  ];
+  const W=118,H=46;let h=`<defs><marker id="sw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>`;
+  L.forEach((n,i)=>{const y=top+i*lh;h+=`<rect x="4" y="${y}" width="932" height="${lh-6}" rx="8" style="fill:var(--sunk)"/><text class="t-ink" x="18" y="${y+38}" font-size="13" font-weight="600" font-family="Montserrat,sans-serif">${n}</text>`});
+  const cy=n=>top+n.l*lh+(lh-6)/2;
+  for(let i=0;i<N.length-1;i++){const a=N[i],b=N[i+1];const x1=a.x+W/2,y1=cy(a),x2=b.x-W/2,y2=cy(b);const mx=(x1+x2)/2;
+    h+=`<path d="M${x1} ${y1}H${mx}V${y2}H${x2-2}" fill="none" style="stroke:var(--muted)" stroke-width="1.25" marker-end="url(#sw-ar)"/>`;}
+  N.forEach(n=>{const y=cy(n);h+=`<rect x="${n.x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="8" style="fill:var(--surface);stroke:${n.q?'var(--ask)':'var(--line)'}" stroke-width="1.5" ${n.q?'stroke-dasharray="5 4"':''}/>`+
+    n.t.map((t,i)=>`<text class="t-ink" x="${n.x}" y="${y-3+i*15}" text-anchor="middle" font-size="11.5">${esc(t)}</text>`).join('')});
+  h+=`<text class="t-mut" x="18" y="${top+4*lh+10}" font-size="11.5">Условие выплаты: вход в UBank за 30 дней; пунктир — шаг, восстановленный BA</text>`;
+  $('#swim').setAttribute('viewBox',`0 0 940 ${top+4*lh+20}`);$('#swim').innerHTML=h;
+})();
+
+/* ---------- Пробелы ---------- */
+const GAPS=[
+ ['Нет портала для разработчиков','Интеграторы выбирают банки с открытыми docs','Docs с песочницей и SDK','Время до первой тестовой оплаты'],
+ ['Тарифы эквайринга и сроки расчётов не опубликованы','Продавец не может сравнить','Тарифная сетка и калькулятор','Конверсия заявок на POS/e-com'],
+ ['Нет страницы «стать партнёром» кешбэка и рассрочки','Рост сети зависит от продаж банка','Лендинг с условиями и кейсами','Число партнёров'],
+ ['Нет входа и оплаты через UBank на сайтах партнёров','Рассрочка не видна при оплате','Кнопка «Оплатить через UBank / в рассрочку»','Доля e-com оплат через UBank'],
+ ['Сложная выплата кешбэка','Жалобы, неполученный кешбэк','Автовыплата на основную карту','Доля невыплаченного кешбэка'],
+ ['Кешбэк и мили не совмещаются','Клиент выбирает одно','Обмен или общий баланс','Клиенты с двумя видами наград'],
+ ['Связь с Leobank и Unicapital не показана','Экосистема выглядит уже','Раздел о группе в UBank','Кросс-продажи'],
+ ['Расхождения на сайте','Доверие к цифрам','Аудит контента','Ошибок = 0']
+];
+$('#gapT tbody').innerHTML=GAPS.map((g,i)=>`<tr><td class="mono">${i+1}</td>${g.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
+
+/* ---------- Тема ---------- */
+$('#themeBtn').addEventListener('click',()=>{
+  const r=document.documentElement;const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  r.dataset.theme=cur==='dark'?'light':'dark';
+});
+</script>
+
+</body></html>

@@ -1,0 +1,826 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Экосистема United Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-left-right:before{content:"\e0a0"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-buildings:before{content:"\e102"}.ph.ph-chats-circle:before{content:"\e17e"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-credit-card:before{content:"\e1d2"}.ph.ph-currency-circle-dollar:before{content:"\e54c"}.ph.ph-desktop-tower:before{content:"\e562"}.ph.ph-globe:before{content:"\e288"}.ph.ph-globe-hemisphere-east:before{content:"\e28a"}.ph.ph-hand-coins:before{content:"\ea8c"}.ph.ph-identification-card:before{content:"\e2c8"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-link:before{content:"\e2e2"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-moon:before{content:"\e330"}.ph.ph-paper-plane-tilt:before{content:"\e398"}.ph.ph-plugs-connected:before{content:"\eb5a"}.ph.ph-scales:before{content:"\e750"}.ph.ph-seal-check:before{content:"\e606"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-squares-four:before{content:"\e464"}.ph.ph-stack:before{content:"\e466"}.ph.ph-storefront:before{content:"\e470"}.ph.ph-sun:before{content:"\e472"}.ph.ph-thumbs-up:before{content:"\e48e"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-vault:before{content:"\e76e"}.ph.ph-wallet:before{content:"\e68a"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-left-right:before{content:"\e0a0"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-buildings:before{content:"\e102"}.ph-fill.ph-chats-circle:before{content:"\e17e"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-credit-card:before{content:"\e1d2"}.ph-fill.ph-currency-circle-dollar:before{content:"\e54c"}.ph-fill.ph-desktop-tower:before{content:"\e562"}.ph-fill.ph-globe:before{content:"\e288"}.ph-fill.ph-globe-hemisphere-east:before{content:"\e28a"}.ph-fill.ph-hand-coins:before{content:"\ea8c"}.ph-fill.ph-identification-card:before{content:"\e2c8"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-link:before{content:"\e2e2"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-paper-plane-tilt:before{content:"\e398"}.ph-fill.ph-plugs-connected:before{content:"\eb5a"}.ph-fill.ph-scales:before{content:"\e750"}.ph-fill.ph-seal-check:before{content:"\e606"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-squares-four:before{content:"\e464"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-thumbs-up:before{content:"\e48e"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-vault:before{content:"\e76e"}.ph-fill.ph-wallet:before{content:"\e68a"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 109 40 217; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const U = 'https://unitedpayment.az/';
+const M = 'https://www.mokaunited.com/';
+const PAGE = {
+  title: 'Экосистема United Payment',
+  logo: 'UP',
+  brand: 'UNITED PAYMENT',
+  subtitle: 'FinTech as a Service · Cards · Wallets · Acquiring — визуальный BA-разбор',
+  date: '22.11.2026',
+  heroNote: 'Срез на 22.11.2026 · Механика без меняющихся цифр · Клик по карточке = детали',
+  h1: 'United Payment: финтех-инфраструктура под чужим брендом',
+  defaultUrl: U,
+  labels: {
+    summary: 'Суть и продуктовая механика',
+    client: 'Что получает клиент / партнёр',
+    company: 'Монетизация и выгода United Payment (анализ)',
+    bullets: 'Ключевые особенности, условия и ограничения'
+  },
+  hero: { group: 'model', items: [
+    { icon: 'stack', color: 'accent', kicker: 'FinTech as a Service', label: 'Всё под одной крышей',
+      modal: { badge: 'Формула 1 · Платформа', title: 'Один провайдер на карты, кошельки, приём платежей и наличные',
+        summary: 'United Payment собирает в одной платформе выпуск карт, кошельки, эквайринг, переводы, умные сейфы и киоски. Решения задуманы как совместимые от начала до конца.',
+        client: 'Партнёр подключает несколько финансовых функций у одного поставщика.',
+        company: 'Плата за каждую подключённую линию и оборот через неё (анализ).',
+        bullets: ['Сайт сам называет себя первой в Турции компанией «FinTech as a Service».', 'Описания продуктов на AZ-сайте в основном турецкие.', 'Тарифы не опубликованы.'],
+        url: U + 'products' } },
+    { icon: 'identification-card', color: 'emerald', kicker: 'Лицензия как сервис', label: 'Кошелёк и карта под вашим брендом',
+      modal: { badge: 'Формула 2 · White-label', title: 'Партнёр становится финтехом без своей лицензии',
+        summary: 'Компании с сетью дилеров, продавцов, сотрудников или подписчиков запускают кошелёк или карту под своим брендом на лицензии электронных денег United Payment.',
+        client: 'Свой финансовый продукт и новый поток доходов без лицензирования.',
+        company: 'Регулярная плата за программу и оборот по картам и кошелькам (анализ).',
+        bullets: ['Карты Visa, Mastercard и Troy, виртуальные и физические.', 'Кошелёк: пополнение, вывод, переводы, QR, кэшбэк.', 'Запуск карточной программы «за несколько дней», по словам компании.'],
+        url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' } },
+    { icon: 'buildings', color: 'purple', kicker: 'Группа', label: 'Moka United: OYAK + İş Bankası',
+      modal: { badge: 'Формула 3 · Группа', title: 'Слияние с Moka',
+        summary: 'Англоязычный сайт группы называется Moka United: это объединение Moka, дочерней компании İş Bankası, и United Payment, входящей в OYAK. Ранее инвесторами были Finberg и Oyak VC.',
+        client: 'Партнёр работает с провайдером при крупных акционерах.',
+        company: 'Банковский канал продаж и капитал (анализ).',
+        bullets: ['На unitedpayment.az слияние не упоминается.', 'Цифры масштаба на сайтах группы расходятся.'],
+        url: M } }
+  ] },
+  sections: [
+  { id: 'model', nav: 'Модель', title: 'Модель: архитектура и потоки ценности', hint: 'Клик по узлу схемы или карточке открывает разбор',
+    blocks: [
+    { type: 'valueflow',
+      nodes: {
+        L: { kicker: '1. КОНЕЧНЫЙ ПОЛЬЗОВАТЕЛЬ', title: 'Клиенты партнёров', sub: 'Кошелёк, карта, перевод', color: 'emerald',
+          line: 'Пользуется кошельком или картой партнёра, отправляет переводы через Turan.',
+          modal: { badge: 'Узел · Пользователь', title: 'Конечный пользователь видит бренд партнёра',
+            summary: 'Человек пополняет кошелёк, платит по QR, получает кэшбэк, пользуется картой или отправляет перевод. Бренд United Payment ему почти не виден, кроме приложения Turan.',
+            client: 'Кэшбэк и скидки сети брендов, переводы в десятки стран.',
+            company: 'Оборот по картам, кошелькам и переводам (анализ).',
+            bullets: ['Turan — B2C-приложение для переводов, UP основной акционер.', 'Сеть брендов описана как турецкая.'],
+            url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' } },
+        C: { kicker: '2. ЯДРО', title: 'Платформа United Payment', sub: 'E-деньги · карты · эквайринг', color: 'accent',
+          line: 'Лицензированная платформа, на которой партнёры строят свои продукты.',
+          modal: { badge: 'Узел · Ядро', title: 'Платформа и лицензия',
+            summary: 'Ядро — лицензия электронных денег и платёжных услуг и API для карт, кошельков, переводов и приёма платежей. В Турции регуляторы — ЦБ и MASAK.',
+            client: 'Партнёр получает готовую инфраструктуру и соответствие требованиям.',
+            company: 'Плата за программы и комиссия с оборота (анализ).',
+            bullets: ['Заявлены PCI DSS v4.0.1 и ISO/IEC 27001.', 'Лицензия в Азербайджане для самой UP не указана.'],
+            url: U + 'pul-kocurmsi' } },
+        T: { kicker: '3. СХЕМЫ И РЕГУЛЯТОРЫ', title: 'Visa, Mastercard, Troy', sub: 'ЦБ Турции, MASAK, ЦБА', color: 'sky',
+          line: 'Схемы дают карты, регуляторы — право работать с e-деньгами.',
+          modal: { badge: 'Узел · Инфраструктура', title: 'Платёжные схемы и регуляторы',
+            summary: 'Карты выпускаются в Visa, Mastercard и Troy. В Турции надзор ведут ЦБ и MASAK, в Азербайджане сайт направляет жалобы в ЦБА.',
+            client: 'Карты принимаются по всему миру.',
+            company: 'Лицензия — главный актив модели «как сервис».',
+            bullets: ['Приложение Turan работает по лицензии ЦБА EPT-002.', 'Логотипы BKM, TÖDEB и PCI SSC на сайте.'],
+            url: U + 'haqqimizda/bizim-hekaymiz' } },
+        B: { kicker: '4. ПАРТНЁР (B2B)', title: 'Бренды и мерчанты', sub: 'Ритейл, муниципалитеты, онлайн', color: 'amber',
+          line: 'Берут карты, кошельки, эквайринг, сейфы и киоски.',
+          modal: { badge: 'Узел · Партнёр', title: 'Компании, которые покупают инфраструктуру',
+            summary: 'Ритейл, энергетика, логистика, больницы, аэропорты, муниципалитеты и интернет-магазины. На EN-сайте показаны логотипы Samsung, Decathlon, Yandex, Yemeksepeti и других.',
+            client: 'Приём платежей, свои карты и кошельки, управление наличными.',
+            company: 'Комиссия с оборота и плата за решения (анализ).',
+            bullets: ['Подключение через форму продаж, ответ в течение 48 часов.', 'Логотипы — без описания ролей.'],
+            url: M } },
+        R: { kicker: '5. ГРУППА И КОРИДОРЫ', title: 'Moka United, Turan', sub: 'OYAK · İş Bankası · переводы', color: 'purple',
+          line: 'Акционеры и сервисы переводов, через которые идут коридоры.',
+          modal: { badge: 'Узел · Группа', title: 'Группа и партнёры по переводам',
+            summary: 'Слияние с Moka, инвесторы Finberg и Oyak VC, партнёрства с Wise, Remitly, TransferGo, PaySend, Azimo и другими.',
+            client: 'Выбор коридоров и сервисов перевода.',
+            company: 'Входящий и исходящий поток переводов (анализ).',
+            bullets: ['Первый зарубежный офис — Азербайджан, 2020.', 'Состав и даты сделки Moka на AZ-сайте не описаны.'],
+            url: U + 'haqqimizda/bizim-hekaymiz' } }
+      },
+      edges: {
+        LC: { label: 'Платежи и переводы', color: 'accent' },
+        CL: { label: 'Кэшбэк, QR, карта', color: 'emerald' },
+        CT: { label: 'Эмиссия и надзор', color: 'sky' },
+        CB: { label: 'API и white-label', color: 'amber' },
+        BR: { label: 'Акционеры и коридоры' },
+        CR: { label: 'Turan: переводы' }
+      } },
+    { type: 'pillars', cols: 4, items: [
+      { icon: 'squares-four', color: 'accent', kicker: 'Платформы', title: 'Шесть линий решений', tags: ['Карты', 'Кошельки', 'POS', 'Переводы'],
+        modal: { badge: 'Модель · Платформы', title: 'Из чего состоит предложение',
+          summary: 'Выпуск карт, кошельки, эквайринг, переводы, умные сейфы и киоски. Плюс приложение Turan как собственный B2C-канал переводов.',
+          client: 'Партнёр собирает нужный набор из одних рук.',
+          company: 'Кросс-продажа линий одному клиенту (анализ).',
+          bullets: ['Все линии описаны на отдельных страницах.', 'Какие из них работают в AZN, не сказано.'],
+          url: U + 'products' } },
+      { icon: 'hand-coins', color: 'amber', kicker: 'Кто за что платит', title: 'Платит бизнес-партнёр', tags: ['Программы', 'Оборот', 'Железо'],
+        modal: { badge: 'Модель · Деньги', title: 'Кто платит United Payment (анализ)',
+          summary: 'Тарифы не опубликованы. По описанию продуктов платит бизнес: за карточные и кошельковые программы, за приём платежей и переводы, за сейфы и киоски.',
+          client: 'Конечный пользователь получает кэшбэк и скидки сети.',
+          company: 'Несколько потоков с одного партнёра.',
+          bullets: ['Цена — только после заявки.', 'В формах запрашивают отрасль и объём.'],
+          url: U + 'contact-sales' } },
+      { icon: 'thumbs-up', color: 'emerald', kicker: 'Сильные стороны', title: 'Широта линий и международность', tags: ['White-label', 'Коридоры', 'Наличные'],
+        modal: { badge: 'Модель · Сильные стороны', title: 'Что получается хорошо',
+          summary: 'Редкое сочетание: эмиссия карт, кошельки, эквайринг с AI-маршрутизацией, международные переводы и решения для наличных у одного провайдера.',
+          client: 'Меньше поставщиков и интеграций.',
+          company: 'Высокая стоимость переключения для партнёра (анализ).',
+          bullets: ['Партнёрства с крупнейшими сервисами переводов.', 'Заявлены PCI DSS и ISO/IEC 27001.'],
+          url: M } },
+      { icon: 'warning-circle', color: 'rose', kicker: 'Аудит BA: пробелы', title: 'Турецкий сайт на азербайджанском', tags: ['Нет лицензии AZ', 'Нет API-доков', 'Цифры расходятся'],
+        modal: { badge: 'Модель · Аудит BA', title: 'Пробелы, найденные при разборе',
+          summary: 'AZ-сайт переводит турецкое предложение: TRY, турецкий закон, турецкие интеграторы. Юрлицо и лицензия UP в Азербайджане не названы, документации API нет, метрики противоречат друг другу.',
+          client: 'Азербайджанский партнёр не может понять, что доступно ему.',
+          company: 'Потерянные заявки и долгий цикл продажи.',
+          bullets: ['Стран 5 или 6, сотрудников 350, 200 или 250+, оборот указан по-разному.', 'Ребрендинг в Moka United на AZ-сайте не отражён.', 'Опечатки и ссылка на вакансии на домен разработчика.'],
+          url: U + 'haqqimizda/bizim-hekaymiz' } }
+    ] }
+    ] },
+  { id: 'products', nav: 'Продукты', title: 'Продуктовая матрица', hint: 'Фильтр по направлению · клик = разбор',
+    blocks: [
+    { type: 'matrix', cols: 4,
+      filters: [
+        { key: 'issue', label: 'Эмиссия и кошельки', color: 'emerald' },
+        { key: 'acq', label: 'Приём платежей', color: 'accent' },
+        { key: 'move', label: 'Переводы', color: 'purple' },
+        { key: 'cash', label: 'Наличные и киоски', color: 'amber' }
+      ],
+      items: [
+        { cat: 'issue', icon: 'credit-card', title: 'Выпуск карт', tagline: 'Карты под брендом клиента через API', tags: ['Visa · MC · Troy', 'MCC-правила', 'Кэшбэк'],
+          modal: { badge: 'Эмиссия · Карты', title: 'Карточные программы под ключ',
+            summary: 'Виртуальные и физические карты под брендом клиента: лимиты, правила по MCC и авторизации, лояльность и кэшбэк. Открытый API и sandbox упомянуты.',
+            client: 'Своя карта для сотрудников, клиентов или жителей города.',
+            company: 'Плата за программу и доход с оборота (анализ).',
+            bullets: ['Умные городские карты для муниципалитетов Турции.', 'Запуск «за несколько дней», по словам компании.', 'Ссылки на API-документацию нет.'],
+            url: U + 'kart-istehsali' } },
+        { cat: 'issue', icon: 'wallet', title: 'Кошельки white-label', tagline: 'Кошелёк в приложении партнёра', tags: ['Лицензия UP', 'QR', 'BNPL'],
+          modal: { badge: 'Эмиссия · Кошельки', title: 'Личные и бизнес-кошельки',
+            summary: 'Пополнение со счёта, вывод, переводы, оплата по QR, предоплаченные карты, «купи сейчас — плати потом», кэшбэк и скидки брендов сети.',
+            client: 'Компания с сетью дилеров или подписчиков превращает их в пользователей кошелька.',
+            company: 'Остатки, оборот и плата за платформу (анализ).',
+            bullets: ['Упомянуты sandbox и портал разработчика с примерами кода.', 'Страница ссылается на турецкий закон 6493.'],
+            url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' } },
+        { cat: 'acq', icon: 'storefront', title: 'POS и эквайринг', tagline: 'Онлайн и офлайн приём оплат', tags: ['AI-маршрутизация', 'Рекуррент', 'Сабмерчанты'],
+          modal: { badge: 'Приём · POS', title: 'Виртуальный, физический POS и SoftPOS',
+            summary: 'Страница оплаты, ссылки, сохранённые карты, рекуррентные платежи, модель сабмерчантов для маркетплейсов, мультивалютный POS и AI-маршрутизация по POS банков.',
+            client: 'Одна интеграция на все банки и единая панель.',
+            company: 'Комиссия с оборота мерчанта (анализ).',
+            bullets: ['3-D Secure и антифрод.', 'Оплата баллами лояльности.', 'Подключение напрямую или через интеграторов.'],
+            url: U + 'pos-hllr' } },
+        { cat: 'acq', icon: 'link', title: 'Оплата по ссылке', tagline: 'Ссылки по SMS и почте', tags: ['Без сайта'],
+          modal: { badge: 'Приём · Ссылки', title: 'Платёжные ссылки',
+            summary: 'Мерчант отправляет ссылку на оплату по SMS или почте.',
+            client: 'Приём оплаты без своего сайта.',
+            company: 'Вход для малого бизнеса (анализ).',
+            bullets: ['Описано на EN-сайте Moka United.', 'Входит в POS-линию.'],
+            url: M } },
+        { cat: 'move', icon: 'globe', title: 'Международные переводы', tagline: 'API трансграничных выплат', tags: ['Десятки стран', 'Эскроу', 'Виртуальный IBAN'],
+          modal: { badge: 'Переводы · API', title: 'Глобальные переводы по API',
+            summary: 'Переводы в десятки стран и валют, входящие и исходящие платежи Турции, виртуальный IBAN в TRY, эскроу-API «безопасный платёж».',
+            client: 'Быстрые переводы с прозрачной комиссией и выбором партнёра.',
+            company: 'Комиссия и курсовой доход (анализ).',
+            bullets: ['Регуляторы — ЦБ Турции и MASAK.', 'Внеурочные переводы через FAST.', 'Заявлены высокая скорость и доступность.'],
+            url: U + 'pul-kocurmsi' } },
+        { cat: 'move', icon: 'paper-plane-tilt', title: 'Turan', tagline: 'B2C-приложение переводов', tags: ['ЦБА EPT-002', 'Коридоры СНГ'],
+          modal: { badge: 'Переводы · B2C', title: 'Приложение Turan',
+            summary: 'UP — основной акционер Turan после одобрения турецкого антимонопольного ведомства. Приложение работает по лицензии ЦБА EPT-002 и обслуживает коридоры в Казахстан, Северный Кипр, Кыргызстан, Узбекистан.',
+            client: 'Переводы между Турцией, Азербайджаном и соседями.',
+            company: 'Собственный B2C-трафик для переводной инфраструктуры (анализ).',
+            bullets: ['Сайт Turan не открывался.', 'Дата сделки на сайте не указана.'],
+            url: U + 'haqqimizda/bizim-hekaymiz' } },
+        { cat: 'cash', icon: 'vault', title: 'Умный сейф', tagline: 'Наличные на счёт без инкассации', tags: ['24/7', 'Страховка'],
+          modal: { badge: 'Наличные · Сейф', title: 'Умный сейф в торговой точке',
+            summary: 'Наличные проверяются при внесении и зачисляются на счёт, в том числе ночью и в выходные; страхование перевозки включено.',
+            client: 'Нет договоров с инкассацией и потерянных дней.',
+            company: 'Плата за оборудование и сервис (анализ).',
+            bullets: ['Для ритейла, энергетики, логистики, дистрибуции.', 'Суммы на странице в TRY.'],
+            url: U + 'agilli-seyf' } },
+        { cat: 'cash', icon: 'desktop-tower', title: 'Киоски', tagline: 'Самообслуживание под заказ', tags: ['Железо + ПО', 'Счета'],
+          modal: { badge: 'Наличные · Киоски', title: 'Киоски самообслуживания',
+            summary: 'Оборудование и программное обеспечение под задачу: оплата счетов, оплата картой, выдача местной валюты по зарубежной кредитной карте.',
+            client: 'Меньше нагрузки на персонал.',
+            company: 'Продажа решения и оборот через киоск (анализ).',
+            bullets: ['Больницы, аэропорты, ритейл, коммунальные службы.', 'Цены не опубликованы.'],
+            url: U + 'kiosk' } }
+      ] }
+    ] },
+  { id: 'money', nav: 'Монетизация', title: 'Монетизация и лояльность', hint: 'Ставки не публикуются — показана механика',
+    blocks: [
+    { type: 'split',
+      left: { span: 7, blocks: [
+        { type: 'ladder', title: 'Как растёт выручка с одного партнёра (анализ)', axis: 'Глубина интеграции ↑',
+          steps: [
+            { title: '1. Ссылка на оплату', sub: 'Без сайта', color: 'emerald', level: 12, text: 'Первый приём платежей', modal: { badge: 'Ступень 1', title: 'Оплата по ссылке', summary: 'Партнёр начинает с ссылок без разработки.', client: 'Минимальный порог входа.', company: 'Комиссия с первых платежей.', bullets: ['Часть POS-линии.', 'Тарифы не опубликованы.'], url: M } },
+            { title: '2. POS и checkout', sub: 'Онлайн и офлайн', color: 'emerald', level: 26, text: 'Полноценный эквайринг', modal: { badge: 'Ступень 2', title: 'Эквайринг', summary: 'Виртуальный и физический POS с одной панелью.', client: 'Все банки через одну интеграцию.', company: 'Регулярный оборот.', bullets: ['AI-маршрутизация.', 'Антифрод и 3-D Secure.'], url: U + 'pos-hllr' } },
+            { title: '3. Рекуррент и сабмерчанты', sub: 'Маркетплейсы и подписки', color: 'amber', level: 40, text: 'Повторные списания и сплит', modal: { badge: 'Ступень 3', title: 'Сложные сценарии приёма', summary: 'Сохранённые карты, рекуррент, модель сабмерчантов.', client: 'Подписки и маркетплейс на одной платформе.', company: 'Больше оборота с партнёра.', bullets: ['Мультивалютный POS.', 'Оплата баллами.'], url: U + 'pos-hllr' } },
+            { title: '4. Переводы', sub: 'Выплаты и коридоры', color: 'accent', level: 54, text: 'Деньги в другие страны', highlight: true, modal: { badge: 'Ступень 4', title: 'Трансграничные платежи', summary: 'Выплаты и приём переводов через API, эскроу.', client: 'Выплаты поставщикам и пользователям за рубежом.', company: 'Комиссия и курс.', bullets: ['Десятки стран и валют.', 'Партнёрства с сервисами переводов.'], url: U + 'pul-kocurmsi' } },
+            { title: '5. Кошелёк', sub: 'White-label', color: 'accent', level: 68, text: 'Свой кошелёк на лицензии UP', modal: { badge: 'Ступень 5', title: 'Кошелёк партнёра', summary: 'Партнёр запускает кошелёк для своей сети.', client: 'Новый источник дохода и удержание.', company: 'Остатки и плата за платформу.', bullets: ['QR, кэшбэк, BNPL.', 'Sandbox упомянут.'], url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' } },
+            { title: '6. Карточная программа', sub: 'Эмиссия', color: 'purple', level: 82, text: 'Свои карты Visa, MC, Troy', highlight: true, modal: { badge: 'Ступень 6', title: 'Выпуск карт', summary: 'Партнёр выпускает свои карты с правилами и лояльностью.', client: 'Свой бренд в кармане клиента.', company: 'Доход с программы и оборота.', bullets: ['Муниципальные карты — крупнейший сценарий.', 'Запуск заявлен быстрым.'], url: U + 'kart-istehsali' } },
+            { title: '7. Наличные и киоски', sub: 'Железо', color: 'purple', level: 95, text: 'Сейфы и киоски в точках', modal: { badge: 'Ступень 7', title: 'Физическая инфраструктура', summary: 'Умные сейфы и киоски замыкают наличный контур партнёра.', client: 'Наличные и самообслуживание без отдельных подрядчиков.', company: 'Плата за оборудование и сервис.', bullets: ['Высокая стоимость переключения.', 'Цены не опубликованы.'], url: U + 'agilli-seyf' } }
+          ] }
+      ] },
+      right: { span: 5, blocks: [
+        { type: 'rules', title: 'Лояльность — инфраструктура для партнёров', style: 'tinted', items: [
+          { color: 'emerald', kicker: 'Кэшбэк сети', cta: 'Есть', title: 'Скидки и кэшбэк брендов', text: 'Пользователи кошельков и карт получают кэшбэк у брендов сети UP.', modal: { badge: 'Лояльность · Кэшбэк', title: 'Сеть брендов United Payment', summary: 'Кошельки и карты партнёров дают кэшбэк, скидки и привилегии брендов сети.', client: 'Выгода для конечного пользователя без своей программы у партнёра.', company: 'Сеть удерживает партнёров на платформе (анализ).', bullets: ['Список брендов и ставки не опубликованы.', 'Сеть описана как турецкая.'], url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' } },
+          { color: 'amber', kicker: 'Баллы на POS', cta: 'Есть', title: 'Оплата баллами', text: 'Мерчант принимает баллы лояльности на POS.', modal: { badge: 'Лояльность · POS', title: 'Приём баллов', summary: 'POS-решение позволяет оплачивать покупки баллами лояльности.', client: 'Покупатель тратит баллы у мерчанта.', company: 'Связка эквайринга и лояльности (анализ).', bullets: ['Правила начисления не описаны.', 'Чьи баллы принимаются, не сказано.'], url: U + 'pos-hllr' } }
+        ] },
+        { type: 'rules', title: 'Правила и условия', items: [
+          { icon: 'shield-check', color: 'sky', title: 'Сертификация', text: 'Заявлены PCI DSS и ISO/IEC 27001.', modal: { badge: 'Правило · Безопасность', title: 'Сертификаты безопасности', summary: 'На EN-сайте заявлены PCI DSS v4.0.1, ISO/IEC 27001, 3-D Secure 2.0, токенизация и TLS.', client: 'Безопасная обработка карт.', company: 'Право работать с крупными брендами.', bullets: ['Сертификаты на AZ-сайте — только картинками.', 'Заявление компании.'], url: M } },
+          { icon: 'chats-circle', color: 'accent', title: 'Ответ за 48 часов', text: 'Заявка через форму, срочно — WhatsApp.', modal: { badge: 'Правило · Продажи', title: 'Как начинается работа', summary: 'Форма продаж с отраслью и объёмом, ответ по почте или телефону в течение 48 часов.', client: 'Быстрый первый контакт.', company: 'Квалификация лидов по объёму.', bullets: ['Сроки одобрения зависят от продукта и страны.', 'Номер WhatsApp — турецкий.'], url: U + 'contact-sales' } },
+          { icon: 'scales', color: 'indigo', title: 'Лицензия по странам', text: 'В AZ названа только лицензия Turan.', modal: { badge: 'Правило · Лицензии', title: 'Под чьей лицензией работает продукт', summary: 'Турецкая лицензия e-денег и платёжных услуг; в Азербайджане сайт называет только лицензию приложения Turan (ЦБА EPT-002).', client: 'Партнёру нужно уточнять юрлицо и лицензию до договора.', company: 'Регуляторный арбитраж между странами (анализ).', bullets: ['VOEN бакинского офиса указан, название юрлица — нет.', 'Жалобы направляются в ЦБА по номеру 966.'], url: U + 'haqqimizda/bizim-hekaymiz' } },
+          { icon: 'currency-circle-dollar', color: 'amber', title: 'Тарифов нет', text: 'Цена — после заявки.', modal: { badge: 'Правило · Цены', title: 'Закрытые тарифы', summary: 'Ни одна страница не называет комиссий и цен.', client: 'Сравнить с конкурентами до звонка нельзя.', company: 'Гибкие цены под объём (анализ).', bullets: ['Формы спрашивают объём карт и оборота.', 'В Турции POS-заявка одобряется за несколько рабочих дней при полном пакете.'], url: M } },
+          { icon: 'globe-hemisphere-east', color: 'purple', title: 'Турецкий фокус', text: 'TRY, закон 6493, FAST, турецкие интеграторы.', modal: { badge: 'Правило · Рынок', title: 'Продукт описан для Турции', summary: 'Суммы, законы, интеграторы и сеть брендов на AZ-сайте турецкие.', client: 'AZ-партнёру нужно уточнять доступность в AZN.', company: 'Риск потери местных заявок (анализ).', bullets: ['POS-заявка на EN-сайте — только для бизнеса, зарегистрированного в Турции.', 'Матрицы «продукт × страна» нет.'], url: U + 'agilli-seyf' } }
+        ] }
+      ] } }
+    ] },
+  { id: 'flows', nav: 'Процессы', title: 'Процессные потоки', hint: 'Акций на сайтах не найдено — раздел только о процессах',
+    blocks: [
+    { type: 'flows', cols: 2, items: [
+      { color: 'accent', tag: 'Поток 1 · Продажа партнёру', title: 'От заявки до запуска',
+        steps: ['Форма: отрасль и объём', 'Ответ за 48 часов', { text: 'Шлюз: страна и продукт', gate: true }, 'Документы и одобрение', 'Интеграция напрямую или через интегратора', 'Запуск'],
+        modal: { badge: 'Поток · Онбординг', title: 'Путь партнёра', summary: 'Заявка через форму продаж, затем квалификация, документы и интеграция.', client: 'Персональный менеджер с первого шага.', company: 'Отбор партнёров по объёму.', bullets: ['Узкое место — доступность продукта в стране партнёра.', 'Сроки на сайте не названы.'], url: U + 'contact-sales' } },
+      { color: 'emerald', tag: 'Поток 2 · Кошелёк партнёра', title: 'Запуск white-label кошелька',
+        steps: ['Выбор функций', 'Sandbox и портал разработчика', { text: 'Шлюз: KYC и лицензия UP', gate: true }, 'Брендирование приложения', 'Пользователи пополняют и платят', 'Кэшбэк брендов сети'],
+        modal: { badge: 'Поток · Кошелёк', title: 'Как партнёр запускает кошелёк', summary: 'Партнёр выбирает функции, тестирует в sandbox и запускает кошелёк на лицензии UP.', client: 'Свой финансовый продукт без лицензии.', company: 'Оборот и остатки на платформе.', bullets: ['Шаги — вывод из описания продукта.', 'Узкое место — регуляторные требования страны.'], url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' } },
+      { color: 'purple', tag: 'Поток 3 · Перевод', title: 'Трансграничный перевод',
+        steps: ['Запрос через API или Turan', 'Выбор коридора и партнёра', { text: 'Шлюз: комплаенс', gate: true }, 'Конвертация', 'Зачисление получателю'],
+        modal: { badge: 'Поток · Перевод', title: 'Перевод в другую страну', summary: 'Отправитель выбирает коридор, перевод проходит проверки и зачисляется получателю.', client: 'Быстрый перевод с прозрачной комиссией.', company: 'Комиссия и курс.', bullets: ['Регуляторы Турции — ЦБ и MASAK.', 'Порядок шагов — анализ.'], url: U + 'pul-kocurmsi' } },
+      { color: 'amber', tag: 'Поток 4 · Наличные', title: 'Выручка через умный сейф',
+        steps: ['Кассир вносит наличные', 'Проверка купюр', { text: 'Шлюз: подтверждение суммы', gate: true }, 'Зачисление на счёт', 'Вывоз по графику со страховкой'],
+        modal: { badge: 'Поток · Сейф', title: 'Наличные без инкассации', summary: 'Наличные проверяются при внесении и сразу зачисляются, физический вывоз идёт позже.', client: 'Деньги на счёте даже ночью и в выходные.', company: 'Сервисная плата за сейф.', bullets: ['Страхование перевозки включено.', 'Суммы на сайте в TRY.'], url: U + 'agilli-seyf' } }
+    ] }
+    ] },
+  { id: 'api', nav: 'API и партнёры', title: 'API, интеграции и партнёры', hint: 'Документация API публично не открыта',
+    blocks: [
+    { type: 'bento', title: 'Технический контур', cols: 4, items: [
+      { icon: 'credit-card', color: 'emerald', title: 'API карт', mono: true, tags: ['limits', 'MCC rules', 'sandbox'], modal: { badge: 'API · Карты', title: 'Мультифункциональный API эмиссии', summary: 'Выпуск карт, лимиты, правила MCC и авторизации через API; упомянуты открытый API и sandbox.', client: 'Гибкие правила карт.', company: 'Глубокая интеграция.', bullets: ['Ссылки на документацию нет.', 'Авторизация не описана.'], url: U + 'kart-istehsali' } },
+      { icon: 'wallet', color: 'accent', title: 'API кошельков', mono: true, tags: ['sandbox', 'dev portal'], modal: { badge: 'API · Кошельки', title: 'Портал разработчика кошельков', summary: 'Страница кошельков говорит о sandbox и портале с документацией и примерами кода.', client: 'Быстрый старт разработки.', company: 'Самообслуживание при интеграции.', bullets: ['URL портала не указан.', 'Вебхуки не описаны.'], url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' } },
+      { icon: 'arrows-left-right', color: 'purple', title: 'API переводов', mono: true, tags: ['escrow', 'virtual IBAN'], modal: { badge: 'API · Переводы', title: 'Переводы и безопасный платёж', summary: 'API глобальных переводов и эскроу «безопасный платёж».', client: 'Выплаты и сделки с защитой.', company: 'Поток переводов.', bullets: ['Документации нет.', 'Виртуальный IBAN — в TRY.'], url: U + 'pul-kocurmsi' } },
+      { icon: 'storefront', color: 'amber', title: 'POS-интеграция', mono: true, tags: ['virtual POS', 'SoftPOS', 'panel'], modal: { badge: 'API · Эквайринг', title: 'Подключение приёма платежей', summary: 'Напрямую или через интеграторов; единая панель мерчанта.', client: 'Готовые модули e-commerce платформ.', company: 'Канал через интеграторов.', bullets: ['Интеграторы в форме — турецкие.', 'Панель — pos.mokaunited.com.'], url: U + 'pos-hllr' } }
+    ] },
+    { type: 'bento', title: 'Партнёрские контуры', cols: 3, items: [
+      { icon: 'paper-plane-tilt', color: 'purple', title: 'Сервисы переводов', tags: ['Wise', 'Remitly', 'TransferGo'], text: 'Коридоры для входящих и исходящих переводов.', foot: ['Клиенту: выбор коридоров', 'Компании: оборот переводов'], modal: { badge: 'Партнёры · Переводы', title: 'Сервисы переводов', summary: 'Wise с 2017 года, Remitly, TransferGo, PaySend, Azimo с 2021 года, а также dLocal, Aircash, TerraPay.', client: 'Широкая сеть направлений.', company: 'Объём через крупных игроков.', bullets: ['Роли каждого не описаны.', 'Даты — из хронологии компании.'], url: U + 'haqqimizda/bizim-hekaymiz' } },
+      { icon: 'credit-card', color: 'sky', title: 'Схемы карт', tags: ['Visa', 'Mastercard', 'Troy'], text: 'Эмиссия под брендом клиента.', foot: ['Клиенту: глобальный приём', 'Компании: доход с программ'], modal: { badge: 'Партнёры · Схемы', title: 'Платёжные схемы', summary: 'Карточные программы выпускаются в Visa, Mastercard и турецкой Troy.', client: 'Карты принимаются везде.', company: 'Гибкость под рынок.', bullets: ['Troy — турецкая схема.', 'Банк-спонсор не назван.'], url: U + 'kart-istehsali' } },
+      { icon: 'buildings', color: 'indigo', title: 'Акционеры', tags: ['OYAK', 'İş Bankası', 'Finberg'], text: 'Слияние с Moka и инвесторы.', foot: ['Клиенту: устойчивый провайдер', 'Компании: капитал и канал'], modal: { badge: 'Партнёры · Капитал', title: 'Акционеры и инвесторы', summary: 'Finberg (2019), Oyak VC (2021), слияние с Moka (дочерняя компания İş Bankası) в Moka United.', client: 'Крупные акционеры за провайдером.', company: 'Банковский канал продаж (анализ).', bullets: ['Дата слияния не найдена.', 'Структура группы — на непрочитанной странице.'], url: M } },
+      { icon: 'storefront', color: 'amber', title: 'Бренды-клиенты', tags: ['Samsung', 'Decathlon', 'Yandex'], text: 'Логотипы на EN-сайте.', foot: ['Клиенту: проверенная платформа', 'Компании: референсы'], modal: { badge: 'Партнёры · Клиенты', title: 'Компании на сайте', summary: 'Samsung, Decathlon, Sahibinden, Yemeksepeti, Yandex, Turan, Enerjisa и другие.', client: 'Референсы крупных брендов.', company: 'Доверие новых партнёров.', bullets: ['Только логотипы, без кейсов.', 'Привязка к странам не указана.'], url: M } },
+      { icon: 'plugs-connected', color: 'emerald', title: 'Интеграторы', tags: ['Trendyol', 'İkas', 'Craftgate'], text: 'E-commerce платформы в форме POS.', foot: ['Клиенту: модуль без разработки', 'Компании: канал мерчантов'], modal: { badge: 'Партнёры · Интеграторы', title: 'Платформы e-commerce', summary: 'В форме POS перечислены Trendyol, İkas, Craftgate, Ticimax, PosBasit, Eticsoft и другие.', client: 'Подключение через свою платформу.', company: 'Привлечение мерчантов через партнёров.', bullets: ['Все — турецкие.', 'Для Азербайджана интеграторы не названы.'], url: U + 'pos-hllr' } },
+      { icon: 'seal-check', color: 'slate', title: 'Регуляторы', tags: ['ЦБ Турции', 'MASAK', 'ЦБА'], text: 'Лицензии и надзор.', foot: ['Клиенту: регулируемый провайдер', 'Компании: право работать'], modal: { badge: 'Партнёры · Регуляторы', title: 'Надзор', summary: 'В Турции — ЦБ и MASAK, ассоциации BKM и TÖDEB; в Азербайджане — ЦБА через лицензию Turan.', client: 'Защита прав пользователя.', company: 'Лицензия — основа модели.', bullets: ['Реестр ЦБА не открывался.', 'Лицензия UP в AZ не названа.'], url: U + 'haqqimizda/bizim-hekaymiz' } }
+    ] }
+    ] }
+  ],
+  sources: [
+    { title: 'unitedpayment.az', links: [
+      { text: 'Главная', url: U }, { text: 'Продукты', url: U + 'products' }, { text: 'Наша история', url: U + 'haqqimizda/bizim-hekaymiz' }, { text: 'Связаться с продажами', url: U + 'contact-sales' } ] },
+    { title: 'Страницы продуктов', links: [
+      { text: 'Выпуск карт', url: U + 'kart-istehsali' }, { text: 'Кошельки', url: U + 'e-cuzdanlar-ucun-hllr-tkliflr' }, { text: 'Переводы', url: U + 'pul-kocurmsi' },
+      { text: 'POS', url: U + 'pos-hllr' }, { text: 'Умный сейф', url: U + 'agilli-seyf' }, { text: 'Киоски', url: U + 'kiosk' } ] },
+    { title: 'Группа', links: [ { text: 'Moka United (EN)', url: M } ] }
+  ]
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>
+
+</body></html>
