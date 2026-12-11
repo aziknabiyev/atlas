@@ -1,0 +1,860 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>LogRocket: анализ продуктов, интеграций и бизнес-модели</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-arrow-counter-clockwise:before{content:"\e038"}.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-bug:before{content:"\e5f4"}.ph.ph-calendar-check:before{content:"\e712"}.ph.ph-chart-bar:before{content:"\e150"}.ph.ph-chart-line-up:before{content:"\e156"}.ph.ph-chat-centered-text:before{content:"\e166"}.ph.ph-chats-circle:before{content:"\e17e"}.ph.ph-code:before{content:"\e1bc"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-currency-circle-dollar:before{content:"\e54c"}.ph.ph-cursor-click:before{content:"\e7c8"}.ph.ph-database:before{content:"\e1de"}.ph.ph-flask:before{content:"\e79e"}.ph.ph-flow-arrow:before{content:"\e6ec"}.ph.ph-funnel:before{content:"\e266"}.ph.ph-gauge:before{content:"\e628"}.ph.ph-git-pull-request:before{content:"\e282"}.ph.ph-headset:before{content:"\e584"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-kanban:before{content:"\eb54"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-megaphone:before{content:"\e324"}.ph.ph-moon:before{content:"\e330"}.ph.ph-note:before{content:"\e348"}.ph.ph-percent:before{content:"\e3b6"}.ph.ph-play-circle:before{content:"\e3d2"}.ph.ph-plugs-connected:before{content:"\eb5a"}.ph.ph-activity:before{content:"\e000"}.ph.ph-record:before{content:"\e3ee"}.ph.ph-robot:before{content:"\e762"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-sparkle:before{content:"\e6a2"}.ph.ph-stack:before{content:"\e466"}.ph.ph-storefront:before{content:"\e470"}.ph.ph-sun:before{content:"\e472"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-user-focus:before{content:"\e6fc"}.ph.ph-user-plus:before{content:"\e4d0"}.ph.ph-users-three:before{content:"\e68e"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-arrow-counter-clockwise:before{content:"\e038"}.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-bug:before{content:"\e5f4"}.ph-fill.ph-calendar-check:before{content:"\e712"}.ph-fill.ph-chart-bar:before{content:"\e150"}.ph-fill.ph-chart-line-up:before{content:"\e156"}.ph-fill.ph-chat-centered-text:before{content:"\e166"}.ph-fill.ph-chats-circle:before{content:"\e17e"}.ph-fill.ph-code:before{content:"\e1bc"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-currency-circle-dollar:before{content:"\e54c"}.ph-fill.ph-cursor-click:before{content:"\e7c8"}.ph-fill.ph-database:before{content:"\e1de"}.ph-fill.ph-flask:before{content:"\e79e"}.ph-fill.ph-flow-arrow:before{content:"\e6ec"}.ph-fill.ph-funnel:before{content:"\e266"}.ph-fill.ph-gauge:before{content:"\e628"}.ph-fill.ph-git-pull-request:before{content:"\e282"}.ph-fill.ph-headset:before{content:"\e584"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-kanban:before{content:"\eb54"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-megaphone:before{content:"\e324"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-note:before{content:"\e348"}.ph-fill.ph-percent:before{content:"\e3b6"}.ph-fill.ph-play-circle:before{content:"\e3d2"}.ph-fill.ph-plugs-connected:before{content:"\eb5a"}.ph-fill.ph-activity:before{content:"\e000"}.ph-fill.ph-record:before{content:"\e3ee"}.ph-fill.ph-robot:before{content:"\e762"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-sparkle:before{content:"\e6a2"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-user-focus:before{content:"\e6fc"}.ph-fill.ph-user-plus:before{content:"\e4d0"}.ph-fill.ph-users-three:before{content:"\e68e"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 118 74 188; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const PAGE = {
+  title: 'LogRocket: анализ продуктов, интеграций и бизнес-модели',
+  logo: 'LR',
+  brand: 'LOGROCKET',
+  subtitle: 'Session Replay · Analytics · Galileo AI — визуальный BA-разбор',
+  date: '04.12.2026',
+  heroNote: 'Срез на 04.12.2026 · Фокус на механике без меняющихся цифр · Клик по карточке = детали',
+  h1: 'LogRocket: визуальный разбор платформы и бизнес-модели',
+  defaultUrl: 'https://logrocket.com',
+  labels: {
+    summary: 'Суть и продуктовая механика',
+    client: 'Что получает клиент / партнёр',
+    company: 'Монетизация и выгода LogRocket',
+    bullets: 'Ключевые особенности, условия и ограничения'
+  },
+  hero: { group: 'model', items: [
+    { id: 'hero-session', icon: 'record', color: 'accent', kicker: 'Единая единица', label: 'Одна сессия = всё', modal: {
+      badge: 'Формула 1 · Одна запись',
+      title: 'Одна записанная сессия питает все продукты',
+      summary: 'Один SDK записывает сессию: DOM, консоль, сеть, ошибки, события. Из этой же записи строятся replay, аналитика, issues и производительность. Платят только за записанные сессии, события внутри не ограничены.',
+      client: 'Одна установка вместо нескольких инструментов; события, ошибки и логи без лимита на любом тарифе.',
+      company: 'Цена привязана к одной понятной метрике, а безлимит событий стимулирует слать максимум данных и делает LogRocket системой учёта фронтенда.',
+      bullets: ['Аналитика, ошибки и логи безлимитны на всех планах.', 'Цена растёт со числом сессий в месяц (web + mobile вместе).', 'Conditional Recording позволяет писать лишь часть сессий и платить меньше.'],
+      url: 'https://logrocket.com/pricing' } },
+    { id: 'hero-identity', icon: 'user-focus', color: 'emerald', kicker: 'Общий ключ', label: 'identify() связывает всё', modal: {
+      badge: 'Формула 2 · Идентичность',
+      title: 'LogRocket.identify() — общий ключ для всех интеграций',
+      summary: 'Сессия привязывается к пользователю вызовом identify() в клиенте и User Identification API на сервере. По этому ключу Zendesk, Salesforce, AI-агент или хранилище запрашивают «пользователя X».',
+      client: 'Поддержка и продукт видят сессии конкретного клиента, а бэкенд может дописать выручку, план и подписку.',
+      company: 'Чем больше систем ссылаются на этот ключ, тем глубже LogRocket встроен в процессы клиента и тем дороже уход.',
+      bullets: ['User Identification API: PUT по userID, трейты сливаются с прежними.', 'Highlights API ищет сессии по userEmail или userID.', 'Анонимные сессии в интеграции не попадают — качество зависит от покрытия identify (анализ).'],
+      url: 'https://docs.logrocket.com/docs/user-identification-api' } },
+    { id: 'hero-agents', icon: 'robot', color: 'purple', kicker: 'Для AI-агентов', label: 'Galileo + MCP + PR', modal: {
+      badge: 'Формула 3 · AI-контур',
+      title: 'Galileo AI и MCP: от проблемы до pull request',
+      summary: 'Galileo смотрит сессии и находит проблемы, MCP-сервер отдаёт данные внешним агентам, а Dispatch отправляет issue в Cursor или Claude, которые открывают pull request.',
+      client: 'Команда получает готовые черновики исправлений и может спрашивать LogRocket на естественном языке из своего IDE.',
+      company: 'AI-функции — основа тарифа Pro и источник потребления кредитов API/MCP (анализ).',
+      bullets: ['MCP-сервер mcp.logrocket.com с инструментами для сессий, метрик и issues.', 'Auto-dispatch запускает агента на новых severe issues.', 'Codex, Devin, GitHub Copilot заявлены как «coming soon».'],
+      url: 'https://docs.logrocket.com/docs/dispatch-coding-agents' } }
+  ] },
+  sections: [
+    { id: 'model', nav: 'Модель', title: 'Модель: архитектура и потоки ценности', hint: 'Клик по узлу схемы открывает детали', blocks: [
+      { type: 'valueflow', nodes: {
+        L: { kicker: '1. КОМАНДА КЛИЕНТА', title: 'Dev · Product · UX · Support', sub: 'Веб и мобильные приложения', color: 'emerald',
+          line: 'Команды клиента ставят SDK и получают replay, аналитику, issues и AI-сводки.', modal: {
+            badge: 'Схема · Клиент', title: 'Команды клиента: разработка, продукт, UX, поддержка',
+            summary: 'Покупатель LogRocket — компания с веб- или мобильным продуктом. Внутри неё платформой пользуются инженеры, продакты, дизайнеры и поддержка.',
+            client: 'Видят, где пользователи спотыкаются, воспроизводят баги без переписки и меряют конверсию.',
+            company: 'Чем больше ролей внутри клиента пользуются платформой, тем выше шанс продления и апгрейда на Pro (анализ).',
+            bullets: ['Решения на сайте: решать обращения, находить трение, растить конверсию.', 'SSO на всех платных планах, RBAC и аудит — на Pro.', 'Есть кейсы клиентов разных отраслей.'],
+            url: 'https://logrocket.com/customers' } },
+        C: { kicker: '2. ЯДРО', title: 'Сессия + identify + Galileo', sub: 'Единая запись и AI-слой', color: 'accent',
+          line: 'Одна сессия, привязанная к пользователю и прочитанная Galileo AI, — общий источник для всех продуктов.', modal: {
+            badge: 'Схема · Ядро', title: 'Ядро LogRocket: сессия, идентичность, Galileo AI',
+            summary: 'SDK пишет сессию, identify() привязывает её к пользователю, Galileo AI анализирует. Адресация везде одна: App ID вида org/project.',
+            client: 'Один источник правды о поведении пользователя для всех команд и инструментов.',
+            company: 'Контроль над данными сессий — основа и тарификации, и AI-функций.',
+            bullets: ['SDK: JavaScript, iOS, Android, React Native, Flutter.', 'Ключи API создаются в Settings → API Keys.', 'Данные на Google Cloud, шифрование в пути и при хранении.'],
+            url: 'https://docs.logrocket.com/reference/getting-started-with-sdks' } },
+        T: { kicker: '3. AI-АГЕНТЫ', title: 'Cursor · Claude · ChatGPT', sub: 'MCP-клиенты и облачные агенты', color: 'purple',
+          line: 'AI-агенты читают данные LogRocket через MCP и получают issue на исправление.', modal: {
+            badge: 'Схема · Агенты', title: 'Внешние AI-агенты',
+            summary: 'MCP-клиенты (Cursor, Claude, ChatGPT, Codex) подключаются к серверу LogRocket и запрашивают сессии, метрики и issues. Облачные агенты Cursor и Claude получают issue и возвращают pull request.',
+            client: 'Разработчик решает баг, не выходя из AI-инструмента.',
+            company: 'LogRocket становится источником контекста для агентов, а не только дашбордом (анализ).',
+            bullets: ['Доступ можно сузить до организации или проекта в URL.', 'Параметр toolsets ограничивает набор инструментов.', 'Для dispatch нужен API-ключ Cursor/Claude.'],
+            url: 'https://docs.logrocket.com/docs/mcp' } },
+        B: { kicker: '4. ПАРТНЁРЫ-ИНСТРУМЕНТЫ', title: 'Help desk · APM · трекеры', sub: 'Zendesk, Datadog, Jira и др.', color: 'amber',
+          line: 'Каталог интеграций переносит ссылки на сессии и сводки в инструменты клиента.', modal: {
+            badge: 'Схема · Партнёры', title: 'Каталог интеграций',
+            summary: 'В документации — несколько десятков именованных интеграций: поддержка, observability, трекеры задач, аналитика, A/B-тесты, голос клиента.',
+            client: 'Контекст сессии появляется там, где команда уже работает.',
+            company: 'Интеграции снижают отток и открывают новых покупателей внутри компании, например поддержку.',
+            bullets: ['Observability-интеграции двусторонние.', 'Jira отслеживает владельца и статус тикета прямо в LogRocket.', 'Есть «Custom Backend Tool» для своих систем.'],
+            url: 'https://docs.logrocket.com/docs/integrations' } },
+        R: { kicker: '5. ДАННЫЕ И ИНФРА', title: 'Хранилища · Self-hosted', sub: 'Snowflake, BigQuery, свой контур', color: 'sky',
+          line: 'Streaming Data Export выгружает события в хранилище; Enterprise можно развернуть у себя.', modal: {
+            badge: 'Схема · Данные', title: 'Экспорт данных и развёртывание',
+            summary: 'Streaming Data Export каждый час пишет таблицу logrocket_events в хранилище клиента. Enterprise доступен в self-hosted варианте для регулируемых отраслей.',
+            client: 'Данные LogRocket соединяются с остальными бизнес-данными без своего ETL.',
+            company: 'SDE и self-hosting — платные надстройки Enterprise-уровня.',
+            bullets: ['Одно направление экспорта на организацию.', 'Экспорт не ретроактивный.', 'Тела сетевых ответов и payload Redux не выгружаются.'],
+            url: 'https://docs.logrocket.com/docs/streaming-data-export' } }
+      }, edges: {
+        LC: { label: 'Оплата за сессии', color: 'accent' },
+        CL: { label: 'Replay, issues, AI-сводки', color: 'emerald' },
+        CT: { label: 'MCP · debug package', color: 'purple' },
+        TR: { label: 'Pull request в GitHub' },
+        CB: { label: 'Ссылки и сводки', color: 'amber' },
+        BR: { label: 'Контекст в процессах' },
+        CR: { label: 'Экспорт · self-hosted' }
+      } },
+      { type: 'pillars', cols: 4, items: [
+        { icon: 'stack', color: 'accent', kicker: 'Платформа', title: 'Один SDK, все продукты', tags: ['Replay', 'Analytics', 'Issues', 'Galileo AI'], modal: {
+          badge: 'Модель · Платформа', title: 'Все продукты на одной записи сессии',
+          summary: 'Session Replay, Product Analytics и Error Monitoring включены в каждый план. Galileo AI добавляется на Pro.',
+          client: 'Нет зоопарка инструментов и расхождений между ними.',
+          company: 'Апсейл идёт по объёму сессий и AI-функциям, а не по отдельным модулям.',
+          bullets: ['Мобильные и веб-сессии считаются вместе.', 'Есть пути, воронки, ретеншн, тепловые карты.', 'Surveys встроены в платформу.'],
+          url: 'https://logrocket.com/pricing' } },
+        { icon: 'currency-circle-dollar', color: 'amber', kicker: 'Кто за что платит', title: 'Платят за сессии', tags: ['Сессии/месяц', 'Места', 'Ретеншн', 'Аддоны'], modal: {
+          badge: 'Модель · Монетизация', title: 'Кто и за что платит',
+          summary: 'Компания-клиент платит подписку, зависящую от числа записанных сессий. Финальная цена зависит также от мест, срока хранения и аддонов вроде Streaming Data Export.',
+          client: 'Предсказуемая цена: события и ошибки не тарифицируются.',
+          company: 'Публичный прайс по всем объёмам упрощает самообслуживание, крупные сделки уходят в продажи.',
+          bullets: ['Помесячно по умолчанию, скидка за годовую предоплату.', 'Бесплатный план с небольшим лимитом сессий.', 'Скидки стартапам, НКО, open source, студентам.'],
+          url: 'https://logrocket.com/pricing' } },
+        { icon: 'sparkle', color: 'emerald', kicker: 'Сильные стороны UX', title: 'Открыт для AI-агентов', tags: ['MCP', 'Issue → PR', 'Публичный прайс'], modal: {
+          badge: 'Модель · Преимущества', title: 'Сильные стороны',
+          summary: 'Публичный MCP-сервер, встроенный путь от issue к pull request, MCP Replay для собственных MCP-серверов и инструменты маскировки PII.',
+          client: 'Быстрее от обнаружения проблемы до исправления, с контролем над персональными данными.',
+          company: 'Ранняя позиция в агентских сценариях отличает от классических replay-инструментов (анализ).',
+          bullets: ['Поля password никогда не записываются.', 'PII Labeling API блокирует данные до отправки.', 'SOC 2 Type II.'],
+          url: 'https://docs.logrocket.com/docs/security' } },
+        { icon: 'warning-circle', color: 'rose', kicker: 'Аудит BA: пробелы', title: 'Заявления vs документация', tags: ['Число интеграций', 'Compliance', 'Цена кредита', 'Беты'], modal: {
+          badge: 'Модель · Пробелы', title: 'Аудит BA: где есть трение',
+          summary: 'Прайс-страница обещает «сотни интеграций», а каталог в документации называет несколько десятков. Для self-hosted перечислены FedRAMP, HIPAA, ISO 27001, но документация по безопасности подтверждает только SOC 2 Type II и PCI через Stripe.',
+          client: 'Покупателю сложно проверить заявления и оценить стоимость агентских автоматизаций.',
+          company: 'Риск доверия при закупке в регулируемых отраслях (анализ).',
+          bullets: ['Не опубликована стоимость одного кредита API/MCP и цена сверх лимита.', 'Automations и MCP Replay — бета.', 'Метрики компании на странице карьеры без даты.'],
+          url: 'https://logrocket.com/pricing' } }
+      ] }
+    ] },
+    { id: 'products', nav: 'Продукты', title: 'Продуктовая матрица', hint: 'Фильтр по категории · клик = детали', blocks: [
+      { type: 'matrix', cols: 4,
+        filters: [
+          { key: 'core', label: 'Ядро платформы', short: 'Ядро', color: 'accent' },
+          { key: 'ai', label: 'Galileo AI', short: 'AI', color: 'purple' },
+          { key: 'agents', label: 'Агенты и автоматизация', short: 'Агенты', color: 'sky' },
+          { key: 'ops', label: 'Сбор и стоимость', short: 'Сбор', color: 'amber' }
+        ],
+        items: [
+          { cat: 'core', icon: 'play-circle', title: 'Session Replay', tagline: 'Воспроизведение сессии с консолью и сетью', tags: ['Dev', 'Product/UX'], modal: {
+            badge: 'Ядро · Replay', title: 'Session Replay для разработчиков и продукта',
+            summary: 'Пиксельное воспроизведение сессии вместе с логами консоли, сетевыми запросами и состоянием. Есть версии для разработчиков и для продукта, дизайна, маркетинга.',
+            client: 'Баг воспроизводится без переписки с пользователем.', company: 'Главный крючок входа: replay показывает ценность с первой сессии.',
+            bullets: ['Inspect tool, расширенный срок хранения.', 'Удаление сессий по запросу.', 'Поддержка веба и мобильных SDK.'], url: 'https://logrocket.com/products/session-replay-developers' } },
+          { cat: 'core', icon: 'chart-line-up', title: 'Product Analytics', tagline: 'Воронки, пути, ретеншн, таймсерии', tags: ['Funnels', 'Paths'], modal: {
+            badge: 'Ядро · Аналитика', title: 'Product Analytics',
+            summary: 'Воронки конверсии, анализ путей, ретеншн и таймсерии с переходом от графика к конкретным сессиям.',
+            client: 'Видно не только где падает конверсия, но и почему — по записям.', company: 'Заходит на бюджет продуктовой аналитики, расширяя круг пользователей.',
+            bullets: ['Безлимит событий на всех планах.', 'Revenue Insights для воронок.', 'Алерты на таймсерии.'], url: 'https://logrocket.com/products/product-analytics' } },
+          { cat: 'core', icon: 'cursor-click', title: 'UX Analytics', tagline: 'Клики, скролл, rage-click, hover', tags: ['Heatmaps'], modal: {
+            badge: 'Ядро · UX', title: 'UX Analytics и тепловые карты',
+            summary: 'Clickmaps, scrollmaps, hovermaps, карты rage-click и тепловые карты конверсии.',
+            client: 'Дизайнеры видят, какие элементы игнорируют или раздражают.', company: 'Расширяет продукт на UX- и маркетинговые команды.',
+            bullets: ['Входит в Core.', 'AI-инсайты по тепловым картам — на Pro.', 'Работает поверх тех же сессий.'], url: 'https://logrocket.com/products/ux-analytics' } },
+          { cat: 'core', icon: 'bug', title: 'AI Error Tracking и Issues', tagline: 'Группировка ошибок и оценка влияния', tags: ['Errors', 'Digests'], modal: {
+            badge: 'Ядро · Issues', title: 'Error Tracking и Issues',
+            summary: 'Ошибки JS, сетевые сбои и сигналы трения группируются в issues с оценкой влияния, дайджестами и алертами.',
+            client: 'Команда видит, какие ошибки реально мешают пользователям.', company: 'Конкурирует с отдельными error-трекерами внутри той же подписки.',
+            bullets: ['Severe Issues выделяются отдельно.', 'Network Endpoint Grouping.', 'Issues можно отправить в Jira, Linear, GitHub.'], url: 'https://logrocket.com/products/ai-error-tracking' } },
+          { cat: 'core', icon: 'gauge', title: 'Frontend Performance', tagline: 'Скорость веба и крэши мобайла', tags: ['Web', 'Mobile'], modal: {
+            badge: 'Ядро · Производительность', title: 'Frontend Performance Monitoring',
+            summary: 'Мониторинг производительности фронтенда и мобильный дашборд с типами крэшей.',
+            client: 'Связь между медленной страницей и поведением пользователя.', company: 'Ещё один бюджет, закрываемый той же подпиской.',
+            bullets: ['Входит в Core.', 'Мобильные типы крэшей описаны в документации.', 'Влияние SDK на производительность описано отдельно.'], url: 'https://logrocket.com/products/performance-monitoring' } },
+          { cat: 'core', icon: 'chat-centered-text', title: 'Surveys', tagline: 'Опросы внутри продукта', tags: ['In-app'], modal: {
+            badge: 'Ядро · Опросы', title: 'Surveys',
+            summary: 'Встроенные опросы с аналитикой ответов, связанных с сессиями.',
+            client: 'Ответ на опрос сразу виден вместе с записью поведения.', company: 'Заменяет отдельный инструмент опросов.',
+            bullets: ['Входит в Core.', 'Есть quickstart и лучшие практики.', 'Для внешних VoC-инструментов есть интеграции.'], url: 'https://logrocket.com/pricing' } },
+          { cat: 'ai', icon: 'sparkle', title: 'Galileo AI', tagline: 'AI смотрит каждую сессию', tags: ['Pro'], modal: {
+            badge: 'AI · Galileo', title: 'Galileo AI',
+            summary: 'AI-слой, который анализирует сессии, находит issues, оценивает их серьёзность и даёт шаги воспроизведения.',
+            client: 'Не нужно вручную смотреть сотни записей.', company: 'Ключевое отличие тарифа Pro от Core.',
+            bullets: ['Сводки сессий и issues.', 'Инсайты по воронкам и тепловым картам.', 'Детекция аномалий.'], url: 'https://logrocket.com/products/galileo-ai' } },
+          { cat: 'ai', icon: 'chats-circle', title: 'Ask Galileo', tagline: 'Вопрос о продукте на естественном языке', tags: ['Pro', 'MCP'], modal: {
+            badge: 'AI · Ask Galileo', title: 'Ask Galileo',
+            summary: 'Вопросы о продукте и пользователях на естественном языке; тот же движок отвечает на MCP-инструмент use_logrocket.',
+            client: 'Ответ без построения метрик вручную.', company: 'Сценарии потребляют кредиты API/MCP (анализ).',
+            bullets: ['Доступно на Pro.', 'Связан с MCP-сервером.', 'Сам выбирает и цепочкой вызывает инструменты.'], url: 'https://docs.logrocket.com/docs/mcp' } },
+          { cat: 'ai', icon: 'megaphone', title: 'AI-анализ отзывов', tagline: 'Zendesk, Intercom, Qualtrics, G2, Gong', tags: ['Pro', 'VoC'], modal: {
+            badge: 'AI · Отзывы', title: 'AI feedback analysis',
+            summary: 'Galileo анализирует отзывы из Zendesk, Intercom, Qualtrics, G2 и Gong и связывает их с поведением.',
+            client: 'Жалобы клиентов сразу подкреплены записями.', company: 'Привязывает голос клиента к платформе.',
+            bullets: ['Доступно на Pro.', 'Источники перечислены на странице цен.', 'Подробности интеграций — в документации.'], url: 'https://logrocket.com/pricing' } },
+          { cat: 'agents', icon: 'git-pull-request', title: 'Dispatch a Cloud Agent', tagline: 'Issue → агент → pull request', tags: ['Cursor', 'Claude'], modal: {
+            badge: 'Агенты · Dispatch', title: 'Отправка issue облачному агенту',
+            summary: 'Кнопка Create pull request отправляет issue с debug package в Cursor Cloud Agent или Claude Managed Agent, которые пишут исправление и открывают PR. Статус виден в issue.',
+            client: 'Очередь черновиков PR вместо ручного разбора каждой ошибки.', company: 'Встраивает LogRocket в цикл разработки, а не только мониторинга (анализ).',
+            bullets: ['Нужен API-ключ Cursor/Claude на уровне проекта или пользователя.', 'Для показа PR нужна интеграция с GitHub.', 'Auto-dispatch на новые severe issues.'], url: 'https://docs.logrocket.com/docs/dispatch-coding-agents' } },
+          { cat: 'agents', icon: 'flow-arrow', title: 'Automations', tagline: 'Galileo по расписанию или триггеру', tags: ['Beta'], modal: {
+            badge: 'Агенты · Automations', title: 'Automations [Beta]',
+            summary: 'Инструкция на обычном языке плюс триггер (расписание, вебхук, Linear, Jira) и инструменты вывода (Slack, Teams, email, вебхук, Linear, Jira).',
+            client: 'Еженедельные отчёты и триаж без ручной работы.', company: 'Регулярное использование платформы без входа в интерфейс.',
+            bullets: ['Закрытая бета, включается по организации.', 'Есть шаблоны: дайджесты, отчёты, релизы, триаж.', 'Каждый запуск пишется в Run history.'], url: 'https://docs.logrocket.com/docs/automations' } },
+          { cat: 'agents', icon: 'plugs-connected', title: 'MCP Replay', tagline: 'Запись вызовов вашего MCP-сервера', tags: ['Beta', 'TS · Python · Go'], modal: {
+            badge: 'Агенты · MCP Replay', title: 'MCP Replay',
+            summary: 'SDK для MCP-сервера клиента записывает вызовы инструментов как сессии LogRocket: аргументы, результаты, задержку, ошибки.',
+            client: 'Видно, как AI-агенты пользователей работают с продуктом.', company: 'Новый источник сессий — агентский трафик (анализ).',
+            bullets: ['Бета.', 'Без визуального replay — вызовы во вкладке Network.', 'Ошибки обработчиков становятся issues.'], url: 'https://docs.logrocket.com/docs/mcp-replay' } },
+          { cat: 'ops', icon: 'funnel', title: 'Conditional Recording', tagline: 'Писать только нужные сессии', tags: ['Экономия'], modal: {
+            badge: 'Сбор · Conditional', title: 'Conditional Recording',
+            summary: 'Запись целевого подмножества сессий вместо всех, чтобы снизить объём и цену.',
+            client: 'Крупный трафик без оплаты за малоценные сессии.', company: 'Удерживает крупных клиентов, которым полный сбор был бы дорог.',
+            bullets: ['Калькулятор показывает оценку при больших объёмах.', 'Доля записи зависит от условий.', 'Подробности — на странице продукта.'], url: 'https://logrocket.com/products/conditional-recording' } },
+          { cat: 'ops', icon: 'storefront', title: 'Shopify App', tagline: 'Бесплатное приложение для магазинов', tags: ['E-commerce'], modal: {
+            badge: 'Сбор · Shopify', title: 'LogRocket для Shopify',
+            summary: 'Бесплатное приложение записывает путь покупателя от витрины до оформления заказа.',
+            client: 'Магазин видит, где покупатели бросают корзину.', company: 'Вход для малого e-commerce.',
+            bullets: ['Бесплатное приложение.', 'Захват от витрины до checkout.', 'Описано в каталоге интеграций.'], url: 'https://docs.logrocket.com/docs/integrations' } }
+        ] }
+    ] },
+    { id: 'money', nav: 'Монетизация', title: 'Монетизация и удержание', hint: 'Лояльности нет — удерживают тарифы и интеграции', blocks: [
+      { type: 'split', left: { span: 7, blocks: [
+        { type: 'ladder', title: 'Как LogRocket растит выручку с клиента', axis: 'Рост ARPU ↑', steps: [
+          { title: '1. Free', sub: 'Вход без оплаты', color: 'emerald', level: 8, text: 'Бесплатный план с небольшим лимитом сессий.', modal: {
+            badge: 'Лестница · 1', title: 'Бесплатный план', summary: 'Небольшой месячный лимит сессий без оплаты.', client: 'Попробовать продукт на реальном трафике.', company: 'Воронка самообслуживания.', bullets: ['Без Galileo.', 'Для оценки и малых проектов.', 'Переход на платный план по росту трафика.'], url: 'https://logrocket.com/pricing' } },
+          { title: '2. Пробный период', sub: 'Все функции', color: 'emerald', level: 18, text: 'Триал всех функций без карты.', modal: {
+            badge: 'Лестница · 2', title: 'Бесплатный триал', summary: 'Доступ ко всем функциям на ограниченный срок без банковской карты.', client: 'Можно оценить Galileo до покупки.', company: 'Показывает ценность AI сразу.', bullets: ['Отмена в любой момент.', 'Без карты.', 'Затем выбор Core или Pro.'], url: 'https://logrocket.com/pricing' } },
+          { title: '3. Core', sub: 'Платформа без AI', color: 'accent', level: 35, text: 'Replay, аналитика, ошибки, SSO, интеграции, MCP/API.', modal: {
+            badge: 'Лестница · 3', title: 'Core', summary: 'Базовая платформа для небольших объёмов сессий.', client: 'Все продукты и интеграции без лимита событий.', company: 'Базовая подписка, растущая с трафиком.', bullets: ['Доступен до определённого порога сессий.', 'SSO и алерты включены.', 'MCP/API доступ.'], url: 'https://logrocket.com/pricing' } },
+          { title: '4. Pro', sub: '+ Galileo AI', color: 'purple', level: 58, highlight: true, text: 'AI-сводки, детекция issues, Ask Galileo, RBAC и аудит.', modal: {
+            badge: 'Лестница · 4', title: 'Pro', summary: 'Core плюс Galileo AI, RBAC и аудит-лог, включённые кредиты API/MCP.', client: 'AI берёт на себя просмотр сессий.', company: 'Заметно дороже Core; на больших объёмах — единственный стандартный план.', bullets: ['Рекомендуемый план.', 'Включённые кредиты API/MCP в месяц.', 'Highlights и User Identification API.'], url: 'https://logrocket.com/pricing' } },
+          { title: '5. Рост объёма', sub: 'Больше сессий', color: 'amber', level: 70, text: 'Цена растёт с сессиями; Conditional Recording смягчает рост.', modal: {
+            badge: 'Лестница · 5', title: 'Рост по объёму', summary: 'Цена масштабируется с месячными сессиями; при больших объёмах предлагается частичная запись.', client: 'Можно управлять ценой через Conditional Recording.', company: 'Выручка растёт вместе с трафиком клиента.', bullets: ['Цена за сессию снижается с объёмом (анализ прайса).', 'Скидка за годовую предоплату.', 'Многолетние контракты со скидкой.'], url: 'https://logrocket.com/pricing' } },
+          { title: '6. Enterprise', sub: 'Места и поддержка', color: 'indigo', level: 85, highlight: true, text: 'Безлимит мест, Streaming Data Export, больше кредитов.', modal: {
+            badge: 'Лестница · 6', title: 'Enterprise', summary: 'Индивидуальная цена: безлимит мест, экспорт в хранилище, платформенная поддержка, больше кредитов API/MCP.', client: 'Масштаб на всю компанию и данные в своём хранилище.', company: 'Крупные годовые контракты через отдел продаж.', bullets: ['Streaming Data Export — аддон.', 'Индивидуальная цена.', 'Больше кредитов, чем на Pro.'], url: 'https://logrocket.com/pricing' } },
+          { title: '7. Self-hosted', sub: 'Регулируемые отрасли', color: 'sky', level: 100, text: 'Развёртывание в инфраструктуре клиента.', modal: {
+            badge: 'Лестница · 7', title: 'Self-hosted', summary: 'Развёртывание LogRocket в собственной инфраструктуре клиента для финансов, медицины, госсектора, страхования и права.', client: 'Данные не покидают сеть клиента.', company: 'Самые крупные и долгие сделки с участием solutions engineer (анализ).', bullets: ['Только на Enterprise.', 'Список стандартов указан на прайс-странице.', 'Подтверждения стандартов в документации нет — см. пробелы.'], url: 'https://logrocket.com/pricing' } }
+        ] }
+      ] }, right: { span: 5, blocks: [
+        { type: 'rules', title: 'Механики цены', style: 'tinted', items: [
+          { color: 'accent', kicker: 'Единица цены', cta: 'Детали →', title: 'Платят только за сессии', text: 'События, ошибки и логи безлимитны на всех планах.', modal: {
+            badge: 'Механика · Цена', title: 'Цена = записанные сессии', summary: 'Единственная тарифицируемая единица — сессия, веб и мобайл вместе.', client: 'Нет штрафа за подробную инструментализацию.', company: 'Простая и прозрачная метрика роста выручки.', bullets: ['Аналитика, ошибки, логи без лимита.', 'Финал зависит от мест и ретеншна.', 'Аддоны оплачиваются отдельно.'], url: 'https://logrocket.com/pricing' } },
+          { color: 'purple', kicker: 'Новая единица', cta: 'Детали →', title: 'Кредиты API / MCP', text: 'Ежемесячные бесплатные кредиты на Pro и больше на Enterprise.', modal: {
+            badge: 'Механика · Кредиты', title: 'Кредиты API и MCP', summary: 'Pro и Enterprise включают бесплатные кредиты API/MCP в месяц, на Enterprise их больше.', client: 'Можно подключать агентов без отдельного договора.', company: 'Задел под тарификацию по потреблению AI (анализ).', bullets: ['Стоимость одного кредита не опубликована.', 'Цена сверх лимита не указана.', 'Core упоминает MCP/API доступ без числа кредитов.'], url: 'https://logrocket.com/pricing' } }
+        ] },
+        { type: 'rules', title: 'Условия и удержание', items: [
+          { icon: 'percent', color: 'emerald', title: 'Скидочные программы', text: 'Стартапы, НКО, open source, студенты, кейс-партнёры.', modal: { badge: 'Механика · Скидки', title: 'Кому дают скидку', summary: 'Прайс-страница перечисляет группы, которым обычно предлагают скидку.', client: 'Ранние команды получают продукт дешевле.', company: 'Захват будущих крупных клиентов и кейсов.', bullets: ['Стартапы с ограниченным финансированием.', 'Некоммерческие и open-source проекты.', 'Многолетние контракты и объём.'], url: 'https://logrocket.com/pricing' } },
+          { icon: 'calendar-check', color: 'amber', title: 'Годовая предоплата', text: 'Помесячно по умолчанию, дешевле при оплате за год.', modal: { badge: 'Механика · Биллинг', title: 'Помесячно или за год', summary: 'По умолчанию подписка помесячная; годовая предоплата даёт скидку.', client: 'Гибкость или экономия на выбор.', company: 'Годовые контракты снижают отток.', bullets: ['На помесячном плане можно менять объём в любой момент.', 'На годовом — увеличивать.', 'Цены на странице указаны для годовой оплаты.'], url: 'https://logrocket.com/pricing' } },
+          { icon: 'users-three', color: 'indigo', title: 'Места и роли', text: 'RBAC на Pro, безлимит мест на Enterprise.', modal: { badge: 'Механика · Места', title: 'Места, роли, аудит', summary: 'Число мест влияет на цену; RBAC и аудит-лог — на Pro, безлимит мест — на Enterprise.', client: 'Контроль доступа для крупных команд.', company: 'Апсейл через управление доступом.', bullets: ['SSO уже на Core.', 'Audit Log API.', 'User Management в документации.'], url: 'https://logrocket.com/pricing' } },
+          { icon: 'database', color: 'sky', title: 'Streaming Data Export', text: 'Платный аддон: события в хранилище каждый час.', modal: { badge: 'Механика · Аддон', title: 'Streaming Data Export', summary: 'Платный аддон к контракту, выгружающий события в хранилище клиента.', client: 'Аналитики работают с данными LogRocket в SQL.', company: 'Дополнительная выручка с Enterprise.', bullets: ['Одно направление на организацию.', 'Не ретроактивно.', 'Список хранилищ — в документации.'], url: 'https://docs.logrocket.com/docs/streaming-data-export' } },
+          { icon: 'arrow-counter-clockwise', color: 'rose', title: 'Удержание без бонусов', text: 'Вместо лояльности — глубина интеграций и identify.', modal: { badge: 'Механика · Удержание', title: 'Чем удерживают клиента', summary: 'Бонусной программы нет. Удержание держится на интеграциях, накопленной истории сессий и ключе identify (анализ).', client: 'Чем больше подключено, тем больше пользы.', company: 'Высокая стоимость переключения на конкурента.', bullets: ['Интеграции в поддержку, трекеры и APM.', 'Агентские сценарии через MCP.', 'Данные в хранилище через SDE.'], url: 'https://docs.logrocket.com/docs/integrations' } }
+        ] }
+      ] } }
+    ] },
+    { id: 'flows', nav: 'Предложения и потоки', title: 'Предложения и процессные потоки', hint: 'Акций нет — постоянные предложения и ключевые пути', blocks: [
+      { type: 'campaigns', cols: 4, items: [
+        { color: 'emerald', kicker: 'Постоянно · вход', title: 'Триал без карты', text: 'Все функции, включая Galileo, на пробный срок.', modal: { badge: 'Предложение · Триал', title: 'Бесплатный пробный период', summary: 'Доступ ко всем функциям без банковской карты, отмена в любой момент.', client: 'Риск нулевой.', company: 'Конверсия в Pro через показ AI.', bullets: ['Без карты.', 'Затем выбор плана.', 'Есть живой чат с продажами.'], url: 'https://logrocket.com/pricing' } },
+        { color: 'amber', kicker: 'Постоянно · сегменты', title: 'Скидки по запросу', text: 'Стартапам, НКО, open source, студентам.', modal: { badge: 'Предложение · Скидки', title: 'Скидки через продажи', summary: 'Скидка обсуждается с командой продаж в зависимости от сегмента и объёма.', client: 'Цена под бюджет.', company: 'Гибкость без публичного снижения прайса.', bullets: ['Сегменты перечислены на сайте.', 'Размер скидки не публикуется.', 'Чем больше конфигурация, тем больше скидка.'], url: 'https://logrocket.com/pricing' } },
+        { color: 'accent', kicker: 'Постоянно · e-commerce', title: 'Shopify App бесплатно', text: 'Запись от витрины до checkout.', modal: { badge: 'Предложение · Shopify', title: 'Бесплатное приложение Shopify', summary: 'Бесплатное приложение для магазинов на Shopify.', client: 'Видно, где бросают корзину.', company: 'Вход в SMB e-commerce.', bullets: ['Бесплатно.', 'Весь путь до оформления.', 'В каталоге интеграций.'], url: 'https://docs.logrocket.com/docs/integrations' } },
+        { color: 'purple', kicker: 'Постоянно · маркетинг', title: 'Кейс-партнёрство', text: 'Скидка за участие в кейсе.', modal: { badge: 'Предложение · Кейсы', title: 'Скидка за кейс', summary: 'Компании, согласные стать публичным кейсом, входят в список получающих скидку.', client: 'Ниже цена.', company: 'Социальное доказательство для продаж.', bullets: ['Кейсы на странице клиентов.', 'Условия не публикуются.', 'Обсуждается с продажами.'], url: 'https://logrocket.com/customers' } }
+      ] },
+      { type: 'flows', cols: 2, items: [
+        { color: 'purple', tag: 'Процессный поток 1 · Разработка', title: 'От issue до pull request', steps: ['Galileo находит issue', { text: 'Шлюз: severe?', gate: true }, 'Dispatch в Cursor/Claude', 'Агент пишет фикс', 'PR в GitHub, статус в issue'], modal: {
+          badge: 'Поток · Issue → PR', title: 'От обнаружения проблемы до pull request',
+          summary: 'Galileo выявляет issue; новые severe issues можно автоматически отправлять облачному агенту, остальные — вручную кнопкой.',
+          client: 'Команда получает очередь черновиков PR.', company: 'LogRocket становится частью цикла разработки (анализ).',
+          bullets: ['Шлюз: auto-dispatch срабатывает на новых severe issues.', 'Узкое место: нужны API-ключ агента и доступ к репозиторию.', 'Без GitHub-интеграции PR не виден в LogRocket.', 'Личный ключ работает только для ручного dispatch.'], url: 'https://docs.logrocket.com/docs/dispatch-coding-agents' } },
+        { color: 'emerald', tag: 'Процессный поток 2 · Поддержка', title: 'Тикет со сводкой поведения', steps: ['Клиент пишет в поддержку', 'Запрос в Highlights API', { text: 'Шлюз: пользователь identified?', gate: true }, 'Сводка за 1–3 мин', 'Агент поддержки отвечает'], modal: {
+          badge: 'Поток · Поддержка', title: 'Сводка Galileo в тикете поддержки',
+          summary: 'Help desk или свой бэкенд вызывает Highlights API по email или ID пользователя; результат приходит опросом или на вебхук.',
+          client: 'Агент поддержки понимает проблему до ответа клиенту.', company: 'Продукт продаётся команде поддержки (анализ).',
+          bullets: ['Шлюз: без identify() сессии не находятся.', 'Готовые интеграции для Zendesk и Intercom.', 'Сводка по последним сессиям за период.', 'Узкое место: асинхронность, результат не мгновенный.'], url: 'https://docs.logrocket.com/docs/session-highlights-api' } }
+      ] }
+    ] },
+    { id: 'api', nav: 'API и партнёры', title: 'API, интеграции и партнёры', hint: 'Технические входы и партнёрские контуры', blocks: [
+      { type: 'bento', title: 'Технические интерфейсы', cols: 4, items: [
+        { icon: 'code', color: 'sky', title: 'SDK', mono: true, tags: ['JS', 'iOS', 'Android', 'RN · Flutter'], modal: { badge: 'API · SDK', title: 'SDK сбора данных', summary: 'Пять SDK, каждый запускается вызовом init(); дальше — release, identify и санитизация сети.', client: 'Установка за минуты в любом стеке.', company: 'Один вход данных для всех продуктов.', bullets: ['JavaScript, iOS, Android, React Native, Flutter.', 'Можно проксировать трафик через свой домен.', 'Отключение в dev-окружении.'], url: 'https://docs.logrocket.com/reference/getting-started-with-sdks' } },
+        { icon: 'user-plus', color: 'emerald', title: 'User Identification API', mono: true, tags: ['PUT /users/{id}', 'traits'], modal: { badge: 'API · Identity', title: 'User Identification API', summary: 'Серверный PUT, дописывающий имя, email и трейты пользователя: план, выручку, интересы.', client: 'Метрики можно резать по выручке и подписке.', company: 'Глубже связывает LogRocket с бизнес-данными клиента.', bullets: ['Pro и Enterprise.', 'Авторизация: Authorization: token.', 'Трейты сливаются, пустое значение удаляет.'], url: 'https://docs.logrocket.com/docs/user-identification-api' } },
+        { icon: 'note', color: 'purple', title: 'Highlights API', mono: true, tags: ['POST /highlights', 'webhookURL'], modal: { badge: 'API · Highlights', title: 'Galileo Highlights API', summary: 'Асинхронный запрос сводки по последним сессиям пользователя; результат опросом по id или POST на вебхук.', client: 'Сводки в тикеты, CRM, Slack.', company: 'Galileo выходит за пределы интерфейса LogRocket.', bullets: ['Pro и Enterprise.', 'Необязательный вопрос question.', 'Окно по умолчанию — последний месяц.'], url: 'https://docs.logrocket.com/docs/session-highlights-api' } },
+        { icon: 'plugs-connected', color: 'accent', title: 'MCP-сервер', mono: true, tags: ['find_sessions', 'build_metric', 'find_issues'], modal: { badge: 'API · MCP', title: 'MCP-сервер LogRocket', summary: 'Сервер mcp.logrocket.com/mcp для Cursor, Claude, ChatGPT, Codex с инструментами для сессий, сетевых записей, метрик и issues.', client: 'Данные LogRocket прямо в AI-ассистенте.', company: 'Позиция источника контекста для агентов.', bullets: ['Скоуп по организации или проекту в пути URL.', 'Параметр toolsets.', 'Сетевые записи отдаются в HAR.'], url: 'https://docs.logrocket.com/docs/mcp' } },
+        { icon: 'flow-arrow', color: 'amber', title: 'Automations', mono: true, tags: ['schedule', 'webhook', 'Slack · Teams'], modal: { badge: 'API · Automations', title: 'Automations', summary: 'Триггеры: расписание, входящий вебхук, Linear, Jira. Выходы: Slack, Teams, email, исходящий вебхук, Linear, Jira.', client: 'Отчёты и триаж по расписанию.', company: 'Постоянное использование без входа в UI.', bullets: ['Закрытая бета.', 'Инструкции на естественном языке.', 'История запусков.'], url: 'https://docs.logrocket.com/docs/automations' } },
+        { icon: 'database', color: 'sky', title: 'Streaming Data Export', mono: true, tags: ['logrocket_events', 'hourly'], modal: { badge: 'API · SDE', title: 'Streaming Data Export', summary: 'Ежечасная выгрузка таблицы logrocket_events в хранилище: Snowflake, BigQuery, Databricks, Redshift, S3, GCS, Azure Blob, Postgres, MySQL, Athena, Google Sheets.', client: 'SQL-доступ к поведенческим данным.', company: 'Платный аддон.', bullets: ['Одно направление на организацию.', 'Не ретроактивно.', 'Без тел ответов и payload Redux.'], url: 'https://docs.logrocket.com/docs/streaming-data-export' } },
+        { icon: 'record', color: 'indigo', title: 'MCP Replay SDK', mono: true, tags: ['TypeScript', 'Python', 'Go'], modal: { badge: 'API · MCP Replay', title: 'MCP Replay SDK', summary: 'SDK для серверов MCP клиента: вызовы инструментов записываются как сессии LogRocket.', client: 'Наблюдаемость агентского трафика.', company: 'Новый тип сессий.', bullets: ['Бета.', 'Учетные данные в заголовках маскируются.', 'Ошибки становятся issues.'], url: 'https://docs.logrocket.com/docs/mcp-replay' } },
+        { icon: 'shield-check', color: 'slate', title: 'Безопасность и аудит', mono: true, tags: ['SAML SSO', 'Audit Log API', 'SOC 2'], modal: { badge: 'API · Безопасность', title: 'Безопасность, доступ и аудит', summary: 'SAML SSO и 2FA, Audit Log API, маскировка PII на стороне браузера, TLS и шифрование при хранении на GCP.', client: 'Соответствие требованиям ИБ.', company: 'Обязательное условие для крупных сделок.', bullets: ['SOC 2 Type II.', 'Оплата через Stripe, карты не хранятся.', 'PII Labeling API.'], url: 'https://docs.logrocket.com/docs/security' } }
+      ] },
+      { type: 'bento', title: 'Партнёрские контуры', cols: 3, items: [
+        { icon: 'headset', color: 'emerald', title: 'Поддержка', tags: ['Zendesk', 'Intercom', 'Salesforce'], foot: ['Клиенту: сводка в тикете', 'LogRocket: бюджет поддержки'], modal: { badge: 'Партнёры · Поддержка', title: 'Help desk-интеграции', summary: 'Сводки Galileo и ссылки на сессии отправляются в Zendesk, Intercom, Salesforce Service Cloud, HelpScout, ServiceNow.', client: 'Быстрее первый ответ.', company: 'Новые покупатели внутри компании.', bullets: ['Готовые интеграции Zendesk и Intercom для Highlights.', 'Drift и HelpScout в каталоге.', 'Остальные — через API.'], url: 'https://docs.logrocket.com/docs/integrations' } },
+        { icon: 'activity', color: 'sky', title: 'Observability', tags: ['Datadog', 'New Relic', 'Dynatrace'], foot: ['Клиенту: фронт + бэк вместе', 'LogRocket: рядом с APM'], modal: { badge: 'Партнёры · Observability', title: 'Двусторонние интеграции с APM', summary: 'Datadog, New Relic, Dynatrace, AppDynamics и другие: от фронтенд-проблемы к бэкенду и обратно.', client: 'Сквозная отладка.', company: 'Дополняет APM, а не конкурирует (анализ).', bullets: ['Splunk, Sumo Logic, Kibana в каталоге.', 'AWS, GCP, Azure Monitor.', 'Двусторонний обмен.'], url: 'https://docs.logrocket.com/docs/integrations' } },
+        { icon: 'git-pull-request', color: 'purple', title: 'AI-кодинг', tags: ['Cursor', 'Claude'], foot: ['Клиенту: PR из issue', 'LogRocket: цикл разработки'], modal: { badge: 'Партнёры · AI', title: 'Cursor и Claude', summary: 'Отправка issue облачным агентам и открытие в локальном инструменте; Codex, Devin, GitHub Copilot — в планах.', client: 'Автоматические черновики исправлений.', company: 'Связка с AI-вендорами.', bullets: ['Нужен ключ API вендора.', 'Нужен доступ к репозиторию.', 'Auto-dispatch по severe issues.'], url: 'https://docs.logrocket.com/docs/dispatch-coding-agents' } },
+        { icon: 'kanban', color: 'amber', title: 'Трекеры задач', tags: ['Jira', 'Linear', 'GitHub'], foot: ['Клиенту: issue в тикет', 'LogRocket: статус в продукте'], modal: { badge: 'Партнёры · Трекеры', title: 'Jira, Linear, GitHub и др.', summary: 'Issues отправляются в тикеты; Jira-интеграция отслеживает владельца и прогресс внутри LogRocket.', client: 'Нет ручного копирования.', company: 'Видимость жизненного цикла issue.', bullets: ['Trello, Azure DevOps, BugHerd, Jam.dev.', 'Jira и Linear — триггеры Automations.', 'GitHub показывает PR агентов.'], url: 'https://docs.logrocket.com/docs/integrations' } },
+        { icon: 'chart-bar', color: 'indigo', title: 'Аналитика и CDP', tags: ['Segment', 'Amplitude', 'Mixpanel'], foot: ['Клиенту: ссылка на сессию', 'LogRocket: рядом с аналитикой'], modal: { badge: 'Партнёры · Аналитика', title: 'Аналитика и CDP', summary: 'Segment, Amplitude, Mixpanel, Heap, Pendo, Google Analytics, Adobe Analytics, GTM.', client: 'Из события — в запись сессии.', company: 'Встраивается в существующий стек.', bullets: ['Список в каталоге документации.', 'Детали по каждой — на её странице.', 'Нужен SDK LogRocket.'], url: 'https://docs.logrocket.com/docs/integrations' } },
+        { icon: 'flask', color: 'rose', title: 'A/B и голос клиента', tags: ['Optimizely', 'LaunchDarkly', 'Qualtrics'], foot: ['Клиенту: контекст варианта', 'LogRocket: эксперименты'], modal: { badge: 'Партнёры · A/B и VoC', title: 'A/B-тесты и голос клиента', summary: 'AB Tasty, Optimizely, LaunchDarkly для экспериментов; Qualtrics, Medallia, Wootric для NPS и опросов.', client: 'Запись к каждому ответу NPS и варианту теста.', company: 'Глубже в продуктовые процессы.', bullets: ['Google Optimize ещё в каталоге.', 'Анализ отзывов Galileo на Pro.', 'Сравнение групп эксперимента.'], url: 'https://docs.logrocket.com/docs/integrations' } }
+      ] }
+    ] }
+  ],
+  sources: [
+    { title: 'Сайт LogRocket', links: [
+      { text: 'Главная', url: 'https://logrocket.com/' },
+      { text: 'Цены', url: 'https://logrocket.com/pricing' },
+      { text: 'Карьера / о компании', url: 'https://logrocket.com/careers' },
+      { text: 'Galileo AI', url: 'https://logrocket.com/products/galileo-ai' },
+      { text: 'Клиенты', url: 'https://logrocket.com/customers' } ] },
+    { title: 'Документация', links: [
+      { text: 'Интеграции', url: 'https://docs.logrocket.com/docs/integrations' },
+      { text: 'SDK', url: 'https://docs.logrocket.com/reference/getting-started-with-sdks' },
+      { text: 'MCP', url: 'https://docs.logrocket.com/docs/mcp' },
+      { text: 'MCP Replay', url: 'https://docs.logrocket.com/docs/mcp-replay' },
+      { text: 'Highlights API', url: 'https://docs.logrocket.com/docs/session-highlights-api' },
+      { text: 'User Identification API', url: 'https://docs.logrocket.com/docs/user-identification-api' },
+      { text: 'Automations', url: 'https://docs.logrocket.com/docs/automations' },
+      { text: 'Dispatch a Cloud Agent', url: 'https://docs.logrocket.com/docs/dispatch-coding-agents' },
+      { text: 'Streaming Data Export', url: 'https://docs.logrocket.com/docs/streaming-data-export' },
+      { text: 'Безопасность', url: 'https://docs.logrocket.com/docs/security' } ] }
+  ]
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>
+
+</body></html>

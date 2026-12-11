@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Whelp: визуальный BA-разбор платформы поддержки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-address-book:before{content:"\e6f8"}.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-bank:before{content:"\e0b4"}.ph.ph-buildings:before{content:"\e102"}.ph.ph-chart-line-up:before{content:"\e156"}.ph.ph-chats-circle:before{content:"\e17e"}.ph.ph-code:before{content:"\e1bc"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-credit-card:before{content:"\e1d2"}.ph.ph-database:before{content:"\e1de"}.ph.ph-device-mobile:before{content:"\e1e0"}.ph.ph-flow-arrow:before{content:"\e6ec"}.ph.ph-hand-coins:before{content:"\ea8c"}.ph.ph-infinity:before{content:"\e634"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-lock-key:before{content:"\e2fe"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-megaphone:before{content:"\e324"}.ph.ph-meta-logo:before{content:"\ed02"}.ph.ph-moon:before{content:"\e330"}.ph.ph-percent:before{content:"\e3b6"}.ph.ph-rocket-launch:before{content:"\e3fe"}.ph.ph-sparkle:before{content:"\e6a2"}.ph.ph-stack:before{content:"\e466"}.ph.ph-sun:before{content:"\e472"}.ph.ph-thumbs-up:before{content:"\e48e"}.ph.ph-tray:before{content:"\e4aa"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-user-circle:before{content:"\e4c4"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-address-book:before{content:"\e6f8"}.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-bank:before{content:"\e0b4"}.ph-fill.ph-buildings:before{content:"\e102"}.ph-fill.ph-chart-line-up:before{content:"\e156"}.ph-fill.ph-chats-circle:before{content:"\e17e"}.ph-fill.ph-code:before{content:"\e1bc"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-credit-card:before{content:"\e1d2"}.ph-fill.ph-database:before{content:"\e1de"}.ph-fill.ph-device-mobile:before{content:"\e1e0"}.ph-fill.ph-flow-arrow:before{content:"\e6ec"}.ph-fill.ph-hand-coins:before{content:"\ea8c"}.ph-fill.ph-infinity:before{content:"\e634"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-lock-key:before{content:"\e2fe"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-megaphone:before{content:"\e324"}.ph-fill.ph-meta-logo:before{content:"\ed02"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-percent:before{content:"\e3b6"}.ph-fill.ph-rocket-launch:before{content:"\e3fe"}.ph-fill.ph-sparkle:before{content:"\e6a2"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-thumbs-up:before{content:"\e48e"}.ph-fill.ph-tray:before{content:"\e4aa"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-user-circle:before{content:"\e4c4"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 79 70 229; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const W = 'https://whelp.co/', PR = W + 'pricing', IN = W + 'integrations', AB = W + 'about';
+const APIS = 'https://apis.io/providers/whelp/';
+const DOST = 'https://tech.az/en/posts/dost-agency-buys-quot-chatbot-quot-for-140-thousand-manats-3386';
+const CBW = 'https://www.cbw.ge/startup/azerbaijani-startup-whelp-selected-among-10-most-successful-startups-in-the-world-for-the-techstars-toronto-2021-acceleration-program';
+
+const PAGE = {
+  title: 'Whelp: визуальный BA-разбор платформы поддержки',
+  logo: 'W',
+  brand: 'WHELP AI SUPPORT',
+  subtitle: 'AI Agents · Omnichannel Inbox · CRM — визуальный BA-разбор',
+  date: '05.12.2026',
+  heroNote: 'Срез на 05.12.2026 · Механика без меняющихся цифр · Клик по карточке = детали',
+  h1: 'Whelp: один инбокс для всех каналов, AI на входе и данные заказов рядом',
+  defaultUrl: W,
+  labels: {
+    summary: 'Суть и продуктовая механика',
+    client: 'Что получает компания-клиент / её покупатель',
+    company: 'Монетизация и выгода Whelp',
+    bullets: 'Ключевые особенности, условия и ограничения'
+  },
+  hero: { group: 'model', items: [
+    { icon: 'chats-circle', color: 'accent', kicker: 'Агрегатор каналов', label: 'Каналы → один инбокс',
+      modal: { badge: 'Формула · Каналы', title: 'Все каналы клиента сходятся в одном инбоксе',
+        summary: 'WhatsApp, Instagram, Messenger, Telegram, LINE, Viber, live chat, email, SMS и голос через Twilio приходят в общий инбокс. Один бот и одна команда обслуживают все каналы.',
+        client: 'Покупатель пишет туда, где ему удобно; команда отвечает из одного окна.',
+        company: 'Каждый подключённый канал повышает стоимость ухода к конкуренту и тянет на тариф выше.',
+        bullets: ['Live chat-виджет доступен уже на бесплатном тарифе', 'Мессенджеры и SMS открываются на платных тарифах', 'WhatsApp Business API требует верификации Meta'], url: W } },
+    { icon: 'sparkle', color: 'purple', kicker: 'AI + человек', label: 'AI решает → человек дожимает',
+      modal: { badge: 'Формула · AI-слой', title: 'AI Agents закрывают рутину, сложное уходит оператору с историей',
+        summary: 'AI Agents обучаются на FAQ, политиках и каталоге, отвечают 24/7 и выполняют действия: статус заказа, бронирование. Сложный случай передаётся человеку вместе с контекстом.',
+        client: 'Мгновенный ответ без очереди и без повторного пересказа проблемы.',
+        company: 'AI — главный аргумент перехода на старший тариф Advanced.',
+        bullets: ['Компания заявляет автоматизацию «большей части» типовых обращений', 'AI доступен только на тарифе Advanced и выше', 'Отчёты показывают долю решённого ботом и передачи'], url: W + 'chatbot' } },
+    { icon: 'user-circle', color: 'emerald', kicker: 'Единый профиль', label: 'Профиль + заказы рядом',
+      modal: { badge: 'Формула · Данные', title: 'Один профиль клиента с заказами и платежами',
+        summary: 'CRM объединяет историю по всем каналам и подтягивает заказы из Shopify и платежи из Stripe. На этом профиле работают AI, операторы, рассылки и отчёты.',
+        client: 'Оператор и бот видят заказ и историю, клиента не переспрашивают.',
+        company: 'Данные клиента живут в Whelp — сильный фактор удержания.',
+        bullets: ['Shopify, Stripe, Salesforce — готовые источники данных', '«Bring your own CRM» — на Advanced, механизм не опубликован', 'Экспорт данных доступен'], url: W + 'crm' } }
+  ] },
+  sections: [
+    { id: 'model', nav: 'Модель', title: 'Модель: архитектура и потоки ценности', hint: 'Клик по узлу открывает разбор',
+      blocks: [
+        { type: 'valueflow',
+          nodes: {
+            L: { kicker: '1. ПОКУПАТЕЛЬ', title: 'Клиент компании', sub: 'WhatsApp · сайт · звонок', color: 'emerald',
+              line: 'Пишет в привычный канал и получает ответ там же.',
+              modal: { badge: 'Узел · Покупатель', title: 'Конечный клиент компании',
+                summary: 'Покупатель, пациент, гость или гражданин, который обращается в компанию через мессенджер, сайт, почту или телефон. Whelp для него невидим — он видит бренд компании.',
+                client: 'Ответ 24/7 в своём канале, уведомления о заказе, без ожидания на линии.',
+                company: 'Сам не платит; его диалоги — объём, ради которого компания покупает места и AI.',
+                bullets: ['Плата Meta за диалоги WhatsApp ложится на компанию, не на покупателя', 'Каналы: 11 в каталоге интеграций', 'На whitelabel-тарифе бренд Whelp скрыт полностью'], url: W } },
+            C: { kicker: '2. ЯДРО', title: 'Платформа Whelp', sub: 'Inbox · AI · CRM · Outbound', color: 'accent',
+              line: 'Шесть модулей вокруг общего инбокса и профиля клиента.',
+              modal: { badge: 'Узел · Ядро', title: 'Платформа Whelp: шесть модулей на одном профиле',
+                summary: 'AI Agents, Chatbot builder, Omnichannel Inbox, CRM, Outbound и Reporting работают в одном веб-приложении и мобильных приложениях. Установка не нужна.',
+                client: 'Компания запускается за минуты в браузере и растёт по тарифам без миграций.',
+                company: 'Подписка за место в месяц; модули распределены по тарифам, что двигает клиента вверх.',
+                bullets: ['Бесплатный вход с одним местом', 'Безлимит диалогов на любом тарифе', 'Годовая оплата со скидкой'], url: PR } },
+            T: { kicker: '3. ПРОВАЙДЕРЫ КАНАЛОВ', title: 'Meta, Twilio и др.', sub: 'WhatsApp API · SMS · голос', color: 'sky',
+              line: 'Whelp агрегирует чужие каналы, а не строит свои.',
+              modal: { badge: 'Узел · Инфраструктура', title: 'Провайдеры каналов: Meta, Twilio, мессенджеры',
+                summary: 'Whelp — Meta Business Partner и подключает WhatsApp Business API, Instagram и Messenger официально. SMS и голос идут через Twilio, контакт-центр — через Amazon Connect.',
+                client: 'Официальный и стабильный доступ к главным каналам без своей телефонии.',
+                company: 'Ноль затрат на собственную инфраструктуру связи; расходы каналов несёт клиент.',
+                bullets: ['Сборы Meta за WhatsApp не входят в цену тарифа', 'Тарифы Twilio на сайте Whelp не указаны', 'Webex и Amazon Connect — для корпоративной телефонии'], url: IN } },
+            R: { kicker: '5. КОМПАНИЯ-КЛИЕНТ', title: 'Бизнес и госорганы', sub: 'Команда поддержки и продаж', color: 'amber',
+              line: 'Платит за места, получает AI, отчёты и одно окно.',
+              modal: { badge: 'Узел · B2B-клиент', title: 'Компания, купившая Whelp',
+                summary: 'eCommerce, ритейл, банки, страхование, отели, образование, госсектор. Команда отвечает из инбокса, запускает рассылки и смотрит отчёты.',
+                client: 'Меньше рутины на операторах, один стек вместо нескольких инструментов.',
+                company: 'Основной источник выручки: места, старшие тарифы, enterprise-контракты.',
+                bullets: ['Компания заявляет сотни клиентов в 16 странах', 'Пример госзаказчика — агентство DOST в Азербайджане', 'Сравнения на сайте — с Zendesk и Kustomer'], url: AB } },
+            B: { kicker: '4. ДАННЫЕ И ПЛАТЕЖИ', title: 'Shopify, Stripe, CRM', sub: 'Заказы · платежи · контакты', color: 'indigo',
+              line: 'Внешние системы питают профиль клиента и ответы AI.',
+              modal: { badge: 'Узел · Данные', title: 'Источники данных: магазины, платежи, CRM',
+                summary: 'Shopify и Salesforce дают данные клиентов и заказов; Stripe, Razorpay, Iyzico, Paylike, Paytabs и Telr — платёжные интеграции. Своя CRM подключается через «Bring your own CRM».',
+                client: 'AI отвечает о заказе по живым данным, а не общими словами.',
+                company: 'Глубина интеграций — довод для eCommerce и старшего тарифа.',
+                bullets: ['Stripe и Salesforce — на Advanced', 'Пять платёжных интеграций на сайте не описаны', 'Публичного API для своей ERP/OMS нет'], url: IN } }
+          },
+          edges: {
+            LC: { label: 'Сообщения и звонки', color: 'emerald' },
+            CL: { label: 'Ответ AI 24/7', color: 'purple' },
+            CT: { label: 'Отправка через API', color: 'sky' },
+            TR: { label: 'Сборы Meta за диалоги', color: 'sky' },
+            CB: { label: 'Запрос заказа и платежа', color: 'indigo' },
+            BR: { label: 'Магазин и CRM компании', color: 'amber' },
+            CR: { label: 'Диалог с историей · подписка' }
+          } },
+        { type: 'pillars', cols: 4, items: [
+          { icon: 'stack', color: 'accent', kicker: 'Платформа', title: 'Шесть модулей, один профиль', tags: ['Inbox', 'AI Agents', 'CRM', 'Outbound'],
+            modal: { badge: 'Опора · Платформа', title: 'Как связаны модули',
+              summary: 'Канал, подключённый один раз, сразу доступен боту, оператору, рассылкам и отчётам. История диалога и данные заказа переходят вместе с клиентом.',
+              client: 'Нет разрыва между ботом и человеком, нет дублирования инструментов.',
+              company: 'Связность модулей — главный довод против набора отдельных сервисов.',
+              bullets: ['Веб, iOS и Android', 'Без установки', 'On-prem и whitelabel — на Premium'], url: W } },
+          { icon: 'hand-coins', color: 'amber', kicker: 'Кто за что платит', title: 'Места, каналы, AI', tags: ['Подписка за место', 'Сборы Meta', 'Twilio'],
+            modal: { badge: 'Опора · Деньги', title: 'Кто за что платит',
+              summary: 'Компания платит Whelp за места в месяц, Meta — за диалоги WhatsApp, провайдеру телефонии — за SMS и звонки (анализ). Покупатель компании не платит ничего.',
+              client: 'Безлимит диалогов внутри тарифа делает бюджет предсказуемым.',
+              company: 'Выручка растёт вместе с командой клиента и переходом на старшие тарифы.',
+              bullets: ['Бесплатный тариф на одно место', 'Годовая оплата дешевле месячной', 'Premium и объёмные скидки — по запросу'], url: PR } },
+          { icon: 'thumbs-up', color: 'emerald', kicker: 'UX-сильные стороны', title: 'Старт за минуты', tags: ['Free-тариф', 'Браузер', 'Мобильные приложения'],
+            modal: { badge: 'Опора · UX', title: 'Сильные стороны для клиента',
+              summary: 'Регистрация без установки, бесплатный тариф, понятная лестница тарифов, AI с передачей человеку. Сильный набор каналов для СНГ и Ближнего Востока.',
+              client: 'Можно попробовать без интегратора и бюджета.',
+              company: 'Низкий порог входа превращается в апгрейд по мере роста.',
+              bullets: ['Telegram, Viber, WhatsApp из коробки', 'Локальные платёжные провайдеры региона', 'Демо на 30 минут под свои тикеты'], url: W } },
+          { icon: 'warning-circle', color: 'rose', kicker: 'Аудит BA: пробелы', title: 'Закрытая интеграция', tags: ['Нет API', 'Нет вебхуков', 'Метрики расходятся'],
+            modal: { badge: 'Опора · Пробелы', title: 'Аудит BA: где трение',
+              summary: 'Публичной документации API, вебхуков и SDK не найдено; APIs.io также не обнаружил публичного API. Пять платёжных интеграций и Webex в каталоге без описаний.',
+              client: 'Свою ERP, OMS или 1С не подключить без договорённости с вендором.',
+              company: 'Контроль над интеграциями, но выше барьер для крупных клиентов.',
+              bullets: ['На странице About число клиентов в счётчике и в тексте расходится', 'Заявленная доля автоматизации различается между разделами', 'Отраслевые страницы без кейсов и цифр', 'docs.whelp.co не открывается'], url: APIS } }
+        ] }
+      ] },
+    { id: 'products', nav: 'Продукты', title: 'Продуктовая матрица', hint: 'Фильтр по типу модуля',
+      blocks: [
+        { type: 'matrix', cols: 4,
+          filters: [
+            { key: 'ai', label: 'AI и автоматизация', short: 'AI', color: 'purple' },
+            { key: 'work', label: 'Работа с диалогами', short: 'Диалоги', color: 'accent' },
+            { key: 'grow', label: 'Рост и контроль', short: 'Рост', color: 'amber' },
+            { key: 'ent', label: 'Enterprise', short: 'Enterprise', color: 'indigo' }
+          ],
+          items: [
+            { cat: 'ai', icon: 'sparkle', title: 'AI Agents', tagline: 'Отвечают и действуют 24/7', tags: ['FAQ и каталог', 'Передача человеку'],
+              modal: { badge: 'AI · Агенты', title: 'Whelp AI Agents', summary: 'Обучаются на FAQ, политиках и каталоге компании, отвечают голосом бренда на любом канале и выполняют действия. Сложные случаи передают оператору с контекстом.',
+                client: 'Мгновенные ответы ночью и в пик, меньше нагрузки на операторов.', company: 'Флагман тарифа Advanced и главный повод апгрейда.',
+                bullets: ['Только на Advanced и выше', 'Отчёты: решено ботом, передано, отвалилось', 'Одна настройка для всех каналов'], url: W + 'chatbot' } },
+            { cat: 'ai', icon: 'flow-arrow', title: 'Chatbot builder', tagline: 'Сценарии drag-and-drop без кода', tags: ['Условия', 'Шаблоны'],
+              modal: { badge: 'AI · Конструктор', title: 'Конструктор чат-ботов', summary: 'Блоки на холсте, условия и триггеры, готовые шаблоны. Подходит для управляемых сценариев: запись, заказ, квалификация лида.',
+                client: 'Предсказуемые маршруты там, где AI не нужен или рискован.', company: 'Удерживает клиентов, которые не готовы платить за AI.',
+                bullets: ['Flow-бот — Standard', 'Динамический бот — Advanced', 'Отчёты по каждому сценарию'], url: W + 'chatbot' } },
+            { cat: 'work', icon: 'tray', title: 'Omnichannel Inbox', tagline: 'Все каналы в одном окне', tags: ['Назначение', 'Заметки', 'Голос'],
+              modal: { badge: 'Диалоги · Инбокс', title: 'Общий инбокс', summary: 'Чаты, почта и звонки в одной ленте: назначение, внутренние обсуждения, теги, папки, сохранённые ответы, отложенная отправка, счета и события прямо из чата.',
+                client: 'Ничего не теряется, ответ быстрее, видна вся история.', company: 'Ядро продукта и точка входа на бесплатном тарифе.',
+                bullets: ['Live chat — уже на Free', 'Звонки через Twilio из инбокса', 'Голосовые сообщения и шаблоны писем'], url: W + 'inbox' } },
+            { cat: 'work', icon: 'address-book', title: 'CRM', tagline: 'Профиль клиента по всем каналам', tags: ['Shopify', 'Stripe', 'Сегменты'],
+              modal: { badge: 'Диалоги · CRM', title: 'CRM вокруг диалогов', summary: 'Единый профиль, заказы и платежи, свои поля, фильтры, слияние дублей, импорт и экспорт контактов, сохранённые сегменты.',
+                client: 'Оператор видит заказ и историю до первого ответа.', company: 'Данные удерживают клиента на платформе.',
+                bullets: ['Импорт контактов — Advanced', 'Сегменты используются в рассылках', 'Экспорт в любой момент'], url: W + 'crm' } },
+            { cat: 'work', icon: 'device-mobile', title: 'Мобильные приложения', tagline: 'Ответ клиентам с телефона', tags: ['iOS', 'Android'],
+              modal: { badge: 'Диалоги · Mobile', title: 'Приложения iOS и Android', summary: 'Операторы отвечают из мобильного приложения на любом тарифе. Отдельно на Advanced есть chat SDK для встраивания чата в приложение компании.',
+                client: 'Поддержка не привязана к рабочему месту.', company: 'Повышает ценность даже бесплатного тарифа.',
+                bullets: ['Доступно на Free', 'Chat SDK — Advanced', 'Платформы SDK не указаны'], url: W } },
+            { cat: 'grow', icon: 'megaphone', title: 'Outbound', tagline: 'Рассылки с ответами в инбокс', tags: ['WhatsApp-шаблоны', 'Расписание'],
+              modal: { badge: 'Рост · Рассылки', title: 'Outbound-кампании', summary: 'Массовые и отложенные рассылки в WhatsApp, SMS, email, Telegram и Messenger с персонализацией по полям и заказам. Ответы возвращаются в общий инбокс.',
+                client: 'Проактивные уведомления: брошенная корзина, статус, напоминание.', company: 'Рассылки продаются на старшем тарифе и увеличивают объём каналов.',
+                bullets: ['Рассылки — Advanced', 'Отчёты по доставке, прочтению, ответам', 'Сборы Meta за шаблоны отдельно'], url: W + 'outbound' } },
+            { cat: 'grow', icon: 'chart-line-up', title: 'Reporting', tagline: 'Скорость, нагрузка, эффект AI', tags: ['AHT', 'Первый ответ', 'Экспорт'],
+              modal: { badge: 'Рост · Отчёты', title: 'Отчётность', summary: 'Среднее время обработки, первый ответ, отчёты по компании, агентам, каналам, тегам, ботам и интеграциям за любой период.',
+                client: 'Руководитель видит узкие места и эффект автоматизации.', company: 'Отчёт о работе AI обосновывает продление и апгрейд.',
+                bullets: ['Расширенные отчёты — Standard', 'Отчёты по интеграциям', 'Экспорт любого отчёта'], url: W + 'reporting' } },
+            { cat: 'ent', icon: 'buildings', title: 'Premium: on-prem и whitelabel', tagline: 'Свой контур и свой бренд', tags: ['On-prem', 'SLA', 'Кастом'],
+              modal: { badge: 'Enterprise · Premium', title: 'Premium-тариф', summary: 'Развёртывание в инфраструктуре клиента, своя марка, кастомные функции, персональный SLA, выделенный онбординг и индивидуальная цена.',
+                client: 'Контроль над данными — важно для банков и госсектора.', company: 'Крупные контракты с индивидуальной ценой.',
+                bullets: ['Цена по запросу', 'Объёмные скидки', 'Через Premium решается и интеграция своих систем (анализ)'], url: PR } }
+          ] }
+      ] },
+    { id: 'pricing', nav: 'Монетизация', title: 'Монетизация: тарифная лестница', hint: 'Программы лояльности у Whelp нет',
+      blocks: [
+        { type: 'split', left: { span: 7, blocks: [
+          { type: 'ladder', title: 'Как Whelp поднимает клиента по тарифам', axis: 'Рост выручки с места ↑',
+            steps: [
+              { title: '1. Free = 0', sub: 'Захват со старта', color: 'emerald', level: 10, text: 'Одно место, live chat, инбокс, приложения, безлимит диалогов.',
+                modal: { badge: 'Лестница · Free', title: 'Бесплатный тариф', summary: 'Одно место, виджет live chat, общий инбокс, контакты, мобильные приложения и безлимит диалогов.', client: 'Можно начать без бюджета и интегратора.', company: 'Воронка для платных тарифов.', bullets: ['Только одно место', 'Мессенджеров нет', 'Без AI'], url: PR } },
+              { title: '2. Каналы', sub: 'Standard', color: 'sky', level: 35, text: 'WhatsApp API, Instagram, Messenger, Telegram, SMS, email, flow-бот.',
+                modal: { badge: 'Лестница · Standard', title: 'Standard: все основные каналы', summary: 'Оплата за место. Добавляет WhatsApp Business API, Twilio SMS и звонки, email, Instagram Direct, Messenger, Telegram-бота, flow-бота, отчёты и CSAT-опросы.', client: 'Основные каналы и базовая автоматизация.', company: 'Первая платная ступень, выручка от каждого оператора.', bullets: ['Самый популярный тариф по версии сайта', 'Сборы Meta сверху', 'Поддержка по email'], url: PR } },
+              { title: '3. AI и рассылки', sub: 'Advanced', color: 'accent', level: 65, highlight: true, text: 'AI Agents, динамический бот, рассылки, SDK, Salesforce, Stripe.',
+                modal: { badge: 'Лестница · Advanced', title: 'Advanced: AI, рассылки, корпоративные интеграции', summary: 'Цена за место в несколько раз выше Standard. Добавляет AI Agents, динамического бота, комментарии IG/FB, рассылки, chat SDK, Salesforce, Stripe, Amazon Connect, LINE, Viber, X и «Bring your own CRM».', client: 'Полная автоматизация и связь с CRM.', company: 'Ключевая ступень маржи: почти все интеграции собраны здесь.', bullets: ['Аккаунт-менеджер', 'Поддержка 24/7', 'Импорт контактов'], url: PR } },
+              { title: '4. Свой контур', sub: 'Premium', color: 'purple', level: 90, highlight: true, text: 'On-prem, whitelabel, кастом, SLA — индивидуальная цена.',
+                modal: { badge: 'Лестница · Premium', title: 'Premium: enterprise-контракт', summary: 'On-prem, whitelabel, кастомные функции, персональный SLA и онбординг, цена по запросу.', client: 'Требования ИБ и бренда выполнены.', company: 'Самый высокий чек и долгий контракт.', bullets: ['Объёмные пакеты', 'Отдельное enterprise-демо', 'Пример: госконтракт DOST'], url: PR } }
+            ] }
+        ] }, right: { span: 5, blocks: [
+          { type: 'rules', title: 'Что сверх тарифа', style: 'tinted', items: [
+            { color: 'sky', kicker: 'Каналы', cta: 'Детали →', title: 'Сборы Meta за WhatsApp', text: 'Выставляет Meta, в цену Whelp не входят.',
+              modal: { badge: 'Сверх тарифа · Meta', title: 'Сборы Meta за диалоги WhatsApp', summary: 'Плата за диалоги WhatsApp Business Platform выставляется Meta отдельно от тарифа Whelp.', client: 'Официальный WhatsApp API с верификацией.', company: 'Whelp не несёт расходов канала.', bullets: ['Ставки Meta на сайте Whelp не приведены', 'Влияет на бюджет рассылок', 'Нужно закладывать в TCO'], url: PR } },
+            { color: 'amber', kicker: 'Программы', cta: 'Детали →', title: 'Стартапы и enterprise', text: 'Отдельная цена для стартапов, объёмные пакеты.',
+              modal: { badge: 'Сверх тарифа · Программы', title: 'Стартап-цена и enterprise-пакеты', summary: 'Стартапы подают заявку на особую цену, крупные компании получают пакеты под объём.', client: 'Цена под размер и стадию.', company: 'Захват обоих концов рынка.', bullets: ['Условия — через форму', 'Отмена подписки в любой момент', 'План работает до конца оплаченного периода'], url: PR } }
+          ] },
+          { type: 'rules', title: 'Правила тарифов', items: [
+            { icon: 'infinity', color: 'emerald', title: 'Безлимит диалогов', text: 'Ограничение — места, а не объём.', modal: { badge: 'Правило', title: 'Безлимит диалогов на всех тарифах', summary: 'Ни один тариф не ограничивает число диалогов.', client: 'Бюджет не растёт в пиковые месяцы.', company: 'Монетизация через места и функции.', bullets: ['Кроме сборов Meta', 'Ограничивается только число мест'], url: PR } },
+            { icon: 'percent', color: 'amber', title: 'Скидка за год', text: 'Годовая оплата дешевле месячной.', modal: { badge: 'Правило', title: 'Годовая оплата', summary: 'При оплате за год цена места ниже.', client: 'Экономия при долгом горизонте.', company: 'Предоплата и удержание.', bullets: ['Переключатель Monthly / Annually на странице тарифов', 'Отмена — через команду, план действует до конца периода'], url: PR } },
+            { icon: 'lock-key', color: 'rose', title: 'Интеграции по тарифам', text: 'CRM, Stripe и AI — только на Advanced.', modal: { badge: 'Правило', title: 'Интеграции привязаны к тарифам', summary: 'Каналы открываются на Standard, корпоративные интеграции и AI — на Advanced.', client: 'Нужно сразу считать старший тариф для полной связки.', company: 'Интеграции — рычаг апгрейда.', bullets: ['Shopify — тариф не указан', 'Платёжные провайдеры кроме Stripe — тариф не указан'], url: PR } }
+          ] }
+        ] } }
+      ] },
+    { id: 'flows', nav: 'Процессы', title: 'Сценарии и процессные потоки', hint: 'Публичных акций на сайте нет',
+      blocks: [
+        { type: 'campaigns', cols: 4, items: [
+          { color: 'emerald', kicker: 'eCommerce', title: 'Где мой заказ?', text: 'AI отвечает о статусе по данным Shopify и Stripe.', modal: { badge: 'Сценарий · eCommerce', title: 'Трекинг заказа, возвраты, брошенные корзины', summary: 'Отраслевой сценарий с главной: заказ, возврат и обмен в WhatsApp и на сайте, рассылки о поступлении товара и брошенной корзине.', client: 'Ответ без оператора в любое время.', company: 'Самый сильный кейс автоматизации у Whelp.', bullets: ['Нужны Shopify или Stripe', 'Рассылки — Advanced', 'Сценарий на главной странице'], url: W } },
+          { color: 'sky', kicker: 'Банки и страхование', title: 'Карты, заявки, убытки', text: 'FAQ по картам, статус заявки, фото убытка в WhatsApp.', modal: { badge: 'Сценарий · Финансы', title: 'Банки и страхование', summary: 'FAQ по картам и тарифам, статус кредита, безопасная передача верифицированному оператору, приём фото по страховому случаю.', client: 'Быстрые ответы без звонка.', company: 'Вход в отрасль, где важен on-prem.', bullets: ['Страница решений — без кейсов', 'Безопасная передача человеку', 'On-prem на Premium'], url: W + 'solution?id=banking' } },
+          { color: 'indigo', kicker: 'Госсектор', title: 'Статусы и записи', text: 'Статус заявки, запись, рассылки граждан.', modal: { badge: 'Сценарий · Госсектор', title: 'Обслуживание граждан', summary: 'Статус разрешений и заявок, запись на приём, уведомления по SMS и WhatsApp. Подтверждённый пример — агентство DOST в Азербайджане.', client: 'Граждане получают ответ в мессенджере.', company: 'Госконтракты с индивидуальной ценой.', bullets: ['DOST купил платформу «Social bot» (10.2023)', 'Источник — Tech.az'], url: DOST } },
+          { color: 'amber', kicker: 'Сервис', title: 'Бронь и запись', text: 'Отели, рестораны, авто, клиники: запись и напоминания.', modal: { badge: 'Сценарий · Сервис', title: 'Бронирование и запись', summary: 'Брони, листы ожидания, тест-драйвы, просмотры недвижимости, напоминания и отзывы после визита.', client: 'Запись без звонка.', company: 'Широкий рынок МСБ.', bullets: ['Шаблоны в конструкторе ботов', 'Отзывы после визита', 'Напоминания по расписанию'], url: W } }
+        ] },
+        { type: 'flows', cols: 2, items: [
+          { color: 'accent', tag: 'Процессный поток 1 · Поддержка', title: 'AI решает или передаёт человеку',
+            steps: ['Клиент пишет в WhatsApp', 'AI Agent ищет заказ', { text: 'Шлюз: решаемо AI?', gate: true }, 'Ответ со статусом', 'Иначе оператор с историей'],
+            modal: { badge: 'Поток · Поддержка', title: 'От сообщения до решения', summary: 'Сообщение попадает в инбокс, AI Agent проверяет данные заказа и отвечает. Если вопрос сложный, диалог переходит оператору вместе с историей и профилем.', client: 'Ответ за секунды, при передаче не надо повторять.', company: 'Показывает ценность связки AI + CRM + Inbox.', bullets: ['Дорожки: клиент · AI · данные · оператор', 'Узкое место: качество данных заказа', 'Без интеграции с OMS ответ будет общим'], url: W } },
+          { color: 'amber', tag: 'Процессный поток 2 · Подключение', title: 'Подключение компании и своих систем',
+            steps: ['Регистрация или демо', 'Тариф', 'Каналы + верификация Meta', { text: 'Шлюз: своя ERP/OMS?', gate: true }, 'Shopify/Stripe или доработка вендором', 'Обучение AI и запуск'],
+            modal: { badge: 'Поток · Онбординг', title: 'Онбординг партнёра', summary: 'Регистрация или демо, выбор тарифа, подключение каналов и верификация WhatsApp. Готовые источники данных включаются из интерфейса; своя система — только через договорённость с Whelp (анализ).', client: 'Быстрый старт на готовых интеграциях.', company: 'Длинные интеграции ведут к Premium-контракту.', bullets: ['Порядок шагов — анализ по FAQ и тарифам', 'Узкое место: нет публичного API', 'Запросить спецификацию и SLA до пилота'], url: PR } }
+        ] }
+      ] },
+    { id: 'integrations', nav: 'Интеграции', title: 'API, интеграции и партнёры', hint: 'Каталог: 22 интеграции',
+      blocks: [
+        { type: 'bento', title: 'Технический слой и каталог', cols: 4, items: [
+          { icon: 'chats-circle', color: 'accent', title: 'Каналы', mono: true, tags: ['WhatsApp', 'Instagram', 'Messenger', 'Telegram', 'LINE', 'Viber', 'Twilio', 'Email', 'Livechat', 'Webex', 'Amazon Connect'],
+            modal: { badge: 'Интеграции · Каналы', title: '11 канальных интеграций', summary: 'Каналы в каталоге интеграций; подключаются из интерфейса «в несколько кликов».', client: 'Один инбокс и один бот на все каналы.', company: 'Охват каналов — основа ценности.', bullets: ['LINE, Viber, X — Advanced', 'Webex на сайте не описан', 'Карточки каталога без инструкций'], url: IN } },
+          { icon: 'credit-card', color: 'emerald', title: 'Платежи', mono: true, tags: ['Stripe', 'Razorpay', 'Iyzico', 'Paylike', 'Paytabs', 'Telr'],
+            modal: { badge: 'Интеграции · Платежи', title: 'Шесть платёжных провайдеров', summary: 'Stripe показывает платежи в профиле клиента; счета можно отправлять из чата. Остальные пять провайдеров на сайте не описаны.', client: 'Платёжные данные рядом с диалогом.', company: 'Охват рынков Турции, Ближнего Востока, Индии (анализ по провайдерам).', bullets: ['Stripe — Advanced', 'Сценарий оплаты в чате не описан', 'Отечественных эквайеров Азербайджана нет'], url: IN } },
+          { icon: 'database', color: 'indigo', title: 'CRM и магазины', mono: true, tags: ['Shopify', 'Salesforce', 'Bring your own CRM'],
+            modal: { badge: 'Интеграции · Данные', title: 'CRM и eCommerce', summary: 'Shopify даёт заказы, Salesforce — данные клиентов; «Bring your own CRM» обещает подключение своей CRM.', client: 'AI и оператор отвечают по живым данным.', company: 'Вход в компании со своей CRM.', bullets: ['Salesforce и BYO CRM — Advanced', 'Механизм BYO CRM не опубликован', 'Плюс: Short links, Email signature, Done tracker'], url: IN } },
+          { icon: 'code', color: 'rose', title: 'Публичный API', mono: true, tags: ['REST — нет', 'Webhooks — нет', 'SDK — без доков'],
+            modal: { badge: 'Интеграции · API', title: 'Публичного API не найдено', summary: 'На сайте нет документации API и вебхуков; mobile chat SDK упомянут только в тарифе. Независимый каталог APIs.io (28.11.2026) также не нашёл публичного API.', client: 'Свою систему подключают через вендора.', company: 'Контроль над интеграциями, но меньше самообслуживания.', bullets: ['docs.whelp.co не открывается', 'Есть публичная статус-страница status.whelp.co', 'Безопасность: шифрование, 2FA, контроль доступа'], url: APIS } }
+        ] },
+        { type: 'bento', title: 'Партнёрские контуры', cols: 3, items: [
+          { icon: 'meta-logo', color: 'sky', title: 'Meta Business Partner', tags: ['WhatsApp API', 'Instagram', 'Messenger'], foot: ['Клиенту: официальный WhatsApp', 'Whelp: главный канал без своей сети'],
+            modal: { badge: 'Партнёр · Meta', title: 'Meta Business Partner', summary: 'Статус Meta Business Partner показан в шапке сайта. Даёт официальный доступ к WhatsApp Business API, Instagram и Messenger.', client: 'Стабильный канал с верификацией.', company: 'Доверие и доступ к главному каналу.', bullets: ['Сборы Meta отдельно', 'Верификация WhatsApp обязательна'], url: W } },
+          { icon: 'rocket-launch', color: 'purple', title: 'Акселераторы', tags: ['Techstars', '500 Global', 'SUP.VC'], foot: ['Клиенту: устойчивость вендора', 'Whelp: менторы, сеть, инвесторы'],
+            modal: { badge: 'Партнёр · Инвесторы', title: 'Techstars, 500 Global, SUP.VC', summary: 'Whelp прошёл Techstars Toronto 2021 и 500 Startups; ранний портфель азербайджанского акселератора SUP.VC.', client: 'Сигнал зрелости вендора.', company: 'Доступ к сети менторов и инвесторов.', bullets: ['Основатели: Сеймур Расулов (CEO), Энрике Нур (CTO)', 'Позиционирование «Made in New York»'], url: CBW } },
+          { icon: 'bank', color: 'amber', title: 'Госсектор Азербайджана', tags: ['DOST', 'Social bot'], foot: ['Клиенту: локальный опыт', 'Whelp: госконтракт и кейс'],
+            modal: { badge: 'Партнёр · Госзаказчик', title: 'Агентство DOST', summary: 'Агентство устойчивого и оперативного социального обеспечения купило у Whelp платформу «Social bot» (Tech.az, 10.2023).', client: 'Подтверждённый локальный кейс для азербайджанских компаний.', company: 'Референс для госсектора и крупных клиентов.', bullets: ['Юрлицо в Азербайджане зарегистрировано в 2021', 'Источник — Tech.az'], url: DOST } }
+        ] }
+      ] }
+  ],
+  sources: [
+    { title: 'Официальный сайт Whelp', links: [
+      { text: 'Главная', url: W }, { text: 'Интеграции', url: IN }, { text: 'Тарифы', url: PR }, { text: 'О компании', url: AB } ] },
+    { title: 'Страницы модулей и отраслей', links: [
+      { text: 'AI Agents и Chatbot', url: W + 'chatbot' }, { text: 'Omnichannel Inbox', url: W + 'inbox' }, { text: 'CRM', url: W + 'crm' },
+      { text: 'Outbound', url: W + 'outbound' }, { text: 'Reporting', url: W + 'reporting' }, { text: 'Banking', url: W + 'solution?id=banking' } ] },
+    { title: 'Внешние источники', links: [
+      { text: 'APIs.io: профиль Whelp', url: APIS }, { text: 'Tech.az: контракт DOST', url: DOST }, { text: 'CBW: Techstars Toronto 2021', url: CBW } ] }
+  ]
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Spark AI: products, delivery model and integrations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-address-book:before{content:"\e6f8"}.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-bank:before{content:"\e0b4"}.ph.ph-brain:before{content:"\e74e"}.ph.ph-buildings:before{content:"\e102"}.ph.ph-calculator:before{content:"\e538"}.ph.ph-calendar-check:before{content:"\e712"}.ph.ph-calendar-plus:before{content:"\e714"}.ph.ph-chart-line-up:before{content:"\e156"}.ph.ph-chat-circle-dots:before{content:"\e16c"}.ph.ph-code:before{content:"\e1bc"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-crown:before{content:"\e614"}.ph.ph-database:before{content:"\e1de"}.ph.ph-eye:before{content:"\e220"}.ph.ph-factory:before{content:"\e760"}.ph.ph-file-text:before{content:"\e23a"}.ph.ph-files:before{content:"\e710"}.ph.ph-flow-arrow:before{content:"\e6ec"}.ph.ph-funnel:before{content:"\e266"}.ph.ph-gear-six:before{content:"\e272"}.ph.ph-globe:before{content:"\e288"}.ph.ph-hand-coins:before{content:"\ea8c"}.ph.ph-handshake:before{content:"\e582"}.ph.ph-hard-hat:before{content:"\ed46"}.ph.ph-identification-card:before{content:"\e2c8"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-lightning:before{content:"\e2de"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-megaphone:before{content:"\e324"}.ph.ph-moon:before{content:"\e330"}.ph.ph-paper-plane-tilt:before{content:"\e398"}.ph.ph-phone-call:before{content:"\e3ba"}.ph.ph-plugs-connected:before{content:"\eb5a"}.ph.ph-presentation-chart:before{content:"\e656"}.ph.ph-receipt:before{content:"\e3ec"}.ph.ph-rocket-launch:before{content:"\e3fe"}.ph.ph-ruler:before{content:"\e6b8"}.ph.ph-scales:before{content:"\e750"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-shopping-cart:before{content:"\e41e"}.ph.ph-sparkle:before{content:"\e6a2"}.ph.ph-stack:before{content:"\e466"}.ph.ph-storefront:before{content:"\e470"}.ph.ph-sun:before{content:"\e472"}.ph.ph-target:before{content:"\e47c"}.ph.ph-timer:before{content:"\e492"}.ph.ph-translate:before{content:"\e4a2"}.ph.ph-trend-up:before{content:"\e4ae"}.ph.ph-truck:before{content:"\e4b4"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-user-focus:before{content:"\e6fc"}.ph.ph-users-three:before{content:"\e68e"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-whatsapp-logo:before{content:"\e5d0"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-address-book:before{content:"\e6f8"}.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-bank:before{content:"\e0b4"}.ph-fill.ph-brain:before{content:"\e74e"}.ph-fill.ph-buildings:before{content:"\e102"}.ph-fill.ph-calculator:before{content:"\e538"}.ph-fill.ph-calendar-check:before{content:"\e712"}.ph-fill.ph-calendar-plus:before{content:"\e714"}.ph-fill.ph-chart-line-up:before{content:"\e156"}.ph-fill.ph-chat-circle-dots:before{content:"\e16c"}.ph-fill.ph-code:before{content:"\e1bc"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-crown:before{content:"\e614"}.ph-fill.ph-database:before{content:"\e1de"}.ph-fill.ph-eye:before{content:"\e220"}.ph-fill.ph-factory:before{content:"\e760"}.ph-fill.ph-file-text:before{content:"\e23a"}.ph-fill.ph-files:before{content:"\e710"}.ph-fill.ph-flow-arrow:before{content:"\e6ec"}.ph-fill.ph-funnel:before{content:"\e266"}.ph-fill.ph-gear-six:before{content:"\e272"}.ph-fill.ph-globe:before{content:"\e288"}.ph-fill.ph-hand-coins:before{content:"\ea8c"}.ph-fill.ph-handshake:before{content:"\e582"}.ph-fill.ph-hard-hat:before{content:"\ed46"}.ph-fill.ph-identification-card:before{content:"\e2c8"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-lightning:before{content:"\e2de"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-megaphone:before{content:"\e324"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-paper-plane-tilt:before{content:"\e398"}.ph-fill.ph-phone-call:before{content:"\e3ba"}.ph-fill.ph-plugs-connected:before{content:"\eb5a"}.ph-fill.ph-presentation-chart:before{content:"\e656"}.ph-fill.ph-receipt:before{content:"\e3ec"}.ph-fill.ph-rocket-launch:before{content:"\e3fe"}.ph-fill.ph-ruler:before{content:"\e6b8"}.ph-fill.ph-scales:before{content:"\e750"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-shopping-cart:before{content:"\e41e"}.ph-fill.ph-sparkle:before{content:"\e6a2"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-target:before{content:"\e47c"}.ph-fill.ph-timer:before{content:"\e492"}.ph-fill.ph-translate:before{content:"\e4a2"}.ph-fill.ph-trend-up:before{content:"\e4ae"}.ph-fill.ph-truck:before{content:"\e4b4"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-user-focus:before{content:"\e6fc"}.ph-fill.ph-users-three:before{content:"\e68e"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-whatsapp-logo:before{content:"\e5d0"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 34 51 238; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Toggle theme">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Close (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Previous</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Next <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Official source</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const U = 'https://www.sparkai.az';
+const PAGE = {
+  title: 'Spark AI: products, delivery model and integrations',
+  logo: 'SA',
+  brand: 'SPARK AI',
+  subtitle: 'AI systems · Agents · Managed delivery — visual BA review',
+  date: '06.12.2026',
+  heroNote: 'Snapshot 06.12.2026 · Mechanics, not changing figures · Click any card for details',
+  h1: 'Spark AI: visual review of the AI systems business',
+  defaultUrl: U,
+  labels: {
+    summary: 'What it is and how it works',
+    client: 'What the client / partner gets',
+    company: 'Monetisation and benefit for Spark AI (analysis)',
+    bullets: 'Key features, conditions and limits'
+  },
+  hero: { group: 'model', items: [
+    { icon: 'target', color: 'accent', kicker: 'Outcome first', label: 'Outcome as a Service',
+      modal: { badge: 'Formula 1 · Commercial model', title: 'Outcome as a Service: sell the result, not a licence',
+        summary: 'Spark AI starts from one business outcome (revenue, response time, finance workload) and builds a full AI system around it. The client buys a running system with KPIs rather than a tool to staff.',
+        client: 'One clear outcome with a baseline and weekly KPIs, instead of a pilot or a strategy deck that stops working the next morning.',
+        company: 'Recurring managed fees tied to a live system; once one outcome works, expansion into the next OS is a natural upsell.',
+        bullets: ['The site contrasts itself with a "traditional AI agency": strategy, workshops, chatbots and one-off builds.', 'Order is fixed: one outcome first, then expansion.', 'Commercial offers are described as outcome packages, not software licences.'],
+        url: U + '/offers' } },
+    { icon: 'users-three', color: 'emerald', kicker: 'Human + AI', label: 'Agents + operators',
+      modal: { badge: 'Formula 2 · Delivery', title: 'AI + Human pod: agents where speed matters, people where judgement matters',
+        summary: 'Each system combines AI agents, workflow orchestration, specialist human operators at approval points and continuous optimisation. Agents take the first step; people keep the judgement.',
+        client: 'No extra tool to manage: Spark runs the system, and the client team keeps control at approval points.',
+        company: 'Operators make the service sticky and justify a monthly fee higher than a pure software subscription.',
+        bullets: ['Pod stages on the site: Signal → Agents → Approval point → Operators → Handoff → Learn.', 'FAQ: Spark does not replace the team or its tools.', 'Governance listed: data residency, access controls, audit trails, human oversight.'],
+        url: U + '/' } },
+    { icon: 'plugs-connected', color: 'sky', kicker: 'Existing stack', label: 'Plugs into your tools',
+      modal: { badge: 'Formula 3 · Integration', title: 'The Spark automation layer sits on the stack the team already uses',
+        summary: 'Spark connects CRM, WhatsApp, email, ERP, accounting, Google Workspace, Microsoft, Slack, databases, websites, forms and APIs, then builds agents, workflows and dashboards on top.',
+        client: 'No migration: leads, tickets and documents keep flowing through familiar tools.',
+        company: 'Low switching cost lowers the barrier to the first deal; deep wiring into client systems raises the cost of leaving later.',
+        bullets: ['Named tools: WhatsApp, Slack, Gmail, HubSpot, Salesforce, Pipedrive, Notion, Sheets, Workspace.', 'Automation platforms: Make, Zapier, n8n.', 'Models: OpenAI, Anthropic, Gemini.', 'No public API or developer docs were found.'],
+        url: U + '/ai-automation' } }
+  ] },
+  sections: [
+    { id: 'model', nav: 'Model', title: 'Model: architecture and value flows', hint: 'Click a node or card for the full BA breakdown', blocks: [
+      { type: 'valueflow',
+        nodes: {
+          L: { kicker: '1. CLIENT (SME)', title: 'Growing companies', sub: 'UAE · KSA · AZ · UZ · UK · PK', color: 'emerald',
+            line: 'SMEs buy one outcome system first, then expand into the next function.',
+            modal: { badge: 'Value flow · Client', title: 'SMEs and growing companies in six markets',
+              summary: 'Spark AI serves SMEs and growing companies that need commercial results, not open-ended experiments. Markets: UAE, Saudi Arabia, Azerbaijan, Uzbekistan, UK and Pakistan.',
+              client: 'A working AI system tied to revenue, response time or finance workload, run by Spark.',
+              company: 'Monthly managed fees, product subscriptions and custom builds from each client.',
+              bullets: ['Entry via free assessment, AI Opportunity Finder or a 45-minute readiness check.', 'Meetings and outreach in Azerbaijani, Russian and English (Sales OS offer).', 'Offices in Baku and Dubai.'],
+              url: U + '/about' } },
+          C: { kicker: '2. CORE', title: 'Spark automation layer', sub: 'Agents · workflows · operators', color: 'accent',
+            line: 'One shared layer of agents, workflows, human operators and dashboards carries every offer.',
+            modal: { badge: 'Value flow · Core', title: 'Spark automation layer: agents + workflows + dashboards',
+              summary: 'Every OS and product runs on the same delivery stack: coordinated agents, workflow orchestration, business integrations, human + AI execution, continuous optimisation and measurable KPIs.',
+              client: 'A full system instead of separate tools, with weekly KPI reporting.',
+              company: 'Reusing one layer across six OS and 13 products lowers delivery cost per client (analysis).',
+              bullets: ['Agent loop: Goal → Think → Decide → Act → Check → Escalate → Continue.', 'Cycle: Deploy → Run → Optimise.', 'Governance features listed without hosting region or certifications.'],
+              url: U + '/ai-agents' } },
+          T: { kicker: '3. CLIENT STACK', title: 'Client tools', sub: 'CRM · WhatsApp · Google · MS', color: 'sky',
+            line: 'Spark integrates into the client\'s CRM, messaging and workspace rather than replacing them.',
+            modal: { badge: 'Value flow · Client stack', title: 'Integration into the client\'s existing tools',
+              summary: 'The automation layer connects to CRM, WhatsApp, email, ERP, accounting, Google Workspace, Microsoft, Slack, databases, websites, forms and APIs.',
+              client: 'No migration; agents update records in the tools the team already uses.',
+              company: 'Deep integration makes the system hard to remove once live (analysis).',
+              bullets: ['CRMs named: HubSpot, Salesforce, Pipedrive.', 'SlotWise syncs Google and Microsoft 365 calendars.', 'Integration method per system is not published.'],
+              url: U + '/ai-automation' } },
+          B: { kicker: '4. ENTERPRISE', title: 'Spark Technologies', sub: '8 industrial AI modules', color: 'amber',
+            line: 'Sister unit, same team: enterprise and industrial AI for energy, rail and manufacturing.',
+            modal: { badge: 'Value flow · Enterprise', title: 'Spark Technologies: enterprise and industrial programmes',
+              summary: 'Spark AI serves growing businesses; Spark Technologies runs enterprise and industrial AI programmes with eight packaged modules and a defined pilot path.',
+              client: 'Packaged modules for plants, grids, fleets and distributed assets, from site sensors to the control room.',
+              company: 'Larger programme contracts and reference clients that lend credibility to the SME side.',
+              bullets: ['Named field work: Condor Energies, ADY Railways, Metro Baku.', 'Sectors: energy, oil and gas, rail and metro, manufacturing, control rooms, infrastructure.', 'Both units belong to the Brand Spark Digital Media ecosystem (FAQ).'],
+              url: U + '/enterprise' } },
+          R: { kicker: '5. INFRASTRUCTURE', title: 'Models and automation', sub: 'OpenAI · Anthropic · Gemini', color: 'purple',
+            line: 'Systems run on third-party LLMs and automation platforms (Make, Zapier, n8n).',
+            modal: { badge: 'Value flow · Infrastructure', title: 'Third-party models and automation platforms',
+              summary: 'The site\'s logo strip names OpenAI, Anthropic and Gemini as models and Make, Zapier and n8n as automation platforms. This suggests model-agnostic builds (analysis).',
+              client: 'Access to leading models without contracting each vendor separately.',
+              company: 'No model R&D cost; margin comes from integration, delivery and operation (analysis).',
+              bullets: ['Which model runs which product is not stated.', 'No partnership tier with these vendors is stated.', 'Hosting region is not published.'],
+              url: U + '/' } }
+        },
+        edges: {
+          LC: { label: 'Monthly managed fee', color: 'accent' },
+          CL: { label: 'Outcome + weekly KPIs', color: 'emerald' },
+          CT: { label: 'Acts in client tools', color: 'sky' },
+          CB: { label: 'Same team, enterprise', color: 'amber' },
+          TR: { label: 'Make · Zapier · n8n' },
+          BR: { label: 'Industrial data + AI' },
+          CR: { label: 'Runs on third-party LLMs' }
+        } },
+      { type: 'pillars', cols: 4, items: [
+        { icon: 'stack', color: 'accent', kicker: 'Platforms', title: 'Four layers of offer', tags: ['6 outcome OS', '13 products', 'Enterprise modules'],
+          modal: { badge: 'Model · Portfolio', title: 'Six OS, 13 products, five offers, eight enterprise modules',
+            summary: 'The portfolio stacks outcome systems (OS) on top of single-function products, wraps them in commercial offers and adds an enterprise arm.',
+            client: 'Several entry points: a single product, a full OS or a managed department.',
+            company: 'Products feed OS deals; OS deals feed managed retainers (analysis).',
+            bullets: ['OS: Revenue, Sales, Marketing, Finance, Customer Experience, Founder.', 'About page: 6 markets, 6 AI systems, 13 products.', 'Enterprise: Spark Technologies, eight modules.'],
+            url: U + '/products' } },
+        { icon: 'hand-coins', color: 'amber', kicker: 'Who pays for what', title: 'Retainers, builds, prototypes', tags: ['Managed monthly fee', 'Paid prototype', 'Custom builds'],
+          modal: { badge: 'Model · Revenue', title: 'Who pays for what',
+            summary: 'Clients pay monthly for managed systems, a one-off fee for a 72-hour prototype, and project fees for custom AI apps. Enterprises pay for programmes through Spark Technologies.',
+            client: 'Entry prices for two managed offers are published in AED; product pricing depends on scope.',
+            company: 'Mix of recurring retainers and project revenue (analysis).',
+            bullets: ['AI Revenue OS and Revenue Department have published monthly entry prices in AED.', 'FAQ: price depends on product, system scope or custom build.', 'Free assessment before any commercial offer.'],
+            url: U + '/offers' } },
+        { icon: 'sparkle', color: 'emerald', kicker: 'Strengths', title: 'Low-risk entry, managed run', tags: ['Free assessment', 'Human approval', 'WhatsApp-first'],
+          modal: { badge: 'Model · Strengths', title: 'What makes the offer easy to buy',
+            summary: 'A free assessment, a short readiness check and a paid 72-hour prototype reduce the risk of the first purchase. Human operators answer the trust objection to autonomous agents.',
+            client: 'See a working system before a large build; keep judgement in-house.',
+            company: 'Shorter sales cycle and higher conversion from assessment to pilot (analysis).',
+            bullets: ['WhatsApp-first channels suit the Gulf and Azerbaijan.', 'Multilingual meeting booking: Azerbaijani, Russian, English.', 'Published entry prices are rare in this market.'],
+            url: U + '/faq' } },
+        { icon: 'warning-circle', color: 'rose', kicker: 'BA audit: gaps', title: 'Proof and documentation', tags: ['Unverified metrics', 'No API docs', 'Brand confusion'],
+          modal: { badge: 'Model · Gaps', title: 'BA audit: where the site creates friction',
+            summary: 'Headline metrics have no linked method, most cases are anonymised and integration methods are not documented. The contracting entity is described under several names.',
+            client: 'Technical and finance buyers cannot verify fit or ROI before a call.',
+            company: 'Longer pre-sales and weaker trust with regulated buyers.',
+            bullets: ['Names used: Spark AI, Spark AI Solutions, Brand Spark AI, Spark Technologies, Brand Spark Digital Media.', 'Prices only in AED on the Azerbaijan site.', 'Governance claims lack hosting region and certifications.', 'Many overlapping entry points: OS, products, offers, modules.'],
+            url: U + '/case-studies' } }
+      ] }
+    ] },
+
+    { id: 'products', nav: 'Products', title: 'Product matrix: systems, products, offers, enterprise', hint: 'Filter by layer · click a card', blocks: [
+      { type: 'matrix', cols: 4,
+        filters: [
+          { key: 'os', label: 'Outcome systems (OS)', short: 'OS', color: 'accent' },
+          { key: 'prod', label: 'Products', short: 'Product', color: 'sky' },
+          { key: 'offer', label: 'Commercial offers', short: 'Offer', color: 'amber' },
+          { key: 'ent', label: 'Enterprise modules', short: 'Enterprise', color: 'purple' }
+        ],
+        items: [
+          { cat: 'os', icon: 'chart-line-up', title: 'Revenue OS', tagline: 'Capture → enrich → qualify → pipeline', tags: ['Inbound + outbound', 'SDR agents'],
+            modal: { badge: 'OS · Revenue', title: 'Revenue OS: a predictable revenue engine, not another CRM plugin',
+              summary: 'Inbound and outbound enquiries, enrichment, qualification, nurturing and booking run as one system. Agents do the heavy lifting; the team handles conversations that close.',
+              client: 'Every enquiry gets an owner within seconds; hot leads go to meetings, cold ones to nurture sequences.',
+              company: 'Core managed offer; sold as AI Revenue OS for UAE and Saudi firms on a monthly fee.',
+              bullets: ['Pain points named: leads die in inboxes, CRMs hold names not motion, outreach depends on one person.', 'Steps: connect channels → enrich and score → outreach → book → measure.', 'Dashboards: source, speed to lead, meetings booked, conversion.'],
+              url: U + '/ai-systems/revenue-os' } },
+          { cat: 'os', icon: 'handshake', title: 'Sales OS', tagline: 'Qualify → book → meet → CRM → close', tags: ['AI SDR copilot', 'Meeting booking'],
+            modal: { badge: 'OS · Sales', title: 'Sales OS: turn more opportunities into customers',
+              summary: 'A sales execution system that works beside the sales team: AI lead qualification, AI meeting booking and an AI SDR copilot.',
+              client: 'A calendar filled with qualified meetings and CRM updated without manual entry.',
+              company: 'Also sold as a separate Sales OS offer with weekly meetings booked.',
+              bullets: ['Stages: Qualify → Book → Meet → CRM → Close.', 'Offer promises meetings in Azerbaijani, Russian and English.', 'Pricing not published.'],
+              url: U + '/ai-systems/sales-os' } },
+          { cat: 'os', icon: 'megaphone', title: 'Marketing OS', tagline: 'Plan → create → publish → convert', tags: ['Content engine', 'Social workflows'],
+            modal: { badge: 'OS · Marketing', title: 'Marketing OS: run the marketing engine with AI + human execution',
+              summary: 'Strategy, content, campaigns and funnels in one system: AI campaign planning, a content engine and social media workflows.',
+              client: 'Website, ads, WhatsApp, Instagram and sales tied into one AI-run marketing system.',
+              company: 'Basis for the Revenue Department offer, the highest published monthly package.',
+              bullets: ['Stages: Plan → Create → Publish → Convert → Measure.', 'Combines AI output with human marketers.', 'Pricing depends on scope.'],
+              url: U + '/ai-systems/marketing-os' } },
+          { cat: 'os', icon: 'receipt', title: 'Finance OS', tagline: 'Intake → extract → reconcile → report', tags: ['Invoices', 'Expenses'],
+            modal: { badge: 'OS · Finance', title: 'Finance OS: automate the document-heavy finance work',
+              summary: 'Agents and workflows take over invoice processing, document data extraction and expense workflows.',
+              client: 'The finance team spends less of the month on documents and manual management reports.',
+              company: 'Recurring volume-driven work suits a monthly retainer (analysis).',
+              bullets: ['Stages: Intake → Extract → Reconcile → Report → Cash.', 'Case: a professional services firm moved invoice and expense load to agents.', 'Built on the Finance AI product.'],
+              url: U + '/ai-systems/finance-os' } },
+          { cat: 'os', icon: 'chat-circle-dots', title: 'Customer Experience OS', tagline: 'One answer on every channel', tags: ['WhatsApp agent', 'Voice', 'Web'],
+            modal: { badge: 'OS · Customer Experience', title: 'Customer Experience OS: instant, smart answers on every channel',
+              summary: 'AI WhatsApp, voice and web agents share one knowledge base and triage requests across channels customers already use.',
+              client: 'Customers get answers immediately, day or night; staff handle only escalations.',
+              company: 'Uses Circle Voice AI and the agent layer; strong fit for clinics and service firms.',
+              bullets: ['Stages: WhatsApp → Voice → Web → Knowledge → Triage.', 'Case: a healthcare reception team overloaded on three channels.', 'Handoff to a human is built in.'],
+              url: U + '/ai-systems/customer-experience-os' } },
+          { cat: 'os', icon: 'crown', title: 'Founder OS', tagline: 'Command layer for the CEO', tags: ['Daily briefing', 'KPI monitoring'],
+            modal: { badge: 'OS · Founder', title: 'Founder OS: an intelligent command layer for the founder or CEO',
+              summary: 'A daily CEO briefing, KPI monitoring and meeting intelligence in one layer; ask any question about the company and run several brands from one login.',
+              client: 'Leadership analytics on demand and routine executive work on autopilot.',
+              company: 'Sits on top of other OS and collects their KPIs, which raises the value of the whole bundle (analysis).',
+              bullets: ['Stages: Briefing → Company → KPIs → Decisions → Alerts.', 'Also listed as a standalone product.', 'Multi-company access from one login.'],
+              url: U + '/ai-systems/founder-os' } },
+
+          { cat: 'prod', icon: 'paper-plane-tilt', title: 'Leads Reach AI', tagline: 'Multichannel outreach with dashboards', tags: ['LinkedIn', 'WhatsApp', 'Email'],
+            modal: { badge: 'Product · Sales', title: 'Leads Reach AI', summary: 'Import, generate and organise leads, then run personalised outreach on LinkedIn, WhatsApp and email with conversion dashboards at every touchpoint.',
+              client: 'Hours saved on each campaign and higher reply rates (company claim).', company: 'Feeds the Revenue OS and Sales OS pipeline.',
+              bullets: ['Channels: LinkedIn, WhatsApp, email.', 'Conversion dashboards per touchpoint.', 'Savings figures are company-reported.'], url: U + '/products/leads-reach-ai' } },
+          { cat: 'prod', icon: 'identification-card', title: 'AI Hire', tagline: 'Sourcing to onboarding in one place', tags: ['Screening', 'Interviews', 'Offers'],
+            modal: { badge: 'Product · HR', title: 'AI Hire', summary: 'Screens candidates, runs interviews, sends offers and handles onboarding paperwork from one HR dashboard.',
+              client: 'Much less time spent on hiring (company claim).', company: 'Product subscription outside the six OS; widens the client base to HR.',
+              bullets: ['Screening, offers and onboarding together.', 'Single HR dashboard.', 'Pricing not published.'], url: U + '/products/hire-ai' } },
+          { cat: 'prod', icon: 'hard-hat', title: 'Construction AI', tagline: 'Contractors, procurement, site ops', tags: ['Budget tracking', 'Delay risk'],
+            modal: { badge: 'Product · Projects', title: 'Construction AI', summary: 'Combines contractor sourcing, procurement decisions and site operations; tracks budget, progress, crews and risk.',
+              client: 'Delay risk flagged early and live budget versus actuals.', company: 'Vertical product that pairs with Procure AI and Duct OS.',
+              bullets: ['Live budget vs actual cost.', 'Early delay-risk detection.', 'Efficiency figure is company-reported.'], url: U + '/products/construction-ai' } },
+          { cat: 'prod', icon: 'address-book', title: 'Spark CRM', tagline: 'CRM with an AI sales copilot', tags: ['Customer 360', 'Forecast'],
+            modal: { badge: 'Product · Revenue', title: 'Spark CRM', summary: 'Brings customers, contacts, documents and communication together and manages the pipeline from first lead to closed deal, with an AI copilot writing the next step.',
+              client: 'Customer 360, AI-written proposals and summaries, live pipeline and forecast.', company: 'Own CRM gives Spark a home for data from every other product (analysis).',
+              bullets: ['Alternative to HubSpot, Salesforce or Pipedrive, which Spark also integrates with.', 'Receives handoffs from Circle Voice AI and SlotWise AI.', 'Pricing not published.'], url: U + '/products/spark-crm' } },
+          { cat: 'prod', icon: 'phone-call', title: 'Circle Voice AI', tagline: 'Inbound and outbound voice agents', tags: ['Multilingual', 'Human handoff'],
+            modal: { badge: 'Product · Voice', title: 'Circle Voice AI', summary: 'Automates inbound support, outbound campaigns and AI conversations across channels with natural voices, CRM handoff and conversation intelligence on every call.',
+              client: 'More outbound calls and better conversion with follow-up (company claim).', company: 'Voice engine behind Customer Experience OS.',
+              bullets: ['Multilingual with handoff to a human.', 'CRM handoff on every call.', 'Call figures are company-reported.'], url: U + '/products/circle-voice-ai' } },
+          { cat: 'prod', icon: 'user-focus', title: 'Avatar Studio', tagline: 'Digital presenters without a film crew', tags: ['Voice cloning', 'Lip sync'],
+            modal: { badge: 'Product · Marketing', title: 'Avatar Studio', summary: 'Creates custom digital presenters with voice cloning and lip sync, deployable on websites, funnels, training and apps.',
+              client: 'Studio-quality presenters without a studio day for each shoot.', company: 'Content input for Marketing OS and Funnel Flow AI.',
+              bullets: ['Custom voice and lip sync.', 'Deploy on web, funnels and apps.', 'Pricing not published.'], url: U + '/products' } },
+          { cat: 'prod', icon: 'ruler', title: 'Duct OS', tagline: 'HVAC take-offs from drawings', tags: ['PDF', 'CAD', 'BIM'],
+            modal: { badge: 'Product · HVAC', title: 'Duct OS', summary: 'Reads PDF, CAD and BIM drawings automatically, extracts HVAC quantities, builds quantity schedules and flags design changes between revisions.',
+              client: 'BOQs in minutes with no manual measuring.', company: 'Niche vertical product for contractors; pairs with Construction AI.',
+              bullets: ['Revision changes flagged.', 'No manual measurement.', 'Pricing not published.'], url: U + '/products' } },
+          { cat: 'prod', icon: 'scales', title: 'Law AI', tagline: 'Legal search, clauses and risks', tags: ['Natural language', 'SOP drafts'],
+            modal: { badge: 'Product · Legal', title: 'Law AI', summary: 'Natural-language search across thousands of legal documents; extracts obligations, clauses and risks, and drafts policies and SOPs.',
+              client: 'Research in seconds with risks and contradictions flagged.', company: 'Opens legal teams as a buyer segment.',
+              bullets: ['Policies start from a draft, not a blank page.', 'Risk and contradiction flags.', 'Pricing not published.'], url: U + '/products' } },
+          { cat: 'prod', icon: 'calendar-check', title: 'SlotWise AI', tagline: 'Booking with calendar sync', tags: ['Google', 'Microsoft 365'],
+            modal: { badge: 'Product · Scheduling', title: 'SlotWise AI', summary: 'Lets customers book instantly, syncs with Google and Microsoft 365, assigns by team or location, cuts no-shows with AI reminders and adds notes after each meeting.',
+              client: 'Fewer no-shows and no double bookings.', company: 'Booking step inside Sales OS and Revenue OS.',
+              bullets: ['Notes and CRM updates after every meeting.', 'Assignment by team or location.', 'Pricing not published.'], url: U + '/products' } },
+          { cat: 'prod', icon: 'shopping-cart', title: 'Procure AI', tagline: 'Quote extraction and supplier compare', tags: ['Line items', 'Recommendation'],
+            modal: { badge: 'Product · Procurement', title: 'Procure AI', summary: 'Extracts every line from any quote, compares suppliers side by side and gives a recommendation with its reasoning.',
+              client: 'Lower procurement cost; inflated prices flagged before commitment (company claim).', company: 'Measurable savings make a clear ROI case for upsell.',
+              bullets: ['Recommendation comes with reasoning, not just a name.', 'Savings and accuracy figures are company-reported.', 'Pairs with Finance OS.'], url: U + '/products' } },
+          { cat: 'prod', icon: 'funnel', title: 'Funnel Flow AI', tagline: 'No-code funnels with live scoring', tags: ['AI video', 'Lead routing'],
+            modal: { badge: 'Product · Conversion', title: 'Funnel Flow AI', summary: 'Builds guided no-code funnels with dynamic logic, AI video contact and real-time scoring, then routes the right prospects without manual review.',
+              client: 'Much less qualification time (company claim).', company: 'Top of the Revenue OS pipeline.',
+              bullets: ['No-code journey builder.', 'Prospects scored and routed live.', 'Pricing not published.'], url: U + '/products' } },
+          { cat: 'prod', icon: 'calculator', title: 'Finance AI', tagline: 'Invoices, receipts, reconciliation', tags: ['Cash flow', 'Audit trail'],
+            modal: { badge: 'Product · Finance', title: 'Finance AI', summary: 'Reads, extracts and records finance data: invoices, receipts, bank reconciliations, cash flow and audit-ready controls without re-entry.',
+              client: 'Faster invoice processing and a live cash flow view (company claim).', company: 'Engine of Finance OS.',
+              bullets: ['Audit trail included.', 'No duplicate data entry.', 'Speed and accuracy figures are company-reported.'], url: U + '/products' } },
+
+          { cat: 'offer', icon: 'whatsapp-logo', title: 'AI Revenue OS', tagline: 'WhatsApp revenue infra, UAE and KSA', tags: ['Monthly fee', 'Managed'],
+            modal: { badge: 'Offer · Managed', title: 'AI Revenue OS offer', summary: 'WhatsApp-based managed revenue infrastructure for UAE and Saudi businesses with a published monthly entry price in AED.',
+              client: 'A running revenue system without hiring a team to build it.', company: 'Entry retainer; the main recurring product.',
+              bullets: ['Aimed at UAE and Saudi Arabia.', 'Price shown in AED, "from" a monthly figure.', 'Built on Revenue OS.'], url: U + '/ai-revenue-os' } },
+          { cat: 'offer', icon: 'buildings', title: 'Revenue Department', tagline: 'A marketing department, no payroll', tags: ['Monthly fee', 'Highest tier'],
+            modal: { badge: 'Offer · Managed', title: 'Revenue Department (Gəlir Departamenti)', summary: 'A full marketing department without a full payroll, sold monthly with a published AED entry price several times the Revenue OS entry.',
+              client: 'Replaces several marketing hires with one managed service.', company: 'Highest published recurring package.',
+              bullets: ['Built on Marketing OS.', 'Price shown in AED.', 'Scope beyond the entry price not published.'], url: U + '/revenue-department' } },
+          { cat: 'offer', icon: 'calendar-plus', title: 'Sales OS offer', tagline: 'Meetings booked every week', tags: ['AZ · RU · EN'],
+            modal: { badge: 'Offer · Sales', title: 'Sales OS offer', summary: 'Stop losing money on empty calendar days: meetings booked every week in Azerbaijani, Russian and English.',
+              client: 'A steady flow of qualified meetings.', company: 'Outcome-priced entry for the Azerbaijan market (analysis).',
+              bullets: ['Multilingual booking.', 'Pricing not published on the card.', 'Built on Sales OS.'], url: U + '/salesos' } },
+          { cat: 'offer', icon: 'timer', title: '72-hour prototype', tagline: 'See the app working before you build', tags: ['Paid entry', 'Custom apps'],
+            modal: { badge: 'Offer · Custom apps', title: '72-hour prototype', summary: 'See your AI application working in 72 hours before committing to a full build, which the site sizes in the tens of thousands of dollars.',
+              client: 'Low-risk proof before a large spend.', company: 'Converts into custom app build contracts.',
+              bullets: ['Entry to Custom AI Applications.', 'Build cost range is shown in USD.', 'Application form on the page.'], url: U + '/72-hour-prototype' } },
+          { cat: 'offer', icon: 'rocket-launch', title: 'Founders LAB / BAKU', tagline: 'Build real companies in Azerbaijan', tags: ['Mentoring', 'Co-founding'],
+            modal: { badge: 'Offer · Venture', title: 'Founders LAB / BAKU', summary: 'A programme to build real companies in Azerbaijan with technology, mentoring and co-founding opportunities.',
+              client: 'Founders get technology and mentoring.', company: 'Pipeline of future clients and possible equity (analysis).',
+              bullets: ['Baku-focused.', 'Terms not opened.', 'Listed on the offers page.'], url: U + '/founders-lab-baku' } },
+
+          { cat: 'ent', icon: 'gear-six', title: 'Asset Reliability', tagline: 'Predict failures, cut downtime', tags: ['Predictive maintenance'],
+            modal: { badge: 'Enterprise · Module 01', title: 'Asset Reliability', summary: 'Predicts equipment failures before they happen and minimises downtime with AI insights.', client: 'Less unplanned downtime; critical alerts in real time.', company: 'Programme contract with a defined pilot path.', bullets: ['Stages: Intake → Detect → Prioritise → Act → Learn.', 'Downtime figure is company-reported.', 'Spark Technologies.'], url: U + '/enterprise/solutions/asset-reliability' } },
+          { cat: 'ent', icon: 'eye', title: 'Quality and Inspection', tagline: 'Computer-vision defect detection', tags: ['Real time'],
+            modal: { badge: 'Enterprise · Module 02', title: 'Quality and Inspection', summary: 'Real-time defect detection and anomaly classification with computer vision across assets and production lines.', client: 'Faster inspection cycles than manual checks.', company: 'Programme contract.', bullets: ['Stages: Capture → Analyse → Decide → Route → Report.', 'Accuracy figure is company-reported.', 'Spark Technologies.'], url: U + '/enterprise/solutions/quality-inspection' } },
+          { cat: 'ent', icon: 'factory', title: 'Production Optimisation', tagline: 'Find bottlenecks, automate flows', tags: ['Throughput'],
+            modal: { badge: 'Enterprise · Module 03', title: 'Production Optimisation', summary: 'Finds bottlenecks and automates industrial workflows to speed up throughput and cut waste.', client: 'Faster workflow execution, lower operating cost (company claim).', company: 'Programme contract.', bullets: ['Stages: Map → Find → Optimise → Automate → Measure.', 'Figures are company-reported.', 'Spark Technologies.'], url: U + '/enterprise/solutions/production-process' } },
+          { cat: 'ent', icon: 'lightning', title: 'Energy and Fuel', tagline: 'Load forecasting and usage', tags: ['Energy cost'],
+            modal: { badge: 'Enterprise · Module 04', title: 'Energy and Fuel', summary: 'Tracks and optimises energy and fuel use across operations with AI load forecasting.', client: 'Real-time load forecasting and reallocation.', company: 'Programme contract; fits energy clients such as Condor Energies.', bullets: ['Cost figure is company-reported.', 'Spark Technologies.', 'Industry: energy and power.'], url: U + '/enterprise/solutions/energy-fuel' } },
+          { cat: 'ent', icon: 'truck', title: 'Supply Chain', tagline: 'Procurement, logistics, inventory', tags: ['Stock gaps'],
+            modal: { badge: 'Enterprise · Module 05', title: 'Supply Chain', summary: 'Reduces stock gaps with AI visibility across procurement, logistics and inventory movement.', client: 'Real-time supply chain visibility.', company: 'Programme contract.', bullets: ['Spark Technologies.', 'Details on module page.', 'Not opened in full.'], url: U + '/enterprise/solutions/supply-chain' } },
+          { cat: 'ent', icon: 'trend-up', title: 'Demand Forecasting', tagline: 'Plan production ahead of demand', tags: ['Staffing', 'Purchasing'],
+            modal: { badge: 'Enterprise · Module 06', title: 'Demand Forecasting', summary: 'Forecasts customer and operational demand to align production, staffing and purchasing before the need arises.', client: 'Earlier planning decisions.', company: 'Programme contract.', bullets: ['Spark Technologies.', 'Details on module page.', 'Not opened in full.'], url: U + '/enterprise/solutions/demand-forecasting' } },
+          { cat: 'ent', icon: 'bank', title: 'Financial Intelligence', tagline: 'Extraction, fraud, compliance', tags: ['Risk analysis'],
+            modal: { badge: 'Enterprise · Module 07', title: 'Financial Intelligence', summary: 'Automates financial data extraction, fraud detection, risk analysis and compliance reporting.', client: 'Less manual compliance work.', company: 'Enterprise counterpart of Finance OS.', bullets: ['Spark Technologies.', 'Details on module page.', 'Not opened in full.'], url: U + '/enterprise/solutions/financial-intelligence' } },
+          { cat: 'ent', icon: 'shield-check', title: 'Workforce and Safety', tagline: 'Safety compliance and HR flows', tags: ['Risk reduction'],
+            modal: { badge: 'Enterprise · Module 08', title: 'Workforce and Safety', summary: 'Tracks workforce activity, enforces safety compliance and automates HR workflows to reduce risk.', client: 'Fewer safety incidents and less HR admin.', company: 'Programme contract.', bullets: ['Spark Technologies.', 'Details on module page.', 'Not opened in full.'], url: U + '/enterprise/solutions/workforce-safety' } }
+        ] }
+    ] },
+
+    { id: 'money', nav: 'Monetisation', title: 'Monetisation and delivery mechanics', hint: 'Ladder from free entry to the largest retainer', blocks: [
+      { type: 'split',
+        left: { span: 7, blocks: [
+          { type: 'ladder', title: 'How Spark AI moves a client up the value ladder', axis: 'Contract value ↑',
+            steps: [
+              { title: '1. Free entry', sub: 'Assessment, Opportunity Finder', color: 'emerald', level: 8, text: 'Free assessment and AI Opportunity Finder map the top three AI gains.',
+                modal: { badge: 'Ladder · Step 1', title: 'Free assessment and AI Opportunity Finder', summary: 'Every path starts with a free assessment or opportunity session that matches the week\'s leaks to a product, automation or workshop.', client: 'A personalised opportunity map with no commitment.', company: 'Lead capture and qualification at near-zero cost.', bullets: ['15-minute discovery call, no commitment.', 'Recommends a path before any offer.', 'Linked from every page.'], url: U + '/ai-readiness-assessment' } },
+              { title: '2. Readiness check', sub: '45-minute assessment', color: 'emerald', level: 18, text: 'A short readiness assessment scopes the first pilot.',
+                modal: { badge: 'Ladder · Step 2', title: '45-minute readiness assessment', summary: 'The FAQ describes a 45-minute readiness assessment, then a focused pilot; first measurable wins can appear within weeks once scope is clear.', client: 'Clear scope before spending.', company: 'Converts interest into a scoped pilot.', bullets: ['Precedes the pilot.', 'Timeline depends on scope.', 'Stated in the FAQ.'], url: U + '/faq' } },
+              { title: '3. Workshops', sub: 'Live rooms in Dubai', color: 'sky', level: 28, text: 'Three-hour hands-on sessions for leaders.',
+                modal: { badge: 'Ladder · Step 3', title: 'Workshops in Dubai', summary: 'Live three-hour rooms for leaders; past sessions at Rove Downtown and in5 Tech in July and August.', client: 'Hands-on AI work, not a webinar.', company: 'Paid or lead-generating events that feed pipeline (analysis).', bullets: ['Next session bookable on the site.', 'Dubai only so far.', 'Pricing not opened.'], url: U + '/workshops' } },
+              { title: '4. 72-hour prototype', sub: 'Paid proof before a build', color: 'amber', level: 42, text: 'A working prototype before a full custom build.', highlight: true,
+                modal: { badge: 'Ladder · Step 4', title: '72-hour prototype', summary: 'A paid prototype shows the AI app working before the client commits to a much larger build.', client: 'Lower risk on a large decision.', company: 'Bridge to custom build contracts.', bullets: ['Custom AI Applications line.', 'Build sized in tens of thousands of USD.', 'Application form.'], url: U + '/72-hour-prototype' } },
+              { title: '5. Product subscription', sub: 'One of 13 products', color: 'sky', level: 55, text: 'A single-function product such as Spark CRM or SlotWise AI.',
+                modal: { badge: 'Ladder · Step 5', title: 'Product subscription', summary: 'Thirteen single-function products cover sales, HR, voice, legal, finance, procurement and construction.', client: 'One problem solved with one product.', company: 'Recurring revenue and a foothold for OS upsell.', bullets: ['Pricing depends on product.', 'Not published.', 'Assessment recommends the product.'], url: U + '/products' } },
+              { title: '6. Managed OS', sub: 'Monthly outcome retainer', color: 'accent', level: 75, text: 'A full outcome system run by Spark with agents and operators.', highlight: true,
+                modal: { badge: 'Ladder · Step 6', title: 'Managed outcome system (OS)', summary: 'A full OS deployed, run and optimised by Spark, sold monthly. AI Revenue OS has a published AED entry price.', client: 'A running system with weekly KPIs.', company: 'Core recurring revenue.', bullets: ['Six OS to choose from.', 'Expansion: one outcome, then the next.', 'Human operators included.'], url: U + '/ai-revenue-os' } },
+              { title: '7. Department / enterprise', sub: 'Largest contracts', color: 'purple', level: 95, text: 'Revenue Department retainer or a Spark Technologies programme.',
+                modal: { badge: 'Ladder · Step 7', title: 'Revenue Department and enterprise programmes', summary: 'The top of the ladder is a full outsourced marketing department or an industrial AI programme through Spark Technologies.', client: 'A whole function or an industrial capability delivered as a service.', company: 'Highest contract value and reference clients.', bullets: ['Revenue Department has the highest published monthly price.', 'Enterprise pricing not published.', 'Named enterprise work: Condor Energies, ADY Railways, Metro Baku.'], url: U + '/revenue-department' } }
+            ] }
+        ] },
+        right: { span: 5, blocks: [
+          { type: 'rules', title: 'What the client buys', style: 'tinted', items: [
+            { color: 'accent', kicker: 'Delivery', cta: 'Details →', title: 'Deploy → Run → Optimise', text: 'Spark deploys the system, runs it and keeps optimising it.',
+              modal: { badge: 'Mechanics · Delivery', title: 'Deploy → Run → Optimise', summary: 'Deploy covers scope, configure, integrate, train, launch and baseline. Run covers monitor, detect, tune, report, improve and scale.', client: 'Technology and expert operators deliver the outcome together.', company: 'Ongoing run phase justifies a monthly fee.', bullets: ['Baseline KPI set at launch.', 'Continuous optimisation.', 'Shown on the home page.'], url: U + '/' } },
+            { color: 'emerald', kicker: 'Measurement', cta: 'Details →', title: 'Measured in business metrics', text: 'Revenue, conversion, hours automated, cost, response time, capacity.',
+              modal: { badge: 'Mechanics · KPIs', title: 'Measured in business metrics, not demos', summary: 'Each system reports revenue, conversion, automated hours, reduced cost, response time and capacity.', client: 'The same KPIs the board already asks for.', company: 'Visible results support renewals and expansion.', bullets: ['Weekly KPI dashboards.', 'Headline savings on the site are company claims.', 'Method behind them is not linked.'], url: U + '/' } }
+          ] },
+          { type: 'rules', title: 'Operating rules', items: [
+            { icon: 'shield-check', color: 'sky', title: 'Governance', text: 'Data residency, access controls, audit trails, human oversight.',
+              modal: { badge: 'Mechanics · Governance', title: 'Governance features', summary: 'The site lists data residency, access controls, audit trails and human oversight for teams that need commercial results.', client: 'Controls expected by regulated buyers.', company: 'Needed to win larger clients.', bullets: ['No hosting region named.', 'No certification named.', 'Privacy policy not opened.'], url: U + '/about' } },
+            { icon: 'plugs-connected', color: 'sky', title: 'Keeps your tools', text: 'Connects to existing tools where possible; does not replace the team.',
+              modal: { badge: 'Mechanics · Stack', title: 'Works with the existing team and tools', summary: 'FAQ: agents and automation take the first step (monitoring, checks, intake) while judgement stays with the team; Spark connects to existing tools where possible.', client: 'No retraining on new tools.', company: 'Easier first sale.', bullets: ['Stated in FAQ.', 'Integration method not documented.', 'Named tools on home page.'], url: U + '/faq' } },
+            { icon: 'translate', color: 'emerald', title: 'Multilingual', text: 'Azerbaijani, Russian and English; WhatsApp-first channels.',
+              modal: { badge: 'Mechanics · Language', title: 'Multilingual, WhatsApp-first', summary: 'Sales OS books meetings in Azerbaijani, Russian and English; Revenue OS is built around WhatsApp for the Gulf.', client: 'Customers served in their language and channel.', company: 'Fits the six target markets.', bullets: ['Site in AZ and EN.', 'WhatsApp central to Revenue OS.', 'Voice agents multilingual.'], url: U + '/salesos' } },
+            { icon: 'target', color: 'accent', title: 'One outcome first', text: 'Deploy the most important outcome, then expand.',
+              modal: { badge: 'Mechanics · Expansion', title: 'One outcome first, then expansion', summary: 'The home page offers six outcomes and advises deploying the most important one first, then expanding.', client: 'A focused start with lower risk.', company: 'Land-and-expand revenue path (analysis).', bullets: ['Six outcome tabs on the home page.', 'Founder OS sits on top.', 'Stated on About too.'], url: U + '/' } },
+            { icon: 'globe', color: 'purple', title: 'Six markets', text: 'UAE, Saudi Arabia, Azerbaijan, Uzbekistan, UK, Pakistan.',
+              modal: { badge: 'Mechanics · Markets', title: 'Delivery in six markets', summary: 'Spark works with clients in six markets from offices in Baku and Dubai, with regional pages per market.', client: 'Local presence in the Gulf and Caspian region.', company: 'Diversified demand across markets.', bullets: ['Baku: Spark AI Solutions.', 'Dubai: Brand Spark Digital Media LLC.', 'Regional pages not opened.'], url: U + '/about' } }
+          ] }
+        ] } }
+    ] },
+
+    { id: 'flows', nav: 'Campaigns & flows', title: 'Campaigns and process flows', hint: 'Banner campaigns and key client journeys', blocks: [
+      { type: 'campaigns', cols: 4, items: [
+        { color: 'emerald', kicker: 'Always on · free', title: 'Free AI assessment', text: 'Every page leads to a free assessment and a 15-minute discovery call.',
+          modal: { badge: 'Campaign · Lead capture', title: 'Free AI readiness assessment', summary: 'A permanent call to action: assessment and discovery call with a personalised opportunity map and no commitment.', client: 'Free diagnosis of where AI pays off.', company: 'Main lead source.', bullets: ['On every page footer.', '15-minute discovery.', 'No commitment.'], url: U + '/ai-readiness-assessment' } },
+        { color: 'amber', kicker: 'Entry offer', title: '72-hour prototype', text: 'A working app before a large build decision.',
+          modal: { badge: 'Campaign · Offer', title: '72-hour prototype', summary: 'Positioned as a way to see the app working before spending on the full build.', client: 'Proof first.', company: 'Converts to build contracts.', bullets: ['Listed on the offers page.', 'No end date shown.', 'Application form.'], url: U + '/72-hour-prototype' } },
+        { color: 'sky', kicker: 'Events · Dubai', title: 'Leader workshops', text: 'Three-hour live rooms; past sessions in July and August.',
+          modal: { badge: 'Campaign · Events', title: 'Leader workshops in Dubai', summary: 'Home page banner shows sessions at Rove Downtown and in5 Tech, and a "next workshop" card to book a seat.', client: 'Hands-on AI building in a room of peers.', company: 'Brand and pipeline in Dubai.', bullets: ['Past sessions: July and August.', 'Next date not checked.', 'Read from a banner.'], url: U + '/workshops' } },
+        { color: 'purple', kicker: 'Programme · Baku', title: 'Founders LAB / BAKU', text: 'Technology, mentoring and co-founding for new companies.',
+          modal: { badge: 'Campaign · Venture', title: 'Founders LAB / BAKU', summary: 'A founder programme in Baku listed among the commercial offers.', client: 'Support to build a real company.', company: 'Future clients and ventures (analysis).', bullets: ['Terms not opened.', 'Azerbaijan focus.', 'No dates checked.'], url: U + '/founders-lab-baku' } }
+      ] },
+      { type: 'flows', cols: 2, items: [
+        { color: 'accent', tag: 'Process flow 1 · Revenue OS', title: 'From enquiry to booked meeting',
+          steps: ['Channels feed intake', 'Enrich and score', { text: 'Gate: hot or cold?', gate: true }, 'Outreach in client tone', 'Meeting booked with brief', 'Measure speed to lead'],
+          modal: { badge: 'Flow · Revenue OS', title: 'Revenue OS: from enquiry to booked meeting', summary: 'Forms, ads, WhatsApp and CRM feed one intake point. Agents research and apply qualification rules; hot leads go to meetings, cold ones to nurture.', client: 'An owner for every enquiry within seconds.', company: 'Conversion KPIs prove the retainer.',
+            bullets: ['Lane 1, channels: forms, ads, WhatsApp, CRM.', 'Lane 2, agents: enrich, score, draft, follow up overnight.', 'Lane 3, gate: hot to booking, cold to nurture sequence.', 'Lane 4, team: takes the conversations that close.'], url: U + '/ai-systems/revenue-os' } },
+        { color: 'emerald', tag: 'Process flow 2 · Delivery', title: 'From assessment to running system',
+          steps: ['Free assessment', 'Focused pilot', 'Scope, integrate, train', { text: 'Gate: approval point', gate: true }, 'Spark runs and tunes', 'Scale to next OS'],
+          modal: { badge: 'Flow · Delivery', title: 'Delivery: from assessment to a running, expanding system', summary: 'Assessment scopes a pilot; deployment integrates and trains the system; operators run it with human approval points and expand it when KPIs hold.', client: 'A system that keeps improving without new tools to manage.', company: 'Retainer plus expansion revenue.',
+            bullets: ['Deploy: Scope → Configure → Integrate → Train → Launch → Baseline.', 'Run: Monitor → Detect → Tune → Report → Improve → Scale.', 'Bottleneck: integration method per client tool is not documented publicly.'], url: U + '/' } }
+      ] }
+    ] },
+
+    { id: 'integrations', nav: 'Integrations & partners', title: 'Integrations, channels and partners', hint: 'No public API: integration happens inside client tools', blocks: [
+      { type: 'bento', title: 'Technical layer', cols: 4, items: [
+        { icon: 'chat-circle-dots', color: 'emerald', title: 'Messaging', tags: ['WhatsApp', 'Slack', 'Gmail', 'LinkedIn'], mono: true,
+          modal: { badge: 'Integration · Channels', title: 'Messaging and outreach channels', summary: 'Agents read and reply on WhatsApp, Slack, Gmail, LinkedIn, Instagram, voice and web chat.', client: 'Customers reached on the channels they use.', company: 'Channel breadth sells CX OS and Revenue OS.', bullets: ['WhatsApp is central to the Gulf offer.', 'Method not documented.', 'Named in logo strip and products.'], url: U + '/' } },
+        { icon: 'address-book', color: 'accent', title: 'CRM', tags: ['HubSpot', 'Salesforce', 'Pipedrive', 'Spark CRM'], mono: true,
+          modal: { badge: 'Integration · CRM', title: 'CRM integrations', summary: 'Spark agents update HubSpot, Salesforce or Pipedrive, or the client can use Spark CRM.', client: 'CRM kept up to date without manual entry.', company: 'Own CRM is an upsell when the client has none.', bullets: ['Handoffs from voice and booking products.', 'Connector type not published.', 'Spark CRM pricing not published.'], url: U + '/products/spark-crm' } },
+        { icon: 'flow-arrow', color: 'sky', title: 'Automation', tags: ['Make', 'Zapier', 'n8n'], mono: true,
+          modal: { badge: 'Integration · Automation', title: 'Automation platforms', summary: 'Make, Zapier and n8n appear among the tools Spark plugs into, suggesting workflows built on these platforms where useful.', client: 'Reuse of automations the team may already have.', company: 'Faster builds without custom code (analysis).', bullets: ['Named in logo strip.', 'Usage per system not stated.', 'No partner tier stated.'], url: U + '/ai-automation' } },
+        { icon: 'brain', color: 'purple', title: 'AI models', tags: ['OpenAI', 'Anthropic', 'Gemini'], mono: true,
+          modal: { badge: 'Integration · Models', title: 'Model providers', summary: 'OpenAI, Anthropic and Gemini are named in the logo strip.', client: 'Leading models without separate contracts.', company: 'Model choice per task (analysis).', bullets: ['Model per product not stated.', 'Data handling not described.', 'No partner tier stated.'], url: U + '/' } },
+        { icon: 'calendar-check', color: 'sky', title: 'Workspace', tags: ['Google', 'Microsoft 365', 'Notion', 'Sheets'], mono: true,
+          modal: { badge: 'Integration · Workspace', title: 'Workspace and calendars', summary: 'Google Workspace, Sheets, Notion and Microsoft are listed; SlotWise syncs Google and Microsoft 365 calendars.', client: 'Booking and documents stay in familiar tools.', company: 'Lower adoption friction.', bullets: ['Calendar sync stated for SlotWise.', 'Others listed as connectable.', 'Method not documented.'], url: U + '/ai-automation' } },
+        { icon: 'database', color: 'slate', title: 'Back office', tags: ['ERP', 'Accounting', 'Databases', 'APIs'], mono: true,
+          modal: { badge: 'Integration · Back office', title: 'ERP, accounting, databases and APIs', summary: 'The automation page names ERP, accounting, databases, websites, forms and APIs as systems Spark connects.', client: 'Finance and operations data flows into agents.', company: 'Needed for Finance OS and enterprise work.', bullets: ['No vendor names given.', 'Method not documented.', 'Shown as a diagram on the page.'], url: U + '/ai-automation' } },
+        { icon: 'file-text', color: 'amber', title: 'Engineering files', tags: ['PDF', 'CAD', 'BIM'], mono: true,
+          modal: { badge: 'Integration · Files', title: 'Drawing and document formats', summary: 'Duct OS reads PDF, CAD and BIM drawings; Finance AI and Procure AI read invoices, receipts and quotes.', client: 'No re-keying of documents.', company: 'Document AI is a reusable capability across products.', bullets: ['File formats named for Duct OS.', 'Accuracy figures are company claims.', 'Pricing not published.'], url: U + '/products' } },
+        { icon: 'code', color: 'rose', title: 'Public API', tags: ['Not published'], mono: true,
+          modal: { badge: 'Integration · Gap', title: 'No public API or developer docs', summary: 'No developer portal, API reference, SDK or webhook documentation was found on the site.', client: 'Partners cannot self-integrate or check fit before a call.', company: 'Keeps integration as a paid service, but slows technical buyers.', bullets: ['Recommend an integrations page per system.', 'State connector, auth and data flow.', 'Name hosting regions.'], url: U + '/' } }
+      ] },
+      { type: 'bento', title: 'Partner and client circles', cols: 3, items: [
+        { icon: 'storefront', color: 'emerald', title: 'Named SME clients', text: 'Turfa: workflows automated and hours saved monthly; Circle Society: app launched and run.', foot: ['Client: running automation', 'Spark: references, retention'],
+          modal: { badge: 'Partners · Clients', title: 'Named client testimonials', summary: 'Two named testimonials: Turfa (co-founder) and Circle Society (app team). The logo strip adds companies such as Matchify, Strique, JonEast and Winjoy.', client: 'Time saved and a live app.', company: 'Social proof.', bullets: ['Turfa quote calls the company "Brand Spark AI".', 'Figures are company-reported.', 'Logo clients have no case pages.'], url: U + '/case-studies' } },
+        { icon: 'factory', color: 'amber', title: 'Enterprise field work', text: 'Condor Energies, ADY Railways, Metro Baku via Spark Technologies.', foot: ['Client: industrial AI', 'Spark: enterprise credibility'],
+          modal: { badge: 'Partners · Enterprise', title: 'Enterprise field work in Azerbaijan', summary: 'The home page names Condor Energies, ADY Railways and Metro Baku as organisations Spark has worked with in the field.', client: 'Industrial AI modules.', company: 'Strong local references.', bullets: ['Scope of each project not described.', 'Enterprise cases page not opened.', 'Spark Technologies brand.'], url: U + '/enterprise/case-studies' } },
+        { icon: 'files', color: 'sky', title: 'Anonymised cases', text: 'Real estate (Revenue OS), professional services (Finance OS), healthcare (CX OS).', foot: ['Client: proven pattern', 'Spark: proof per OS'],
+          modal: { badge: 'Partners · Cases', title: 'Three anonymised system cases', summary: 'Each case follows one structure: problem, system, agents, integrations, outcome and time to value.', client: 'A pattern matching their industry.', company: 'Proof per OS without naming clients.', bullets: ['Real estate: portal enquiries answered in seconds.', 'Professional services: invoice load to agents.', 'Healthcare: WhatsApp, web and voice answers.'], url: U + '/case-studies' } },
+        { icon: 'presentation-chart', color: 'purple', title: 'Workshop venues', text: 'Rove Downtown and in5 Tech in Dubai host leader sessions.', foot: ['Leaders: hands-on AI', 'Spark: pipeline'],
+          modal: { badge: 'Partners · Events', title: 'Workshop venues in Dubai', summary: 'Sessions were held at Rove Downtown and in5 Tech (Internet City).', client: 'Practical AI sessions.', company: 'Leads among decision-makers.', bullets: ['July and August sessions.', 'Read from home page banner.', 'Venue partnership terms unknown.'], url: U + '/workshops' } },
+        { icon: 'buildings', color: 'accent', title: 'Group structure', text: 'Brand Spark Digital Media is the parent; Spark AI Solutions runs Baku.', foot: ['Client: one contracting team', 'Spark: shared team across units'],
+          modal: { badge: 'Partners · Group', title: 'Brand Spark Digital Media ecosystem', summary: 'Spark AI (SMEs) and Spark Technologies (enterprise) are both part of the Brand Spark Digital Media ecosystem. Baku is run by Spark AI Solutions, Dubai by Brand Spark Digital Media LLC.', client: 'One team across SME and enterprise work.', company: 'Shared staff and brand across units.', bullets: ['Stated on About and FAQ.', 'Contracting entity per country not stated per offer.', 'Several brand names in use.'], url: U + '/about' } },
+        { icon: 'rocket-launch', color: 'rose', title: 'Founders LAB / BAKU', text: 'Venture programme for founders in Azerbaijan.', foot: ['Founders: tech + mentoring', 'Spark: future clients'],
+          modal: { badge: 'Partners · Venture', title: 'Founders LAB / BAKU', summary: 'A programme offering technology, mentoring and co-founding opportunities to build real companies in Azerbaijan.', client: 'Support to start a company.', company: 'Venture upside and pipeline (analysis).', bullets: ['Terms not opened.', 'Listed under offers.', 'Baku-based.'], url: U + '/founders-lab-baku' } }
+      ] }
+    ] }
+  ],
+  sources: [
+    { title: 'Company and model', links: [ { text: 'Home page', url: U + '/' }, { text: 'About', url: U + '/about' }, { text: 'FAQ', url: U + '/faq' }, { text: 'AI Agents', url: U + '/ai-agents' }, { text: 'AI Automation', url: U + '/ai-automation' } ] },
+    { title: 'Products and offers', links: [ { text: 'Products', url: U + '/products' }, { text: 'Revenue OS', url: U + '/ai-systems/revenue-os' }, { text: 'Offers', url: U + '/offers' } ] },
+    { title: 'Proof and enterprise', links: [ { text: 'Case studies', url: U + '/case-studies' }, { text: 'Enterprise (Spark Technologies)', url: U + '/enterprise' } ] }
+  ],
+  sourcesTitle: 'Sources (snapshot 06.12.2026). Metrics are company claims; individual product, offer, terms and regional pages were not opened.'
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Node details →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">More →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `All (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Details <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Details')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Details →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Open flow and bottlenecks →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Details →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Unknown block type', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Summary';
+    document.getElementById('modalLabelClient').textContent = L.client || 'What the client gets';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Company benefit';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Key features';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Sources`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Details →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Section ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Section ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Sources (snapshot ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>AppsFlyer: визуальный разбор экосистемы и бизнес-модели</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,d09GRgABAAAAACPQAAwAAAAARQwAAhmaAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAAjtAAAABoAAAAabIx0hU9TLzIAACHcAAAARAAAAGDvaQ4mY21hcAAAIiAAAAEXAAAB3CZWE/lnYXNwAAAjrAAAAAgAAAAIAAAAEGdseWYAAAEcAAAf0QAAP7ZhNK4YaGVhZAAAIXgAAAA2AAAANiyDHxBoaGVhAAAhvAAAAB0AAAAkB8IDwmhtdHgAACGwAAAADAAAAHAEAAAAbG9jYQAAIQgAAABwAAAAcHvLiw9tYXhwAAAg8AAAABgAAAAgAEIA325hbWUAACM4AAAAaAAAAKoJHiQ0cG9zdAAAI6AAAAAMAAAAIAADAAB4nKV7DZAb133f/79vPwDc7R1wC+zeHXDHBfaAPdwHDovPo3gkl6RI+cSTeKQ+TZokXMnUR2SJomzLTt0aTuMvyU6pmcRW3Q/DdusvNa0aeWKnzrjoTJtaHsljyW40UycZtPEkljOuNElHih1h2Xnv7S6Au5McTzg87Pt+b997/6/f/7+A0IY2aRMAGwCTsuVkDV1PJWUrV7CxUKjXGk0HG41qhRYqjpKt6CnS1tT+p34qSpqqjEleT5QkEU1pTFE1Sfyp8IiqYVfVXvYLWI0yJqHpd3hZU2EwbwEAUabz0bmaWfasOlmbTV6t6IaDbEUKedTrBZP0P6Vqmio8EiyCDi6J+FW6mGCSwRJYP2VMAkDoQYeYQg+yAJhg71l3EoMFOBiugL6pSYfxmsGrfNf7XTovdlRN6Hotlr7FawSLeJa21lQQoAMt0iIm5OEkQF55y/fjG66grlcrjXqtYNtZ9rScbLPBEjlZUWQ5ldQNh9zR9hdzY/95tgfVG/3p23QL+i8G1UKVVvefH6l+ue3nNulSN/22bf+E4C0qYeitTDgKgCl/9+pDr2f5r0fvCyp87SknldRpEX8pa/BSpEUnetaf6LuP0AV3Vc3b9DeyS38e+a6/KgKjeb+R95mw4/BoABK0oEU6pAX7YBmuhwvwEABafBFsWew3QRdHd9xJ1ApWPli9k8pKKVmRZUW2ymXHKZednF0o2AXbqGM2oRu6buhVv6bSbDSajaaSwKA7JSW6GaTVWV/sLq530vl8WujSX89ki70G2CssFd++VnKc0trZpaVFUej2Xbu49PbSWrm8Vjq7vFSUPFdT2/TN2qom9MzF9fVFM5/2gA0H6bxJ60z3S3o8YciyLE8nEin8kgeY0CYnU5IsS6l4PEm8V7DF90dTAWQw4RLpkVlQIQ1H4T74IvwxAOboHaPn5NQKViLnX9CUk5QtSZaV5oBK2BHaTniHq/wON/P+NQ15CG/SVAYsRJYVRSonnSTbW5oPB2W7WK/xbR4M7vDNTpWTjs8L+MisXb3G994ZmoGNnEqyXoYjwNELF47SP7p79A/tscwUSuOKqonivGXN0xsVGRcxv6Kq2P9ZLGbNi6KmKuNSYXnZpi0npkRxQo+g8FwsujAzY7LOspjR9X2RSCSyT9cz/rU0Z2YWorE3Xg+zs1YsGo1Zs3t2Elp8aUcvXAO+uMX1uZmVJEqypspjYu5Ox7kzJ47JE1OytPTgwZw7J/xvvZrmhaomS0vvPnTo3ctB+3guiXejUyrdXiiYEl9CJpu9cXFxeam4eGM2mxH5IsxC4fZSyUHvT4MCu3Bbac1x1kq3Fey9uwIQn6ZM0MCANABmd9NQKpWlJJIlrb47uPZ9l15voUvMfLrPSgQ3nXfb7X4X2wCiP7ILNizDGlQB8lZiB636FGvxi+r4fBKrCYtUE5ZdTVmkbWpqT9W6qtZRNUYdBOjvNeh0ep1Ot93uCIygOuz/NeBEoWpCq9/Bjtfq9QDDtzwMkGdSkYkJnxwSzQZn3CPsztnBD21bSTEZ0tHUPgyYkzIm3feDW9gKeOHLfmFP6KkaWxpfoHfTdynLvv8HfIWs9S0/ZUW9WzSV8TeT8TdKxUW4HT7OZbi/qIqeskcoOjuSM8plnwbpYo0BE081CwFVVSuc8hyLE6WV80lLN2xO8XWFbobDqFSvcj5Yp1xRKGeSyQz96/FHJomtIPVq1nx4a+v2xt0rwsfFMWm2IGDJmOWFt29tPWxm3Uy65bqbm67bSmdmDBQIYuXTgkTEiFh4u8PLsRsMGE4W/JX5MLPTWEKhMCuNSfjx5bsat29tXc5ms9nLW1u38zH4PM5ZWxAjIpEIfrqCSAR9hleAACa0SI+YsAh3Uh7J2ZZSGGwGFwXZyjD7shKBpK9UqrKcolsS7P3I1vpH4AjtanntdNbUMaLF6qW1E8lkMnmitFbH1vBCvc725cvbRCGyQq+Fod9cr21s1Oo3Uz2Cpok5MVG1FpYFAXn/+lrpRDI5vJ399uXt7ct6eZbeqOG+PE2p3ASX9IgL++Aw3A2AykArrHLNpVlthhzXkuxCgROlUTW4qlKtNJq+qLctZNWKg6F4CCUn1y9pK0x+4QuyPDUhxyTsyrIsYVeMMRaHQjdM7mzjfYNIJJYg1wBxPMrTyNLCDR/7mKRSzk06kqooqtQhlKmr0oNBYmcDfBft2Hf9YeggXZ4GEdpgkjZpwRzshzNMl/AvQMK/Af4FSPAboCVlnxEUCvW6PtykmecMhJNQ2KjWaOKb9aANBTh94sS9c/Pzc/eeOHF6KP3KanHt/ceOvX+tuDqby51ZK1WrpbUzudxs/4+D8kGL1SL+cO/Wq0XSSkxtFItrXnutWNyYSvAc+jmvNbduzKTTM8b63DFjampWURRldmrKeNkvHFTPrRv9r+zV9NjcugEi9ACISdpMiliwtrcckbKJrJbluhglJaaaO/UsvYhC12szUc5+vRZ2PdfEtqpRhQnbXpsaIZpK2uuLfZc2EbqL610PhLammqaq9YE/GRdtkw4B0ECHGcjD4t6rQcyikkBD96+2kcVmgrQpa+ciTlO9tvei8A7v/F/hbFkcl+UxCcs/6f87/OJfEdDUfo8JPVPVvKcwdQ1ewv/geauiKIqr/xPhJe8MSCGvmYQqvA9+G75KNdYhIZOUrbwVqtWBHKwGbL3uK9n+NXJqubpt0Qvm+Ky9XHbKNcfRuKpVzXImZFDVSisnKUFy1U1x8oENkpOVVIokA5p2GL+XbFm2LL4XVa4N1h2hy3RM9uP1mOnE1dMwJRSShxbma0n83G93krX5jVsRjyp66tCivYqtFXvxkJ6KHBFwYtz76eY992x6nSPvHDuKa9n43NhXRFXB1y3zATfxgbG5uKiQTAGFUHq7O2bihtv5TNbQEL/++5px64aiyoi4vZRfqE9OTk7WFhaWEL2nUVYVYynx5/dsbt5zy0FaQhQxuzY+9m1J/o2v1w59YmwcpdU5USEQCyXuPmiCC9twL1yBD8JH4Sp8FgCdUYng8wPHlwgOUokrK02L8zumNNMdl6qyrDiFgu0zASXUpstlh+U527StQoHJ1rzVaDQdXTeMqlUo2HS2VJ7q1bS8Sqq6btAp61Kj0WzSwS0BuDwcFrFcCmJLUfCzRBRF/KyseOvfj9ctqxZPiKIk4quiKEroLQ43we/4TfCF35pcncet91vee+dWJ/C3rEdPCn8ZlOHjYRlpjUwbpC9ns15r1jEE3ZmZqcyIenm2Uz+bz5+tHGMl08R/7N2I1N6xKExdPCb8fuGcI15/UfNiO0sGNiDVVwuwBGtw8E101gQXYYoSPBOJJmazlt00sNYITDpm0Q1rtfdGjQnViG4/HZlW1enIF7+Pbv9VoXvb1e3f8XqBMrJD5fXedW80FotuP01/v4Dv9crf97pXtz+NJwL9hWnD/KbNwQbcBncNpM3elyuRG7aGQr0t0C6a/uKd+kA5dFJUOx15tze/JsM6yHDa1dR0nhIc/W2HL/ymJ96H3WPwdIfy0Q4lW/bAy+FmgAAuuKRLKMV9DgBlhodY5bLlBK9dqzv8TaiRmEwytliuUPViBEMJcIqGb1jqqWQy5WA4GjdEA80mmXKooeqrbTXf5A3hGH4Qu6ZxSBdzc4/Pba/i6qK9kUjQdzrrormeejw5fdY111Mr4rhMQYqVue3V0qn5+Vz//62k1k10z06nHk+tZ92ztE9ufv5UafXU/OPzuURiw15cxdVT8ytEnJqQxkTh4vLWXFBTQiKoU5qKKAiHz7ExTPfsdHKFGqHyuLgyn8vNz2+vCgS9X19JTZ+ji3g8NX3WRYKoalOqQHB1e542e5xOytadm19hNqYoggRtcEmbdMCAPByDm+B0gBcYA+nDt8BJjSAHOCqv9sBbuISnFqMApaOrOaQvb60eLYWGg8s01jajIPbruSfr9ZPXALv9ttAW4GipcCB2nN7D47EDhdLRTnAT0WxRhblFu9CO2E3nW/WTJ+stD7ALBC4yOnsnLMBpptMx4CY05ULZG7xQiiFbvnilQnBPuqOGkREK0hG7wKdix789QktTGQrGRaefwia3Cb+z+h5384h7MZPJZC66R3xKWSk8S61Ar7hbdzf0U7XahgA7xmMpr0h7PVtY8aluaFz3PSX8Dp/yG7tNio1a7ZRuMA2YWgUtqMMJOAm3AWCtYPk74FsACV9LaPhqKxV5uuH4WhOlrLqDPnpmJDhSo0iOXa82rYTPiUjv4VOfk/L5KzfcsBlJjc8W8unxVGT/+vrdi8WZSXUlMhXTc/LaDa03eu5h96GVldnZlZWHDruuML5y+1K7TY8Xe6celqQFyzqoRAqz/XY6H1HK+0w7FhU/FM9E5yQ5nfpPsQc2va7QbljWUixGvF+QWGzJshrm3D9zEegFA4G9838kl+EY3A/A7Jgcx6z8c6fYVi2gfHmEMzAThzEHKpebDc5AlJHODq2RB/eBtqab4pAvieMykQSjluanHokgTk0IknDk12y0V8zsw1sn78AbPlTD2paGKIm/t/LABm2aSReyM4cWBEHgrDu+b1LQaln8mCihEuGHn6nNEEEiqoaY3KpitX0DZ9Wrtn3/YVojj4vdXD6doY03HlgxaxpOzMc5DxcIFg7NMCwokFFluP6XSShf+6kzbwInkyzXbzg98S1x3kpTWSl4CUoR3Ip1Vwr4Sph9KyXjyCMlxFeCi09zXiLIAURDXJtaIxR7OgY3wB3wfoanjALYDj3phFWvJt6k/M3aY8hAOGvJh3zG2ZPHzAkBC+KF2GH6A//pDqexPZwb4FnoMqpvj/IB/kcVkqDXNeh63ZEsjmY9MwCgNdVlsBodoudr2W3XL9fUEMMzIQ4mbDGKCVwpAYpmZAeGBd0m3wljV23fEN6VqCeCMaxsAL1Zxu4EmtTyY8ZHW9XMQVJTKZcVFRGvXCGKuDsRWHBu3z2zZwOaOCOYwQZ2wj1u9akrCPfvR2H4l87IMM8fFkcrBCyyXQLSIm04DDfBObgPgNIG5R82twxSzcAX5IMqdSXAVxgXNQKEhbagXCZR0QORRe3kUfk7khO6uQOpP6B+gT9IHchx5HmQ5nWjYLnnhrB5N0y5s/r71Ll4fG4C36fP8g5DGV7LRxdCXNszw1QvSAGBNgBpExMKcBjeEWjnAXqv60YlMDKbvoOAXZ+E7z+QGRZnV31vQD2LA8faAKHyr5RDXCoKElONbM48/h4iiIIgCeSRE2Y225hK5NOxWHHf/GLu5iVx9eYcFuf3FcdiQtuLBo6xwLvkOxQpHfVOue7dhXx6fRURcXU9nS/c7bqneum811uvVM7adi6zMomTq+nson22Ul3veV8NfHSBK4u5UMG/GR3SBguOwbvYzfC1CMl/gfzAKyL5KJJjS/kQfnMkX9LmB/povsbzvNceAzpVKZ8n/0oQoorXJlFRihCvrUQ1VYoQvIyXSVSMTkgr3lXvKlHEiSlFQb8ZtiORqQkxSt54NTpUqETZSBFJjLKRWuii63UxzkfqCYIg9KSJqKoJwksv0Xmfe+klSjaRHZX/drj1cPpb3/oW9WO1wGU+g1Vw4ABswSV4lFMTxSOoSkLhC0dJcgCWbdCQ/kmVkXo+a2SpDsvJxw5QzgL3QNUxW9e5WHb8nfWzVlOWqWVOu9WrzEHdwevkrN5/Ws/K16E1x4H8Oau/LmyX+re+1qUX3l1fHDdiKIhCclpo97tKImIf0/VjNv+NJCKYFEQBY8b44np3Oim4giQ8m5ydTT4rSIJrH9M9xnrR1I/Zbrfjcp+gubhOcVJUl2dMr/XnKFhzcxb9E3ALBZRk2mZmWYUYmNd6pEc6MAmrsAGn4R74CHwWnoI/hOcAdsopDFwEI2qu4wtwK+BQdEfqTn7gwh5cSG2ABzsDIwl97HfIbPLb0YPSwu5GOKSDgTMoEK4YiNpA0OJwLc33QkZtDoPhw2mXWhaXt0897BV9qnSDp+tTZ/AUjKEMexo7uvTv8+EvqsO7gbjAIVyMmEMYWWf3cniarmj78sOnXt6xgv7/dXfMiM8OLZg9veaOTlgMFuJ1h5bXCvaGRkVchH1Mk/vnPsfZ69Ap9xhwVGcoaGNIOFFLPFWrOT6Popb4m4xlNXe5UAJLqWAbIZtLkUeTqYFqR503NH3z442zQXRHEBHx0NTqDJc5UxPqFE4lDhaLpVKxeDAxxdOF4xk8t/qIOww+vM09cjGTnkqggFMT0TgRHrHPOcMzcYWyvnYuiHcJQigeGp/ggo+IBKkVnVCJQobn4+np1LnCCrWzGNLh21zuZvFmS2C6RyyCO/CeLTj7D8R7yA4yNkbcgr86zGMGl2X7HwLxoMtYF/u5GsI7CF1oE5cArALkB9FHw0E5A6GOQ9FISIK77r3uvR5QRMx7Lbj5UYwGl+S1b/ySeoyFY1EPmMvwji4cg48zFL4QxjKEsQ+Ua1ULgeXH4CLfsDW4gyvLmVyVWX8Nm6NMrHQQv2BTiuGGYLVccaqBJzUsob5VmwPAVOAQWloexJhwzTEV7FXdIf9EkMTqvkPTkiRJhfceWD2Tw9zplY37bLuE4+PFubkFpFjTRWsjhUlrElMCeUxdSHmf13Lj5szswlgMF/bNnS4hsU9kxJgsx8TM22xcvHEf2sXVlUkrhX89cdu6SE9RzNYiJDFG7chZURGs+1fqdxjiuKKMiwvLs4YxW7IXHzgoiEK9Ujm3uJjDpJE29PIsKRiRD07EJ8bnLWt7ZbmEKAprt+3bZ6V1IorEmNWTuHK+dMPlwlxFF75Wu57eveI8xiY0VRAFkAHAFYEA7Ie3wRZcgH8EvwmAPnjrKHaOJixHCUt81yM9G8ORKr5A8k8zFbaTZbtZNdBQbLTtZtMI+umNptGkYDD3pliOzRCggTrG47iSikN+fikyr0Um5btepPqlKLx4lzwZ0eYjl4ioxR/4M+pkBkEUlDHpT+6fTIrkR4+JMVkZk+oPFn73Q+/uv/vMpTNC4yf//fL/sL8ejcUnDn7yuof+6aUzl7xTJDEmiMKXiCzcLymaKkXFuz8/pqIQf54OU1lHXK/QOZ6XJ+h8zX8jCOiiJP5pnS5oQsGPPEhESWzg9Ff+F84Wnyt6rxz4ZK8eo+B1IhO1x8pvf/C54nPe3bEJXCLCSVGNqBoR3rbIJ2a+cEoVbbgCL/poyFAED+PqXF5TIc4DrRo1lhlQDKWTZNKoc0O5kGMGzICE6rpuVCuVaqXStMIgD6fOVDrbUbI89ZbzVhnZjQQoMUQu1C+qdNpczqoONA7apdK0yMNiRBIVokxFs2tr2ehUBH378AmcTiUrc/vPSPhEOi9GxH2N5FRK3KojDUqIisjB/Yji9LvU2Nw1xLeooSiKa9nsmihSXfdbfsDB/ptu3aAD4AmBjLZ4ajDRTetsnoiE+fSH+VIEiWDjJhE/TC3NpyIT0h89tXOKp/ZcyYdRvGX/xq1U6phwmPQIwAl4FD4C/5Vh637YllXOOZRP1TnXS7Ewj0BZG+I3A3ash7GMjjIcADbSgSNew+fC+tmhuUvxdptenfBsU4EOWHcGamUAtY2ySsr/fiDGpIgqZe6oYCxOBESBxGNUSQ551cRt60cvZKazzRQSosgvCURTY5Pi/L2HDt07L07G6KWfvr4o5IpUDSvmlq838A2KKtK/nqa++WCa6s+saniJjl1YHYugoBCiEIyOUQNgwMVq1184ah3UJ5czyJf8mhiRVC0aqR48WMEIs7/ExYNTOLtdohphaXtWO2jjVb6O+smeqr3VgKpGp6fxfiK4AEznX4ANeCd8lHJKzvAmCdvEfYTt8WHC2aHNIEjKE23HphqG02Rs0yC7wfDdgLn098HQif69LcVMJbMybn1PM4wp3Jn/ayVKTp8WYsqPfqTEBJ76L5rqMncvA538FHZ2eX5NVcM/fJNxw/ynRsf+EZ2PhvaODM5S3V2ebJPuK4EPsShmEZbhFvjHgfbicya7UFBGghs5nhH4nmyZo+YMwwjvse4j5UPW+x5le3UlHyCiLNUuLK3ftbr1xEWJxcvIG/V6a3nZvulqi8oYVVptPbG1uLx8sV7fkGnEYExsPbG1eldz+XzNz/fv3Vky1EVhQYZ/J45JEVVctpZnitYp6pBSVLESj8eSSb1onRKJLP34lFXUk9pYPF4RaYgNEU9ZxZlla5nJFFH8wmh2qPUEi7X0NTDq87sT3smQEOKD74OwYhqU6jhkJLzKFxSkmdhhDDpWorlnUylXsJuGLFt5P0G+3RbjMYEIP2dBBD+PjJM24pVS6QrilR+6YbCx+9z9QXE/ZxwXWy3xuCG4fgr/PbrRMWzeSZteOiDEFK9LZHLiuutOEJng3JoXCUMP5ZL3t4O652Zyr7ySm2nzR+jDbsMKlKEGR2GbomTDlvOQuW28SSBN1kpUlRErIDWSIy3vZ4/5GvBXA4DqMe9nwwGcNDxS6PZ67s5oO6H7Cb/H177mj/EJGujMPG496vI2sRdq/N2BZzfiIzgdmAMHjsBx2IazcC+8j75heM57vJI2EpXJ0GFHyY7GhSopq64wzpNibMmq+/xq1KGfHXXvmxxCvwaUyQou/XWH3fff93qlo0dLaNLfVutqJmmayQxu099M0rsaeh5boakEHEA/WffYcNitn+TjIfvtHS3RsUpH3VarnMy0Msky64vx0V3OJCEaRgitwiE4D++CD8Mn4El4Gr7JsJsRH2OAoe4wIf1WRhj8SeNR6rouUaCLSlHus2Iim+oA5RxVA6p5pkM1GvnRwMURO5RQ7S1VKEh1vUJBWyrZU4WCUdeHvWG+MmBX8/UGi2wTeun0BffIyZNH3AvptKYdW1vbP1wyRUs+qus31eqHxvQxd+vspX475cwgzlSmRZ5wZkRsHz9gH/H+9lC9dpOu8+ZD6f8zfcQ+cBwhEo+M6+PRGZUcON7Vy7NsED+8BME+Mn1cOKsXTHNtQlUn1kyz0NmXyazEJyM7C9Mr8fgXksmkGYvh9I2rm+rhSxcJISJepDbM59dnKvHz0czLsZiZZP/MWGw47b26nshEz8crX04gkgjB8/HK9tAAE+ejmcT6TAUYRu6y2EOLoQOQJ0GkV+BGcaopLsmr2QAuawTqcOiElZnJSZq+RCmzQDaDPPq6ydEhJtheF6XCLPWyS6J3PRHaAnly4Z7r184tffbKcqu2v2UjJhc1wf08/ssfBwzsx967lESUOmqjCQV/Q4yIP/uZGCXXFDU3MyNcg2/LejpjyNKv8W8PeCTBJOyD6+A0/CZ8fg/cMeTavpuIi8D6gOulfMusirsCTplh7gPdYTB2suzb3zRkyiFDOHqgsyqGH4DlNJt5rVluUFW12qiw8GZjAJh5Pa4CMGzv94giRuOiSdVt/owp6LXdSIy7nMKE8Hc03KfC44WevwGVfUmSNOUXWHhyTBLa2kwqIXyz83w0Rp/99gsnUJ6ZREEWaQfSGkxKcTwf1yRsPpcDSTwRjYvefzbFOAXQMXj2o4Y6YUQrdA3PfxMxkcJpTWhLMRZ8/YKSTWmmgjf84vmooSb3RfDEC/0PfxMnkgRjke8Bs7dbpEtasA4bcC88Bk/CUwMLUGkErigaRkPjYwZuUA6CVGlAYQD32pZUTVl5RbHoeY7AGaHMrjRpj8BEID5cPOQXU0JjgLGW5mjge4WbCKkw9rFK/sX4fEJR5S+jcLT0HZwtTZ19hPHgDoXbAQn+6+n5VALf+HKrRUpP/uKNcxFj4juU615m3FsQEVVBIhPJWOTPZFWaOLm2ceutG/K47KdepXYX/Xs1vaxMm6IYkWgePxkdE9CWVaV0NJk4l0930nl0EY+Nr80ZxYmtzoeOHHrmbDRGOTw70kOYnIjFJcwiLjdv3aBBkvxZ5sOvZZ/OzkxV5xGRZkGGNrSYB416XctwMzwInwq+5hv6mC2/0/O6Q1zikBoxHK/BdzsxomTsqnZ+ST39ZtBjrmP6IZLXRh8B5yWDGk3tv3zfMBLPv1xjKsWvWo7dAPgO/QCeG+pczfuXBkA5/8yNjnENfrVyjhW2RSAuHIRz8AEAFs++83sJCt4N6fnDsO2Qj6NQsPN7fx/gy1kp8GTae7k5Bfe6Eyl9s+LsX684N6b0E/vx0LtX6adMkXFp3lo4tby8urq8fGrBmpdU9vXTyoOHvE48sV4oLC8XCuuJ+HCaGP7Hf4EroXhfAKJu5j+wuV6pbOopOl9lffMDC5g8WedWh7SQyRQopylkMgvsw6SYVD+Z/MvdM/D0x9i3iYEbY+l+fzbfbu2SNtwMF+Ez8LWQ4yj2UFjf8MULYb5hr5N/HZuDjfa722RkN5tNA3dEgQ6NPfhA0wm6DxKErYgDgb48Ee7gm7d5S/AJ5mbwTeXshUQymdCv+OUP64m12XRp6vxM4Bi+kW7IizSm1IjeSXfy/DP4Qz7crsbo7hpVEh87/8yFoe74GVp44y2bQxOwqWfOT5XSs2sJ/WG/5opOB7kwO7xkCoq/QYe5M2rQKNcLzwgfo+PtaOt19xqUVvy3C8+cZ/15lCyAEp7s7XAP/Dpchafgj+BPhiTKHgfw9z3cPY4Hd55zc/d54RCWO4CvpMauokBLwF2kGI4l7WzNask3+H68sPMI/ZN70d+/t6iXRK80ci12HLT3O4iaGqOKCH96PTEeIzLZjo5pKn8iko09CukXNCNdyaPsFo4ecni2L/hre6t66rL84MjFeez8yE3AtxOZqNpYdNt/PklXYorxGHUpmHyV3k/2KPzJjo7AvtpzmZ18LvzmeoRP1m0ltTskZPj06jwgzWmG2qjhx+gPdXTIZ9qjgmaz19vxtXRYI4mvU2nzuigFLZ5tD4uPG/+i1/uLkU+0w5q/Ucak156h0uqZ16Qx5W+CVvD/AbOFPh8AAAB4nGNgZGBgMGe4y8DFAAJMDGgAABypASIAAAAAADwAeACrARYBbgH7AxgDRQOLA94EkQULBZUGOwaBBscHlwhwCMwJUwoUCoALFguQDB4Mgg0nDboOQQ7HD18P+REDEcQSQhKME1wUFxT/FfMWnxdNF9IYQBjYGdMaORsUG+Icoh1PHjwfZh/bAAEAAAACGZq09pO1Xw889QAJBAAAAAAA4iwMmQAAAADnOLRAAAD/4AQAA8AAAAAIAAIAAAAAAAB4nGNhoC8AAAIwAAV4nGNgZGBgPvD/AAMDCwMIsDAwMDKgAkYATFMCjgAAAHicY2BmYWCcwMDKwMA0k+kMAwNDP4RmfM1gzMjJgAYE0AUcHkS8tWE+8P8AgwPzAQYHBgYGRpAw8wGwrAIDAwBPNQyCeJxjYGBgYmBgYGZgYBBhYGZgBNMsjCcYGBjyGBwYWBn0HkQ8yHkw6cGCB8sevHvw6cGXhwEPwx7mPFz1cM/Dew8fPBJ5lPeo49GpR+cePXr077HAY5XHBo/vPX72+M0Tjic8T9KeFDwpelLz5NGTb0/FnjY9nfas79miZ/eeBzwPeZ70vO/5vOcnXvW8uvPq1+uw11Fvbf7/Z2Cgr33yK+WnyRfKp8jHy0vIi8qLyO2U2yI3Xy5JLlDOQE5f9o/sYtkuWU9ZN1ljWQlZdpkvMi9lbGRMZQxkRGWEpHdKb5BeL71M2lFaT5pfaonURMlZku2SPhK3JW5InJZYIDFRIkN0qWiYqKXIPZHbQr/AoUtHAAClJ8H7AHicZco7CsJAAATQl4+KjVhZpcgBJKClN7ATCws7kaCCGNnF+wvLFoFU85gZLFxVinqJhuzCWpNdWtlmV6O+Hnlm45A9T/3J0yD6pgxaR3eDjzjZznoPP283wUUviF7p3drr7P6QaRFveJxjYGbACwAAfQAEAAEAAf//AA8AAQAAAAoAFgAYAAFsYXRuAAgAAAAAAAAAAAAA) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-apple-logo:before{content:"\e516"}.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-left-right:before{content:"\e0a0"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-arrows-split:before{content:"\ed3c"}.ph.ph-briefcase:before{content:"\e0ee"}.ph.ph-broadcast:before{content:"\e0f2"}.ph.ph-browser:before{content:"\e0f4"}.ph.ph-chart-bar:before{content:"\e150"}.ph.ph-chart-line-up:before{content:"\e156"}.ph.ph-chat-circle-dots:before{content:"\e16c"}.ph.ph-cloud:before{content:"\e1aa"}.ph.ph-code:before{content:"\e1bc"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-cursor-click:before{content:"\e7c8"}.ph.ph-database:before{content:"\e1de"}.ph.ph-device-mobile:before{content:"\e1e0"}.ph.ph-envelope:before{content:"\e214"}.ph.ph-flask:before{content:"\e79e"}.ph.ph-game-controller:before{content:"\e26e"}.ph.ph-globe:before{content:"\e288"}.ph.ph-hand-coins:before{content:"\ea8c"}.ph.ph-handshake:before{content:"\e582"}.ph.ph-image:before{content:"\e2ca"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-link:before{content:"\e2e2"}.ph.ph-list-checks:before{content:"\eadc"}.ph.ph-lock-key:before{content:"\e2fe"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-megaphone:before{content:"\e324"}.ph.ph-moon:before{content:"\e330"}.ph.ph-plugs:before{content:"\eb56"}.ph.ph-plugs-connected:before{content:"\eb5a"}.ph.ph-prohibit:before{content:"\e3de"}.ph.ph-puzzle-piece:before{content:"\e596"}.ph.ph-qr-code:before{content:"\e3e6"}.ph.ph-receipt:before{content:"\e3ec"}.ph.ph-robot:before{content:"\e762"}.ph.ph-scales:before{content:"\e750"}.ph.ph-share-network:before{content:"\e408"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-sparkle:before{content:"\e6a2"}.ph.ph-stack:before{content:"\e466"}.ph.ph-storefront:before{content:"\e470"}.ph.ph-sun:before{content:"\e472"}.ph.ph-target:before{content:"\e47c"}.ph.ph-television:before{content:"\e754"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-users-three:before{content:"\e68e"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-waves:before{content:"\e6de"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-apple-logo:before{content:"\e516"}.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-left-right:before{content:"\e0a0"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-arrows-split:before{content:"\ed3c"}.ph-fill.ph-briefcase:before{content:"\e0ee"}.ph-fill.ph-broadcast:before{content:"\e0f2"}.ph-fill.ph-browser:before{content:"\e0f4"}.ph-fill.ph-chart-bar:before{content:"\e150"}.ph-fill.ph-chart-line-up:before{content:"\e156"}.ph-fill.ph-chat-circle-dots:before{content:"\e16c"}.ph-fill.ph-cloud:before{content:"\e1aa"}.ph-fill.ph-code:before{content:"\e1bc"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-cursor-click:before{content:"\e7c8"}.ph-fill.ph-database:before{content:"\e1de"}.ph-fill.ph-device-mobile:before{content:"\e1e0"}.ph-fill.ph-envelope:before{content:"\e214"}.ph-fill.ph-flask:before{content:"\e79e"}.ph-fill.ph-game-controller:before{content:"\e26e"}.ph-fill.ph-globe:before{content:"\e288"}.ph-fill.ph-hand-coins:before{content:"\ea8c"}.ph-fill.ph-handshake:before{content:"\e582"}.ph-fill.ph-image:before{content:"\e2ca"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-link:before{content:"\e2e2"}.ph-fill.ph-list-checks:before{content:"\eadc"}.ph-fill.ph-lock-key:before{content:"\e2fe"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-megaphone:before{content:"\e324"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-plugs:before{content:"\eb56"}.ph-fill.ph-plugs-connected:before{content:"\eb5a"}.ph-fill.ph-prohibit:before{content:"\e3de"}.ph-fill.ph-puzzle-piece:before{content:"\e596"}.ph-fill.ph-qr-code:before{content:"\e3e6"}.ph-fill.ph-receipt:before{content:"\e3ec"}.ph-fill.ph-robot:before{content:"\e762"}.ph-fill.ph-scales:before{content:"\e750"}.ph-fill.ph-share-network:before{content:"\e408"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-sparkle:before{content:"\e6a2"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-target:before{content:"\e47c"}.ph-fill.ph-television:before{content:"\e754"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-users-three:before{content:"\e68e"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-waves:before{content:"\e6de"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 11 95 217; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const U = {
+  home: 'https://www.appsflyer.com/',
+  about: 'https://www.appsflyer.com/company/about/',
+  pricing: 'https://www.appsflyer.com/pricing/',
+  partners: 'https://www.appsflyer.com/solutions/partners/',
+  meas: 'https://www.appsflyer.com/products/measurement/',
+  dl: 'https://www.appsflyer.com/products/deep-linking/',
+  fraud: 'https://www.appsflyer.com/products/measurement/fraud-protection/',
+  dc: 'https://www.appsflyer.com/products/data-collaboration/',
+  mcp: 'https://www.appsflyer.com/products/agentic-ai/mcp/',
+  hub: 'https://www.appsflyer.com/products/agentic-ai/ai-agents-hub/',
+  ai: 'https://www.appsflyer.com/products/agentic-ai/',
+  dev: 'https://dev.appsflyer.com/hc',
+  api: 'https://dev.appsflyer.com/hc/reference/api-reference-overview',
+  p: s => 'https://www.appsflyer.com/products/' + s + '/'
+};
+
+const PAGE = {
+  title: 'AppsFlyer: визуальный разбор экосистемы и бизнес-модели',
+  logo: 'AF',
+  brand: 'APPSFLYER MARKETING CLOUD',
+  subtitle: 'Measurement · Deep Linking · Data Collaboration · Agentic AI — визуальный BA-разбор',
+  date: '04.12.2026',
+  heroNote: 'Срез на 04.12.2026 · Механика без меняющихся цифр · Метрики масштаба — заявления компании · Клик по карточке = детали',
+  h1: 'AppsFlyer: как одна атрибуция превращается в маркетинговое облако',
+  defaultUrl: U.home,
+  labels: {
+    summary: 'Суть и продуктовая механика',
+    client: 'Что получает рекламодатель / партнёр',
+    company: 'Монетизация и выгода AppsFlyer (анализ)',
+    bullets: 'Ключевые особенности, условия и ограничения'
+  },
+  hero: { group: 'model', items: [
+    { icon: 'scales', color: 'accent', kicker: 'Независимый арбитр', label: 'Атрибуция = источник правды',
+      modal: { badge: 'Формула 1 · Нейтральность', title: 'Независимая атрибуция как единый источник правды',
+        summary: 'AppsFlyer не продаёт рекламу и поэтому выступает арбитром между рекламодателем и рекламными сетями: решает, какой канал привёл установку или покупку. На этой позиции построена вся платформа.',
+        client: 'Рекламодатель получает одну сверенную картину по всем сетям вместо отчётов каждой площадки о самой себе.',
+        company: 'Нейтральность делает платформу стандартом рынка: сети интегрируются, потому что этого требуют их клиенты.',
+        bullets: ['Компания называет себя независимым и непредвзятым лидером измерения.', 'На странице для партнёров заявлена доля рынка более половины рекламодателей.', 'Позиция держится, пока компания не конкурирует с сетями за рекламные бюджеты.'],
+        url: U.partners } },
+    { icon: 'stack', color: 'sky', kicker: 'Один SDK', label: 'SDK → все наборы',
+      modal: { badge: 'Формула 2 · Общий слой', title: 'Один SDK открывает все четыре набора продуктов',
+        summary: 'SDK в приложении собирает установки и события, OneLink ведёт трафик, а единые данные питают измерение, антифрод, clean room и AI-агентов. Новый модуль включается лицензией, а не новой интеграцией (анализ).',
+        client: 'Одно техническое внедрение покрывает мобайл, веб, CTV, PC и консоли.',
+        company: 'Расширение выручки с клиента почти без затрат на внедрение — апсейл модулей поверх установленной базы.',
+        bullets: ['Нативные SDK для Android и iOS, плагины для кросс-платформенных фреймворков и игровых движков.', 'Smart Script и Smart Banner переносят механику на веб.', 'Данные доступны через 30+ API и MCP.'],
+        url: U.dev } },
+    { icon: 'sparkle', color: 'purple', kicker: 'Данные для AI', label: 'Сигналы → агенты и MCP',
+      modal: { badge: 'Формула 3 · AI-слой', title: 'Проверенные сигналы как топливо для AI-маркетинга',
+        summary: 'Главный тезис сайта: AI усиливает и ценность, и ошибку данных. AppsFlyer продаёт отфильтрованные от фрода, нормализованные сигналы и строит поверх них агентов и MCP-доступ из любой LLM.',
+        client: 'Маркетолог спрашивает данные на естественном языке и получает ответы без аналитика и API-настройки.',
+        company: 'AI-слой удерживает клиента на платформе и создаёт новые платные продукты поверх старых данных.',
+        bullets: ['Agentic AI Suite: Agent Hub, MCP, AI Assistant.', 'MCP — в бета-версии, доступ по заявке.', 'Компания заявляет сертификацию ISO/IEC 42001 для AI.'],
+        url: U.ai } }
+  ] },
+  sections: [
+    { id: 'model', nav: 'Модель', title: 'Модель: архитектура и потоки ценности', hint: 'Клик по узлу схемы или карточке = детали',
+      blocks: [
+        { type: 'valueflow',
+          nodes: {
+            L: { kicker: '1. РЕКЛАМОДАТЕЛЬ', title: 'Приложения и бренды', sub: 'мобайл · веб · CTV · PC', color: 'emerald',
+              line: 'Ставит SDK, платит за конверсии и модули, получает сверенную атрибуцию.',
+              modal: { badge: 'Узел схемы · Клиент', title: 'Рекламодатель: приложения, бренды, игры',
+                summary: 'Основной плательщик платформы. Встраивает SDK, ведёт кампании в десятках сетей и использует AppsFlyer как единый счётчик результата.',
+                client: 'Атрибуция, ROI, антифрод, deep linking и аналитика в одном кабинете.',
+                company: 'Плата растёт вместе с объёмом конверсий клиента и числом подключённых модулей.',
+                bullets: ['Вход — бесплатный план для собственных каналов.', 'Платные кампании — от плана Growth.', 'Крупные бренды — Enterprise с индивидуальной ценой.'],
+                url: U.pricing } },
+            C: { kicker: '2. ЯДРО', title: 'AppsFlyer платформа', sub: 'SDK · OneLink · данные · API', color: 'accent',
+              line: 'Единый слой данных, на котором работают все четыре набора.',
+              modal: { badge: 'Узел схемы · Ядро', title: 'Ядро: Modern Marketing Cloud',
+                summary: 'Компания прошла путь от мобильного MMP (2011) до «Modern Marketing Cloud» (с 2024). Ядро — сбор событий, атрибуция, фильтр фрода и хранилище, из которого читают все продукты.',
+                client: 'Одна точка интеграции и одна версия цифр для всех команд.',
+                company: 'Высокие издержки ухода: история данных и интеграции с сетями остаются на платформе (анализ).',
+                bullets: ['Этапы: MMP → эра приватности (deep linking, антифрод) → маркетинговое облако с AI.', 'Заявлено присутствие в 190+ странах и 20 офисов.', 'Масштаб — данные самой компании.'],
+                url: U.about } },
+            T: { kicker: '3. МЕДИА', title: 'Рекламные сети и DSP', sub: 'постбэки · Partner Marketplace', color: 'sky',
+              line: 'Получают постбэки для оптимизации и доступ к брендам через Marketplace.',
+              modal: { badge: 'Узел схемы · Медиа', title: 'Рекламные сети, DSP и медиаплощадки',
+                summary: 'Сети интегрируются с AppsFlyer, чтобы их трафик засчитывался и оптимизировался по постбэкам. Через Partner Marketplace их находят рекламодатели.',
+                client: 'Поток постбэков, видимость перед брендами платформы, программа сертификации.',
+                company: 'Широта интеграций — главный аргумент продаж и барьер для конкурентов (анализ).',
+                bullets: ['Для сетей есть отдельные API: App list, CV schema для SKAN.', 'Агенты AppsFlyer опираются на 1 000+ интеграций (заявлено).', 'Условия партнёрства публично не раскрыты.'],
+                url: U.partners } },
+            B: { kicker: '4. ДАННЫЕ', title: 'Ритейл-медиа и партнёры', sub: 'clean room · аудитории', color: 'amber',
+              line: 'Монетизируют first-party данные через clean room и активацию аудиторий.',
+              modal: { badge: 'Узел схемы · Data Collaboration', title: 'Ритейл-медиасети и владельцы first-party данных',
+                summary: 'Ритейлер превращает свои данные в рекламный продукт: строит аудитории, продаёт их брендам и доказывает ROI на уровне SKU — внутри privacy-safe платформы.',
+                client: 'Новая выручка от рекламы, self-service для брендов, выход в Meta, Google, TikTok и DSP.',
+                company: 'Второй источник выручки вне мобильной атрибуции и связь с брендами платформы.',
+                bullets: ['Продукты: Data Management, Audience Activation, Retail Media Measurement, Signal Hub, Data Clean Room.', 'По оценке IDC MarketScape компания — лидер в Data Clean Room.', 'Модель цен — по запросу.'],
+                url: U.dc } },
+            R: { kicker: '5. AI-КОНТУР', title: 'LLM и AI-инструменты', sub: 'MCP · агенты · ассистент', color: 'purple',
+              line: 'Внешние LLM и собственные агенты читают данные платформы через MCP.',
+              modal: { badge: 'Узел схемы · AI', title: 'LLM и AI-платформы клиента',
+                summary: 'MCP соединяет данные AppsFlyer с любой LLM или платформой AI-процессов. Agent Hub даёт готовые и собственные агенты для мониторинга и аномалий.',
+                client: 'Ответы на вопросы о CAC, креативах, фроде без аналитика; автоматические сводки.',
+                company: 'Платформа встраивается в AI-процессы клиента — заменить её сложнее.',
+                bullets: ['Сценарии MCP: анализ кампаний, веб, креативы, фрод, создание и аудит ссылок, аудитории.', 'MCP в бете, вход по заявке.', 'Вопрос обучения моделей на данных клиента вынесен в FAQ.'],
+                url: U.mcp } }
+          },
+          edges: {
+            LC: { label: 'SDK-события · оплата', color: 'accent' },
+            CL: { label: 'Атрибуция · ROI · антифрод', color: 'emerald' },
+            CT: { label: 'Постбэки · аудитории', color: 'sky' },
+            TR: { label: 'Сигналы оптимизации' },
+            CB: { label: 'Clean room · измерение', color: 'amber' },
+            BR: { label: 'Активация аудиторий' },
+            CR: { label: 'MCP · агенты' }
+          } },
+        { type: 'pillars', cols: 4, items: [
+          { icon: 'plugs-connected', color: 'sky', kicker: 'Как связаны продукты', title: 'Всё идёт через атрибуцию', tags: ['один SDK', 'OneLink', 'единые данные'],
+            modal: { badge: 'Опора · Связи', title: 'Продукты связаны через общий слой, а не напрямую',
+              summary: 'Deep linking отдаёт клики в измерение, измерение кормит антифрод, аудитории, clean room и агентов. Каждая связь проходит через одно хранилище атрибутированных данных.',
+              client: 'Подключение нового модуля не требует новой интеграции в приложении.',
+              company: 'Каждый новый модуль продаётся в уже установленную базу.',
+              bullets: ['Deep Linking → Measurement: клики по OneLink, QR, email засчитываются как касания.', 'Measurement → Data Collaboration: данные идут в clean room.', 'Все наборы → Agentic AI через MCP.'],
+              url: U.home } },
+          { icon: 'hand-coins', color: 'accent', kicker: 'Кто за что платит', title: 'Платит рекламодатель', tags: ['за конверсию', 'модули', 'Enterprise'],
+            modal: { badge: 'Опора · Деньги', title: 'Рекламодатель платит, сети и партнёры — интегрируются',
+              summary: 'Основные деньги идут от рекламодателя: за конверсии, премиум-модули и корпоративные контракты. Ритейл-медиасети платят за Data Collaboration.',
+              client: 'Бесплатный вход и плата пропорционально росту.',
+              company: 'Выручка масштабируется с объёмом маркетинга клиента (анализ).',
+              bullets: ['Zero — бесплатно, только собственные каналы.', 'Growth — плата за каждую конверсию после бесплатного пакета.', 'Enterprise и модули — цена по запросу.'],
+              url: U.pricing } },
+          { icon: 'target', color: 'emerald', kicker: 'Сильные стороны', title: 'Сеть интеграций и нейтральность', tags: ['1 000+ интеграций', 'открытые доки', 'приватность'],
+            modal: { badge: 'Опора · Преимущества', title: 'Сетевой эффект, независимость и открытая документация',
+              summary: 'Чем больше рекламодателей, тем выгоднее сетям интегрироваться, и наоборот. Публичный Developer Hub снижает порог внедрения.',
+              client: 'Быстрое подключение и готовые интеграции почти с любым каналом.',
+              company: 'Барьер входа для конкурентов и устойчивость базы клиентов.',
+              bullets: ['Заявлено: 1 из 3 компаний Fortune 500 — клиенты.', 'Исследование Forrester TEI (заказное): высокий ROI и окупаемость менее полугода.', 'OpenDSR, SKAN и clean room — ответ на требования приватности.'],
+              url: U.partners } },
+          { icon: 'warning-circle', color: 'rose', kicker: 'Аудит BA: пробелы', title: 'Цены и цифры непрозрачны', tags: ['цены скрыты', '15K vs 80K', 'MCP в бете'],
+            modal: { badge: 'Опора · Аудит', title: 'Пробелы публичной информации',
+              summary: 'Сайт хорошо объясняет продукт, но мало говорит о цене и масштабе. Часть цифр противоречит друг другу.',
+              client: 'Сложно сравнить стоимость с конкурентами до разговора с продажами.',
+              company: 'Длинный цикл сделки и риск недоверия к маркетинговым цифрам.',
+              bullets: ['Цены Enterprise и премиум-модулей не опубликованы.', 'Число клиентов: «15K+ брендов» и «более 80k компаний» на разных страницах.', 'Нет публичного каталога партнёров на обзорных страницах; MCP — бета без условий.', 'Цифры кейсов повторяются без периода и методики.'],
+              url: U.partners } }
+        ] }
+      ] },
+    { id: 'products', nav: 'Продукты', title: 'Продуктовая матрица: четыре набора', hint: 'Фильтр по набору · клик = детали',
+      blocks: [
+        { type: 'matrix', cols: 4,
+          filters: [
+            { key: 'meas', label: 'Measurement Suite', short: 'Measurement', color: 'accent' },
+            { key: 'dl', label: 'Deep Linking Suite', short: 'Deep Linking', color: 'emerald' },
+            { key: 'dc', label: 'Data Collaboration', short: 'Data Collab', color: 'amber' },
+            { key: 'ai', label: 'Agentic AI Suite', short: 'Agentic AI', color: 'purple' }
+          ],
+          items: [
+            { cat: 'meas', icon: 'device-mobile', title: 'Mobile Attribution', tagline: 'Какой канал привёл установку и событие', tags: ['SDK', 'SKAN', 'постбэки'],
+              modal: { badge: 'Measurement · Ядро', title: 'Mobile Attribution', summary: 'Исходный продукт компании: связывает установку и in-app события с рекламным касанием. Для iOS поддерживается SKAdNetwork.', client: 'Понимание, какая сеть и кампания дали результат.', company: 'Основа тарифа за конверсию и вход для всех остальных модулей.', bullets: ['Работает через SDK Android/iOS и плагины.', 'SKAN-поддержка входит даже в стартовый пакет.', 'Постбэки уходят сетям для оптимизации.'], url: U.p('measurement/mobile-attribution') } },
+            { cat: 'meas', icon: 'globe', title: 'Web Attribution', tagline: 'Атрибуция веб-трафика и web-to-app', tags: ['веб', 'Smart Script'],
+              modal: { badge: 'Measurement · Веб', title: 'Web Attribution', summary: 'Перенос измерения на веб-сайт и связка веб-сессий с приложением. Опирается на Smart Script и OneLink.', client: 'Единая картина воронки сайт → приложение.', company: 'Расширение базы событий за пределы мобайла.', bullets: ['Smart Script превращает входящие URL в OneLink.', 'Входит в кросс-платформенную картину.', 'Детальная страница продукта не открывалась.'], url: U.p('measurement/web-attribution') } },
+            { cat: 'meas', icon: 'television', title: 'CTV Attribution', tagline: 'Измерение рекламы на Smart TV', tags: ['CTV', 'SDK бета'],
+              modal: { badge: 'Measurement · CTV', title: 'CTV Attribution', summary: 'Измерение кампаний на подключённом ТВ. Для CTV есть отдельный Gaming & CTV SDK.', client: 'ТВ-кампании в той же картине, что и мобайл.', company: 'Новые рекламные бюджеты в периметре платформы.', bullets: ['Gaming & CTV SDK помечен как бета.', 'Есть PC/Console/CTV Events API.', 'Детальная страница не открывалась.'], url: U.p('measurement/ctv-attribution') } },
+            { cat: 'meas', icon: 'game-controller', title: 'PC & Console Attribution', tagline: 'Игры на ПК и консолях', tags: ['Unity', 'Unreal'],
+              modal: { badge: 'Measurement · Gaming', title: 'PC & Console Attribution', summary: 'Атрибуция для игр вне мобайла. Опирается на игровые SDK и серверный Events API.', client: 'Издатель видит маркетинг по всем платформам игры.', company: 'Удержание игровых клиентов при выходе на ПК и консоли.', bullets: ['SDK для Unity, Unreal Engine, Cocos2d.', 'PC/Console/CTV Events API для серверных событий.', 'Детальная страница не открывалась.'], url: U.p('measurement/pc-console-attribution') } },
+            { cat: 'meas', icon: 'arrows-split', title: 'Cross-Platform Measurement', tagline: 'Один пользователь на всех экранах', tags: ['мобайл', 'веб', 'CTV'],
+              modal: { badge: 'Measurement · Омниканал', title: 'Cross-Platform Measurement', summary: 'Объединяет данные мобайла, веба, CTV и PC в единый вид пути клиента — основа тезиса «mobile-grade measurement everywhere».', client: 'Сквозная картина вместо отчётов по каналам.', company: 'Аргумент для перевода всего бюджета измерения на одну платформу.', bullets: ['Заявлены кросс-платформенные постбэки.', 'Опирается на все SDK и API сбора.', 'Детали методики публично не раскрыты.'], url: U.p('measurement/cross-platform-measurement') } },
+            { cat: 'meas', icon: 'chart-line-up', title: 'ROI Measurement', tagline: 'Расходы и выручка рядом', tags: ['стоимость', 'доход', 'ROAS'],
+              modal: { badge: 'Measurement · ROI', title: 'ROI Measurement', summary: 'Сводит затраты на рекламу, выручку от покупок и рекламный доход. Опирается на ROI-группу API.', client: 'ROAS и LTV по каналам без ручных выгрузок.', company: 'Переход от счётчика установок к инструменту управления бюджетом.', bullets: ['InCost API — данные о затратах.', 'Net Revenue и Ad Revenue Integrations API — доход.', 'Детальная страница не открывалась.'], url: U.p('measurement/roi-measurement') } },
+            { cat: 'meas', icon: 'chart-bar', title: 'Marketing Analytics', tagline: 'Дашборды и когорты', tags: ['когорты', 'дашборды'],
+              modal: { badge: 'Measurement · Аналитика', title: 'Marketing Analytics', summary: 'Отчётность по кампаниям, когортам и удержанию. Базовая аналитика входит в стартовый пакет, расширенные дашборды — премиум.', client: 'Ответы на вопросы маркетинга без своего BI.', company: 'Ступень апсейла: Custom Dashboards и API Analytics Suite платные.', bullets: ['Cohort, Aggregate Pull и Master API.', 'Custom Dashboards — в пробном доступе на 30 дней.', 'Core analytics входит в Welcome Package.'], url: U.p('measurement/marketing-analytics') } },
+            { cat: 'meas', icon: 'flask', title: 'Incrementality', tagline: 'Что дала реклама сверх органики', tags: ['тесты', 'лифт'],
+              modal: { badge: 'Measurement · Инкрементальность', title: 'Incrementality', summary: 'Оценка прироста, который реклама дала сверх естественного трафика. Доступна и как сценарий MCP.', client: 'Ответ на вопрос «стоило ли платить за этот канал».', company: 'Премиальный аналитический модуль для зрелых клиентов (анализ).', bullets: ['Упоминается среди сценариев MCP.', 'Детальная страница не открывалась.', 'Цена не раскрыта.'], url: U.p('measurement/incrementality') } },
+            { cat: 'meas', icon: 'image', title: 'Creative Optimization', tagline: 'Какие креативы работают', tags: ['креативы', 'AI'],
+              modal: { badge: 'Measurement · Креатив', title: 'Creative Optimization', summary: 'Анализ эффективности рекламных креативов; на главной компания выделяет креативные сигналы для мобайла и веба.', client: 'Меньше бюджета на слабые креативы.', company: 'Дополнительный модуль и данные для AI-агентов.', bullets: ['Есть отчёт State of Creative.', 'Креативный анализ — сценарий MCP и агентов.', 'Детальная страница не открывалась.'], url: U.p('measurement/creative-optimization') } },
+            { cat: 'meas', icon: 'users-three', title: 'Audience Segmentation', tagline: 'Сегменты для ретаргетинга', tags: ['аудитории', 'API'],
+              modal: { badge: 'Measurement · Аудитории', title: 'Audience Segmentation', summary: 'Строит сегменты пользователей из атрибутированных данных и отправляет их в рекламные сети.', client: 'Точный ретаргетинг и исключение уже конвертированных.', company: 'Связка рекламодатель → сети усиливает зависимость обеих сторон.', bullets: ['Audiences external API, Audience Import API.', 'Additional identifiers API.', 'Управление аудиториями — сценарий MCP.'], url: U.p('measurement/audience-segmentation') } },
+            { cat: 'meas', icon: 'shield-check', title: 'Fraud Protection', tagline: 'Фрод блокируется до и после атрибуции', tags: ['real-time', 'reconciliation'],
+              modal: { badge: 'Measurement · Антифрод', title: 'Fraud Protection', summary: 'AI-движок блокирует фейковые установки, ботов и click farms в реальном времени и продолжает проверку после атрибуции. Найденный фрод возвращается через сверку с партнёрами.', client: 'Бюджет не уходит на поддельный трафик, данные чище для AI.', company: 'Премиум-модуль Enterprise и аргумент «чистых сигналов».', bullets: ['Части: Fraud Protection Studio, validation rules, post-attribution reconciliation.', 'Можно задавать строгие правила для новых источников.', 'Кейсы показывают кратное снижение фрода (данные компании).'], url: U.fraud } },
+            { cat: 'meas', icon: 'cursor-click', title: 'Product Analytics', tagline: 'Поведение внутри приложения', tags: ['события', 'удержание'],
+              modal: { badge: 'Measurement · Продукт', title: 'Product Analytics', summary: 'Аналитика поведения пользователей в приложении на тех же событиях SDK.', client: 'Маркетинг и продукт смотрят на одни данные.', company: 'Выход в бюджет продуктовой аналитики (анализ).', bullets: ['Использует in-app события SDK.', 'Детальная страница не открывалась.', 'Цена не раскрыта.'], url: U.p('measurement/product-analytics') } },
+            { cat: 'dl', icon: 'browser', title: 'Web-to-App', tagline: 'С сайта сразу в нужный экран', tags: ['Smart Banner', 'Smart Script'],
+              modal: { badge: 'Deep Linking · Веб', title: 'Web-to-App', summary: 'Переводит посетителя мобильного сайта в приложение через баннер или переписанные ссылки, сохраняя контекст.', client: 'Пользователь продолжает путь в приложении, а не начинает заново.', company: 'Каждый переход становится атрибутированным касанием.', bullets: ['Smart Banner на мобильном сайте.', 'Smart Script конвертирует URL в OneLink.', 'Эффективность баннеров — сценарий MCP.'], url: U.p('deep-linking/web-to-app') } },
+            { cat: 'dl', icon: 'qr-code', title: 'QR-to-App', tagline: 'Офлайн-носители ведут в приложение', tags: ['QR', 'офлайн'],
+              modal: { badge: 'Deep Linking · QR', title: 'QR-to-App', summary: 'QR-коды на чеках, упаковке и рекламе открывают нужный экран приложения или магазин.', client: 'Офлайн-кампании становятся измеримыми.', company: 'Офлайн-трафик входит в атрибуцию.', bullets: ['Кейс Albertsons: QR на каждом чеке.', 'Кейс Pizza Hut: офлайн-кампания на OneLink.', 'QR генерируются в Link Management.'], url: U.p('deep-linking/qr-to-app') } },
+            { cat: 'dl', icon: 'envelope', title: 'Email / Text-to-App', tagline: 'Письма и SMS открывают приложение', tags: ['email', 'SMS'],
+              modal: { badge: 'Deep Linking · Owned', title: 'Email-to-App и Text-to-App', summary: 'Ссылки в письмах и SMS открывают конкретный контент приложения, если оно установлено, или магазин — если нет.', client: 'Выше конверсия из собственных каналов.', company: 'Owned-каналы попадают в платформу — основа бесплатного плана Zero.', bullets: ['Работает на OneLink.', 'Zero рассчитан на собственные каналы.', 'Детальные страницы не открывались.'], url: U.p('deep-linking/email-to-app') } },
+            { cat: 'dl', icon: 'share-network', title: 'Referral / Social-to-App', tagline: 'Приглашения и соцсети', tags: ['рефералы', 'соцсети'],
+              modal: { badge: 'Deep Linking · Вирусность', title: 'Referral-to-App и Social-to-App', summary: 'Персональные ссылки-приглашения и ссылки из соцсетей с сохранением того, кто пригласил и откуда пришёл.', client: 'Измеримая реферальная программа.', company: 'Органический рост тоже идёт через платформу.', bullets: ['Атрибуция реферера.', 'Работает на OneLink.', 'Детальные страницы не открывались.'], url: U.p('deep-linking/referral-to-app') } },
+            { cat: 'dl', icon: 'link', title: 'Deferred Deep Linking', tagline: 'Контекст сохраняется через установку', tags: ['OneLink', 'новые пользователи'],
+              modal: { badge: 'Deep Linking · Механика', title: 'Deferred Deep Linking', summary: 'Если приложения нет, пользователь идёт в магазин, а после установки попадает в нужный экран с исходным контекстом.', client: 'Новый пользователь видит обещанное в рекламе с первого запуска.', company: 'Главное техническое отличие OneLink от простых ссылок.', bullets: ['Android и iOS Deep Linking API.', 'Работает и при установленном, и при отсутствующем приложении.', 'Кейсы: рост LTV и UA (данные компании).'], url: U.p('deep-linking/deferred-deep-linking') } },
+            { cat: 'dl', icon: 'list-checks', title: 'Link Management', tagline: 'Ссылки вручную, пакетно или по API', tags: ['бренд', 'QR', 'API'],
+              modal: { badge: 'Deep Linking · Управление', title: 'Link Management', summary: 'Создание, брендирование, сроки действия и QR для ссылок — вручную, массово или через OneLink API.', client: 'Контроль над тысячами ссылок кампаний.', company: 'Ссылки клиента живут на домене платформы — ещё один якорь (анализ).', bullets: ['OneLink REST API.', 'AI Link Generator и Link audit через MCP.', 'Срок действия ссылок настраивается.'], url: U.p('deep-linking/link-management') } },
+            { cat: 'dc', icon: 'database', title: 'Data Management', tagline: 'First-party данные в продукт для брендов', tags: ['сегменты', 'ритейл'],
+              modal: { badge: 'Data Collaboration · Данные', title: 'Data Management', summary: 'Организует и настраивает first-party данные ритейлера под потребности каждого бренда без сложной разработки.', client: 'Готовые к продаже аудитории.', company: 'Вход в бюджет ритейл-медиа.', bullets: ['Первый шаг Data Collaboration.', 'Цена по запросу.', 'Детальная страница не открывалась.'], url: U.p('data-collaboration/data-management') } },
+            { cat: 'dc', icon: 'broadcast', title: 'Audience Activation', tagline: 'Аудитории в Meta, Google, TikTok, DSP', tags: ['self-service', 'кросс-канал'],
+              modal: { badge: 'Data Collaboration · Активация', title: 'Audience Activation', summary: 'Бренды сами строят аудитории на данных ритейлера и запускают их в крупных рекламных площадках.', client: 'Self-service для брендов, охват за пределами сайта ритейлера.', company: 'Связка ритейлер ↔ бренды ↔ сети на одной платформе.', bullets: ['Готовые интеграции с Meta, Google, TikTok и DSP.', 'Self-service снижает нагрузку на команду ритейлера.', 'Детальная страница не открывалась.'], url: U.p('data-collaboration/audience-activation') } },
+            { cat: 'dc', icon: 'receipt', title: 'Retail Media Measurement', tagline: 'ROI брендов на уровне SKU', tags: ['SKU', 'ROI'],
+              modal: { badge: 'Data Collaboration · Измерение', title: 'Retail Media Measurement', summary: 'Доказывает брендам эффект рекламы на продажи до уровня SKU по всем каналам.', client: 'Отчёт, который убеждает бренд увеличить бюджет.', company: 'Опыт MMP переносится в ритейл-медиа.', bullets: ['Кейсы: рост атрибутированной выручки и ROAS (данные компании).', 'Охват: сайт и внешние сети.', 'Детальная страница не открывалась.'], url: U.p('data-collaboration/retail-media-measurement') } },
+            { cat: 'dc', icon: 'lock-key', title: 'Data Clean Room', tagline: 'Совместный анализ без передачи данных', tags: ['privacy', 'IDC лидер'],
+              modal: { badge: 'Data Collaboration · Приватность', title: 'Data Clean Room', summary: 'Защищённая среда, где ритейлер и бренд сопоставляют данные, не передавая их друг другу.', client: 'Совместная аналитика при соблюдении приватности.', company: 'Отраслевое признание (IDC MarketScape) и дорогой корпоративный продукт.', bullets: ['Компания называет себя лидером Data Clean Room по IDC MarketScape.', 'Сохраняется контроль над данными.', 'Цена по запросу.'], url: U.p('data-collaboration/data-clean-room') } },
+            { cat: 'dc', icon: 'waves', title: 'Signal Hub', tagline: 'Обмен сигналами между партнёрами', tags: ['сигналы'],
+              modal: { badge: 'Data Collaboration · Сигналы', title: 'Signal Hub', summary: 'Модуль обмена сигналами внутри Data Collaboration Suite.', client: 'Партнёры обмениваются сигналами в единой среде.', company: 'Расширяет сеть обмена данными вокруг платформы (анализ).', bullets: ['Входит в Data Collaboration Suite.', 'Детальная страница не открывалась.', 'Механика по сайту описана кратко.'], url: U.p('data-collaboration/signal-hub') } },
+            { cat: 'ai', icon: 'robot', title: 'Agent Hub', tagline: 'Готовые и собственные AI-агенты', tags: ['мониторинг', 'аномалии'],
+              modal: { badge: 'Agentic AI · Агенты', title: 'AI Agent Hub', summary: 'Готовые агенты и конструктор своих: следят за KPI, ищут аномалии, анализируют креативы и присылают сводки.', client: 'Меньше ручного мониторинга и пропущенных проблем.', company: 'Новый платный слой на старых данных и удержание клиента.', bullets: ['Работают на данных из 1 000+ интеграций (заявлено).', 'Заявлено соответствие ISO/IEC 42001.', 'Подключение — через демо.'], url: U.hub } },
+            { cat: 'ai', icon: 'plugs', title: 'MCP', tagline: 'Данные AppsFlyer в любой LLM', tags: ['бета', 'LLM'],
+              modal: { badge: 'Agentic AI · MCP', title: 'AppsFlyer MCP (Model Context Protocol)', summary: 'Подключает унифицированные данные AppsFlyer к любой LLM или платформе AI-процессов. Можно спрашивать данные и строить свои агенты.', client: 'Анализ без инженеров и настройки API.', company: 'Присутствие в AI-инструментах клиента, ранний выход на рынок.', bullets: ['Сценарии: кампании, веб, креативы, инкрементальность, фрод, ссылки, аудитории, проверки интеграций.', 'Статус — бета, вход по заявке.', 'Список поддерживаемых LLM и прав — в FAQ.'], url: U.mcp } },
+            { cat: 'ai', icon: 'chat-circle-dots', title: 'AI Assistant', tagline: 'Ассистент внутри платформы', tags: ['вопросы', 'данные'],
+              modal: { badge: 'Agentic AI · Ассистент', title: 'AI Assistant', summary: 'Ассистент в интерфейсе AppsFlyer, третий элемент Agentic AI Suite.', client: 'Ответы на вопросы о данных прямо в кабинете.', company: 'Повышает ценность подписки (анализ).', bullets: ['Входит в Agentic AI Suite.', 'Детальная страница не открывалась.', 'Условия доступа не раскрыты.'], url: U.p('agentic-ai/ai-assistant') } }
+          ] }
+      ] },
+    { id: 'money', nav: 'Монетизация', title: 'Монетизация: от бесплатного входа до Enterprise', hint: 'Ступени — позиция на шкале, не реальные цифры',
+      blocks: [
+        { type: 'split',
+          left: { span: 7, blocks: [
+            { type: 'ladder', title: 'Как AppsFlyer наращивает выручку с одного клиента', axis: 'Выручка с клиента ↑', steps: [
+              { title: '1. Zero = 0', sub: 'Owned-каналы', color: 'emerald', level: 10, text: 'Бесплатно для собственных каналов, без платных кампаний.',
+                modal: { badge: 'Ступень 1 · Вход', title: 'План Zero', summary: 'Бесплатный план для приложений без платной рекламы: первые установки и путь от ссылки до установки.', client: 'Измерение email, веба, QR без затрат.', company: 'SDK встаёт в приложение до первых платных кампаний.', bullets: ['Не подходит для платной рекламы.', 'Включает Welcome Package.', 'Регистрация без продаж.'], url: U.pricing } },
+              { title: '2. Welcome Package', sub: 'Пробный год', color: 'emerald', level: 22, text: 'Бесплатные конверсии на первый год и пробный доступ к премиуму.',
+                modal: { badge: 'Ступень 2 · Пакет', title: 'Welcome Package', summary: 'Пакет бесплатных конверсий на первые 12 месяцев, базовая аналитика, SKAN и 30 дней премиум-функций.', client: 'Можно проверить платформу на реальных кампаниях.', company: 'Пробный премиум создаёт привычку к платным модулям.', bullets: ['В пробный доступ входят Raw Data API, API Analytics Suite, Custom Dashboards.', 'Пробный срок начинается сразу после регистрации.', 'Дальше премиум — по подписке.'], url: U.pricing } },
+              { title: '3. Growth', sub: 'Pay-as-you-go', color: 'sky', level: 38, text: 'Фиксированная плата за каждую конверсию после пакета.',
+                modal: { badge: 'Ступень 3 · Рост', title: 'План Growth', summary: 'Для стартапов, начинающих платные кампании: базовая мобильная атрибуция и deep linking, оплата за конверсию.', client: 'Платишь пропорционально результату.', company: 'Выручка растёт вместе с трафиком клиента.', bullets: ['Цена за конверсию фиксирована и опубликована.', 'Без минимального контракта на странице.', 'Апгрейд — на Enterprise.'], url: U.pricing } },
+              { title: '4. Премиум-модули', sub: 'Данные и аналитика', color: 'indigo', level: 52, text: 'Raw Data API, API Analytics, Custom Dashboards по подписке.',
+                modal: { badge: 'Ступень 4 · Модули', title: 'Премиум-модули', summary: 'Доступ к сырым данным, расширенной аналитике и дашбордам продаётся отдельно от базовой атрибуции.', client: 'Данные в своём BI и гибкие отчёты.', company: 'Апсейл без новой интеграции.', bullets: ['Цены не опубликованы.', 'Пробуются в первые 30 дней.', 'Связаны с API Reference.'], url: U.pricing } },
+              { title: '5. Enterprise', sub: 'Индивидуальная цена', color: 'accent', level: 70, highlight: true, text: 'Кросс-канальная атрибуция, антифрод, AI-инсайты, LTV.',
+                modal: { badge: 'Ступень 5 · Ключевая', title: 'План Enterprise', summary: 'Основной план крупных брендов: кросс-канальная атрибуция, работа с потерей сигналов, рост ROAS и LTV, антифрод, AI.', client: 'Полная платформа и сопровождение.', company: 'Главный источник выручки (анализ): годовые контракты.', bullets: ['Помечен как «Most popular».', 'Цена — после демо.', 'Включает защиту от мобильного фрода.'], url: U.pricing } },
+              { title: '6. Data Collaboration', sub: 'Ритейл-медиа', color: 'amber', level: 84, text: 'Clean room и активация аудиторий для ритейлеров.',
+                modal: { badge: 'Ступень 6 · Новый рынок', title: 'Data Collaboration для ритейл-медиасетей', summary: 'Отдельная линия выручки: ритейлеры платят за превращение своих данных в рекламный бизнес.', client: 'Ритейлер получает рекламную выручку и self-service для брендов.', company: 'Новый сегмент клиентов вне мобильных приложений.', bullets: ['Цена — в FAQ «по запросу».', 'Пять продуктов в наборе.', 'Связь с брендами платформы.'], url: U.dc } },
+              { title: '7. Agentic AI', sub: 'Слой поверх всего', color: 'purple', level: 96, highlight: true, text: 'Агенты и MCP поверх всех данных клиента.',
+                modal: { badge: 'Ступень 7 · AI', title: 'Agentic AI Suite', summary: 'Высшая ступень: автономные агенты и MCP читают все данные клиента и берут на себя часть работы аналитика.', client: 'Время команды освобождается от рутины.', company: 'Цена привязана к ценности, а не к объёму конверсий (анализ).', bullets: ['MCP — бета.', 'Agent Hub — через демо.', 'Модель цен не раскрыта.'], url: U.ai } }
+            ] }
+          ] },
+          right: { span: 5, blocks: [
+            { type: 'rules', title: 'Ключевые механики цены', style: 'tinted', items: [
+              { color: 'emerald', kicker: 'Вход', cta: 'Pricing', title: 'Бесплатный старт', text: 'Zero и пакет бесплатных конверсий на первый год.',
+                modal: { badge: 'Механика · Вход', title: 'Бесплатный старт и Welcome Package', summary: 'Компания снижает порог: SDK можно поставить бесплатно и получить пробный год конверсий.', client: 'Нет риска при пробе.', company: 'Захват приложений на раннем этапе.', bullets: ['Zero — только owned-каналы.', 'Пакет — на 12 месяцев.', 'Премиум — 30 дней.'], url: U.pricing } },
+              { color: 'accent', kicker: 'Рост', cta: 'Pricing', title: 'Плата за конверсию', text: 'Цена растёт вместе с объёмом атрибутированных событий.',
+                modal: { badge: 'Механика · Рост', title: 'Плата за конверсию', summary: 'После пакета каждая конверсия оплачивается по фиксированной ставке. FAQ объясняет, что считается конверсией.', client: 'Прозрачная связь цены и результата.', company: 'Выручка масштабируется с маркетингом клиента.', bullets: ['Ставка опубликована для Growth.', 'Enterprise — своя цена.', 'Определение конверсии — в FAQ.'], url: U.pricing } }
+            ] },
+            { type: 'rules', title: 'Правила и ограничения', items: [
+              { icon: 'apple-logo', color: 'sky', title: 'SKAN включён', text: 'Поддержка SKAdNetwork есть уже в стартовом пакете.',
+                modal: { badge: 'Механика · iOS', title: 'SKAdNetwork в стартовом пакете', summary: 'Измерение iOS-кампаний в рамках правил приватности Apple доступно без доплаты на старте.', client: 'iOS-кампании измеримы с первого дня.', company: 'Снимает барьер для iOS-приложений.', bullets: ['Есть отдельные SKAN API.', 'Conversion Studio API для схем.', 'Входит в Welcome Package.'], url: U.pricing } },
+              { icon: 'prohibit', color: 'rose', title: 'Zero ≠ платная реклама', text: 'Бесплатный план не подходит для платных кампаний.',
+                modal: { badge: 'Механика · Ограничение', title: 'Ограничение плана Zero', summary: 'Первая же платная кампания переводит клиента на Growth или Enterprise.', client: 'Ясная граница бесплатного.', company: 'Естественный триггер монетизации.', bullets: ['Указано сноской на странице цен.', 'Рассчитан на owned media.', 'Переход — в кабинете.'], url: U.pricing } },
+              { icon: 'handshake', color: 'amber', title: 'Сертификация партнёров', text: 'Сети и агентства проходят сертификацию и попадают в Marketplace.',
+                modal: { badge: 'Механика · Партнёры', title: 'Сертификация и Partner Marketplace', summary: 'Партнёры подтверждают экспертизу и получают витрину перед брендами платформы.', client: 'Партнёр получает квалифицированные лиды.', company: 'Сеть партнёров растёт без затрат на продажи (анализ).', bullets: ['Кнопка «Get certified» на странице партнёров.', 'Витрина — Partner Marketplace.', 'Условия не раскрыты.'], url: U.partners } }
+            ] }
+          ] } }
+      ] },
+    { id: 'flows', nav: 'Процессы', title: 'Ключевые процессные потоки', hint: 'Шаги — по документации и описаниям продуктов; порядок внутри систем — анализ',
+      blocks: [
+        { type: 'flows', cols: 2, items: [
+          { color: 'accent', tag: 'Поток 1 · Атрибуция установки', title: 'От клика до постбэка сети',
+            steps: ['Клик по рекламе / OneLink', 'Магазин приложений', 'Первый запуск: SDK', { text: 'Шлюз: фрод-проверка', gate: true }, 'Атрибуция каналу', 'Постбэк в сеть'],
+            modal: { badge: 'Процесс · Measurement', title: 'Атрибуция установки и событий', summary: 'Клик фиксируется ссылкой, SDK при первом запуске сообщает об установке, платформа сопоставляет её с касанием, фильтрует фрод и уведомляет сеть.', client: 'Рекламодатель видит канал, сеть — сигнал для оптимизации.', company: 'Каждая засчитанная конверсия — единица выручки на Growth.', bullets: ['Дорожки: пользователь, приложение с SDK, AppsFlyer, рекламная сеть.', 'Узкое место: правила антифрода могут отклонить установку.', 'Пост-атрибуционный фрод возвращается сверкой.', 'Для iOS путь идёт через SKAN.'], url: U.fraud } },
+          { color: 'emerald', tag: 'Поток 2 · Deferred deep link', title: 'Ссылка → установка → нужный экран',
+            steps: ['QR / email / SMS со ссылкой', { text: 'Шлюз: приложение есть?', gate: true }, 'Нет → магазин и установка', 'SDK получает контекст', 'Открыт нужный экран'],
+            modal: { badge: 'Процесс · Deep Linking', title: 'Отложенный deep link через OneLink', summary: 'Одна ссылка ведёт в приложение, если оно установлено, или в магазин — и после установки открывает тот же контент.', client: 'Пользователь не теряет контекст кампании.', company: 'Касание и установка попадают в атрибуцию.', bullets: ['Дорожки: канал, пользователь, магазин, приложение с SDK.', 'Развилка: установлено ли приложение.', 'Настраивается через Android/iOS Deep Linking API.'], url: U.dl } },
+          { color: 'amber', tag: 'Поток 3 · Ритейл-медиа', title: 'Данные ритейлера → кампания бренда',
+            steps: ['Данные в Data Management', 'Бренд строит аудиторию', { text: 'Шлюз: clean room', gate: true }, 'Активация в Meta / Google / TikTok / DSP', 'Измерение по SKU'],
+            modal: { badge: 'Процесс · Data Collaboration', title: 'Кампания бренда на данных ритейлера', summary: 'Ритейлер готовит данные, бренд сам собирает аудиторию, сопоставление идёт в clean room, кампания уходит в сети, результат меряется до SKU.', client: 'Бренд получает точную аудиторию и доказанный ROI.', company: 'Платформа зарабатывает на каждой стороне цепочки (анализ).', bullets: ['Дорожки: ритейлер, бренд, AppsFlyer, рекламные сети.', 'Узкое место: правила доступа к данным в clean room.', 'Self-service снижает нагрузку на ритейлера.'], url: U.dc } },
+          { color: 'purple', tag: 'Поток 4 · AI-запрос', title: 'Вопрос в LLM → ответ из данных',
+            steps: ['Вопрос маркетолога в LLM', 'MCP-подключение', { text: 'Шлюз: права доступа', gate: true }, 'Запрос к данным AppsFlyer', 'Ответ или действие агента'],
+            modal: { badge: 'Процесс · Agentic AI', title: 'Запрос к данным через MCP', summary: 'Маркетолог спрашивает в своей LLM, MCP передаёт запрос в AppsFlyer с учётом прав и возвращает ответ; агент может создать ссылку или прислать сводку.', client: 'Ответ за минуты вместо отчёта аналитика.', company: 'Платформа становится частью ежедневной AI-работы клиента.', bullets: ['Дорожки: пользователь, LLM, MCP, AppsFlyer.', 'Нужные учётные данные описаны в FAQ.', 'MCP — бета, вход по заявке.'], url: U.mcp } }
+        ] }
+      ] },
+    { id: 'api', nav: 'API и партнёры', title: 'API, интеграции и партнёры', hint: 'Группы API — из API Reference Overview',
+      blocks: [
+        { type: 'bento', title: 'Технический слой: SDK и группы API', cols: 4, items: [
+          { icon: 'code', color: 'sky', title: 'SDK', tags: ['Android', 'iOS', 'Flutter', 'Unity'], mono: true, text: 'Нативные, кросс-платформенные и игровые SDK.',
+            modal: { badge: 'API · SDK', title: 'AppsFlyer SDK', summary: 'Точка входа всей платформы: собирает установки и события, принимает deep link.', client: 'Одно внедрение для всех продуктов.', company: 'Установленный SDK — основа удержания.', bullets: ['Native: Android, iOS.', 'Plugins: React Native, Flutter, Cordova, Xamarin, Capacitor, NativeScript.', 'Games: Unity, Unreal, Cocos2d; Gaming & CTV SDK — бета.', 'Обёртки Adobe и Segment.'], url: U.dev } },
+          { icon: 'link', color: 'emerald', title: 'OneLink API', tags: ['Deep Linking API', 'OneLink REST'], mono: true, text: 'Создание ссылок и обработка deep link.',
+            modal: { badge: 'API · OneLink', title: 'OneLink и Deep Linking API', summary: 'Программное создание ссылок и обработка переходов в приложении.', client: 'Ссылки массово и из своих систем.', company: 'Ссылки клиента — на платформе.', bullets: ['Android Deep Linking API.', 'iOS Deep Linking API.', 'OneLink API.'], url: U.api } },
+          { icon: 'database', color: 'accent', title: 'Raw data', tags: ['Pull API V2', 'Push API'], mono: true, text: 'Сырые данные в BI и хранилище клиента.',
+            modal: { badge: 'API · Сырые данные', title: 'Raw Data Pull и Push API', summary: 'Выгрузка событий атрибуции по запросу (Pull) или потоком на сервер клиента (Push).', client: 'Свои модели и BI на полных данных.', company: 'Премиум-функция по подписке.', bullets: ['Raw Data Pull API V2.', 'Push API configuration API.', 'Raw Data API — в пробном доступе.'], url: U.api } },
+          { icon: 'arrows-left-right', color: 'sky', title: 'Сбор событий', tags: ['S2S', 'Click', 'Impressions'], mono: true, text: 'Серверные события, клики, показы, PC/CTV.',
+            modal: { badge: 'API · Измерение', title: 'API сбора событий', summary: 'Передача событий с сервера и данных о кликах и показах — для случаев без SDK.', client: 'Измерение серверных покупок и не-мобильных платформ.', company: 'Больше событий — больше конверсий в счёте (анализ).', bullets: ['Server-To-Server events API.', 'Click API, Impressions API.', 'PC/Console/CTV Events API, Preload Measurement API.'], url: U.api } },
+          { icon: 'apple-logo', color: 'indigo', title: 'SKAN', tags: ['CV schema', 'Conversion Studio'], mono: true, text: 'Схемы конверсий iOS для рекламодателей и сетей.',
+            modal: { badge: 'API · SKAN', title: 'SKAN API', summary: 'Управление схемами conversion value и отчётами SKAdNetwork.', client: 'iOS-измерение в рамках правил Apple.', company: 'Сети и рекламодатели работают по общей схеме платформы.', bullets: ['CV schema API для сетей и для рекламодателей.', 'Conversion Studio API.', 'Postbacks by date, Performance report API.'], url: U.api } },
+          { icon: 'coins', color: 'amber', title: 'ROI', tags: ['InCost', 'Net Revenue', 'Ad Revenue'], mono: true, text: 'Затраты и доходы для расчёта ROAS.',
+            modal: { badge: 'API · ROI', title: 'ROI API', summary: 'Загрузка и выгрузка данных о затратах, чистой выручке и рекламном доходе.', client: 'ROAS без ручных таблиц.', company: 'Платформа становится центром финансовой картины маркетинга.', bullets: ['InCost API.', 'Net Revenue API.', 'Ad Revenue Integrations API.'], url: U.api } },
+          { icon: 'chart-bar', color: 'accent', title: 'Analytics', tags: ['Cohort', 'Master', 'Aggregate'], mono: true, text: 'Агрегированные отчёты и когорты.',
+            modal: { badge: 'API · Аналитика', title: 'Analytics API', summary: 'Агрегированные и когортные отчёты для внешних систем.', client: 'Отчёты в своём BI.', company: 'Часть API Analytics Suite (премиум).', bullets: ['Cohort API.', 'Aggregate Pull API V2.', 'Master API V2 и Master Freshness API V2.'], url: U.api } },
+          { icon: 'shield-check', color: 'slate', title: 'Приватность и доступ', tags: ['OpenDSR', 'Users'], mono: true, text: 'Запросы субъектов данных и управление пользователями.',
+            modal: { badge: 'API · Управление', title: 'OpenDSR и управление', summary: 'Обработка запросов субъектов данных (GDPR/CCPA) и управление пользователями кабинета.', client: 'Соответствие требованиям приватности.', company: 'Аргумент для корпоративных закупок.', bullets: ['OpenDSR API.', 'Users management.', 'App list API для рекламных сетей.'], url: U.api } }
+        ] },
+        { type: 'bento', title: 'Партнёрские контуры', cols: 3, items: [
+          { icon: 'megaphone', color: 'sky', title: 'Рекламные сети и медиа', tags: ['постбэки', 'Marketplace'], text: 'Интегрируются, потому что их клиенты меряют через AppsFlyer.',
+            foot: ['Сети: постбэки и лиды', 'AppsFlyer: широта интеграций'],
+            modal: { badge: 'Партнёры · Медиа', title: 'Рекламные сети и медиаплощадки', summary: 'Технологические и медиапартнёры подключаются к платформе и попадают в Partner Marketplace.', client: 'Доступ к брендам платформы и сигналы для оптимизации.', company: 'Сетевой эффект и барьер для конкурентов.', bullets: ['Сертификация партнёров.', 'Partner integration settings API.', 'Число партнёров на обзорных страницах не указано.'], url: U.partners } },
+          { icon: 'briefcase', color: 'amber', title: 'Агентства', tags: ['канал продаж'], text: 'Ведут кампании клиентов на данных AppsFlyer.',
+            foot: ['Агентству: инструменты и экспертиза', 'AppsFlyer: новые клиенты'],
+            modal: { badge: 'Партнёры · Агентства', title: 'Агентства', summary: 'Отдельное решение для агентств, которые управляют маркетингом клиентов.', client: 'Единый инструмент для всех клиентов агентства.', company: 'Канал привлечения и удержания.', bullets: ['Страница Agencies не открывалась.', 'Связь с сертификацией.', 'Условия не раскрыты.'], url: 'https://www.appsflyer.com/solutions/agencies/' } },
+          { icon: 'cloud', color: 'indigo', title: 'AWS', tags: ['облако'], text: 'Отдельное решение для клиентов AWS.',
+            foot: ['Клиенту: покупка через облако (анализ)', 'AppsFlyer: канал дистрибуции'],
+            modal: { badge: 'Партнёры · Облако', title: 'AppsFlyer и AWS', summary: 'На сайте есть отдельная страница решения для AWS; детали не изучались.', client: 'Работа в привычной облачной среде (анализ).', company: 'Канал дистрибуции через облако (анализ).', bullets: ['Страница AWS не открывалась.', 'Формат партнёрства не проверен.', 'Требует проверки перед выводами.'], url: 'https://www.appsflyer.com/solutions/aws/' } },
+          { icon: 'storefront', color: 'amber', title: 'Ритейл-медиасети', tags: ['clean room', 'бренды'], text: 'Монетизируют данные и получают доступ к брендам платформы.',
+            foot: ['Ритейлеру: рекламная выручка', 'AppsFlyer: новый сегмент'],
+            modal: { badge: 'Партнёры · Ритейл', title: 'Ритейл-медиасети', summary: 'Ритейлеры используют Data Collaboration, чтобы продавать рекламу на своих данных брендам вроде McDonald’s, PepsiCo, Samsung.', client: 'Рекламный бизнес на собственных данных.', company: 'Выручка вне мобильной атрибуции.', bullets: ['Интеграции с Meta, Google, TikTok, DSP.', 'Self-service для брендов.', 'Цена по запросу.'], url: U.dc } },
+          { icon: 'puzzle-piece', color: 'sky', title: 'CDP и аналитика', tags: ['Adobe', 'Segment'], text: 'Готовые обёртки SDK для популярных платформ данных.',
+            foot: ['Клиенту: меньше разработки', 'AppsFlyer: быстрее внедрение'],
+            modal: { badge: 'Партнёры · Данные', title: 'Adobe и Segment', summary: 'В Developer Hub есть готовые интеграции SDK для Adobe Mobile Core и Segment.', client: 'AppsFlyer встраивается в существующий стек данных.', company: 'Меньше трения при продаже клиентам с CDP.', bullets: ['Adobe mobile core v1 и v2 для Android и iOS.', 'Segment для Android и iOS.', 'Список — из Developer Hub.'], url: U.dev } },
+          { icon: 'sparkle', color: 'purple', title: 'LLM и AI-платформы', tags: ['MCP'], text: 'Любая LLM получает данные AppsFlyer через MCP.',
+            foot: ['Клиенту: свой AI-стек', 'AppsFlyer: место в AI-процессах'],
+            modal: { badge: 'Партнёры · AI', title: 'LLM и платформы AI-процессов', summary: 'MCP делает AppsFlyer источником данных для внешних LLM и автоматизаций клиента.', client: 'Свободный выбор LLM.', company: 'Платформа остаётся источником правды и в AI-эпоху.', bullets: ['Поддерживаемые LLM описаны в FAQ MCP.', 'Бета-доступ.', 'Можно строить своих агентов.'], url: U.mcp } }
+        ] }
+      ] }
+  ],
+  sources: [
+    { title: 'Компания и цены', links: [
+      { text: 'Главная — Modern Marketing Cloud', url: U.home },
+      { text: 'About us', url: U.about },
+      { text: 'Pricing', url: U.pricing },
+      { text: 'Tech and media partners', url: U.partners } ] },
+    { title: 'Продукты', links: [
+      { text: 'Deep Linking Suite', url: U.dl },
+      { text: 'Fraud Protection', url: U.fraud },
+      { text: 'Data Collaboration Suite', url: U.dc },
+      { text: 'MCP', url: U.mcp },
+      { text: 'AI Agent Hub', url: U.hub } ] },
+    { title: 'Для разработчиков', links: [
+      { text: 'Developer Hub', url: U.dev },
+      { text: 'API Reference Overview', url: U.api } ] }
+  ],
+  sourcesTitle: 'Источники (срез 04.12.2026). Метрики и кейсы — заявления AppsFlyer; страницы отдельных продуктов Measurement, Agencies, AWS не открывались — их карточки описаны по названию и обзорным страницам.'
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>
+
+</body></html>

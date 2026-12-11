@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Polygraf AI: экосистема, интеграции и бизнес-модель</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[var\(--border-color\)\]{border-color:var(--border-color)}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-accent\/20{border-color:rgb(var(--accent)/.2)}.border-accent\/30{border-color:rgb(var(--accent)/.3)}.border-accent\/40{border-color:rgb(var(--accent)/.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-500\/30{border-color:rgba(100,116,139,.3)}.border-slate-500\/40{border-color:rgba(100,116,139,.4)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-accent\/10{background-color:rgb(var(--accent)/.1)}.bg-accent\/15{background-color:rgb(var(--accent)/.15)}.bg-accent\/5{background-color:rgb(var(--accent)/.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/5{background-color:rgba(16,185,129,.05)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-500\/10{background-color:rgba(100,116,139,.1)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-accent{--tw-gradient-from:rgb(var(--accent)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--accent)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f43f5e var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-accent2{--tw-gradient-to:rgb(var(--accent-2)/1) var(--tw-gradient-to-position)}.p-0{padding:0}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.font-display{font-family:Montserrat,Inter,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wider{letter-spacing:.05em}.text-\[var\(--text-main\)\]{color:var(--text-main)}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-accent\/25{--tw-shadow-color:rgb(var(--accent)/0.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-accent ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent ::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-accent::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:bg-accent::selection{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-accent\/40:hover{border-color:rgb(var(--accent)/.4)}.hover\:border-accent\/50:hover{border-color:rgb(var(--accent)/.5)}.hover\:bg-accent\/10:hover{background-color:rgb(var(--accent)/.1)}.hover\:bg-accent\/25:hover{background-color:rgb(var(--accent)/.25)}.hover\:text-\[var\(--text-main\)\]:hover{color:var(--text-main)}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-48{width:12rem}.sm\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:col-span-12{grid-column:span 12/span 12}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-span-9{grid-column:span 9/span 9}.lg\:flex{display:flex}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="icons">@font-face {
+  font-family: "Phosphor";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-arrow-left:before{content:"\e058"}.ph.ph-arrow-right:before{content:"\e06c"}.ph.ph-arrow-up-right:before{content:"\e092"}.ph.ph-arrows-clockwise:before{content:"\e094"}.ph.ph-arrows-out-simple:before{content:"\e0a6"}.ph.ph-bank:before{content:"\e0b4"}.ph.ph-brain:before{content:"\e74e"}.ph.ph-buildings:before{content:"\e102"}.ph.ph-chart-bar:before{content:"\e150"}.ph.ph-chart-line-up:before{content:"\e156"}.ph.ph-chat-circle-text:before{content:"\e16e"}.ph.ph-code:before{content:"\e1bc"}.ph.ph-coins:before{content:"\e78e"}.ph.ph-cpu:before{content:"\e610"}.ph.ph-cube:before{content:"\e1da"}.ph.ph-desktop:before{content:"\e560"}.ph.ph-eraser:before{content:"\e21e"}.ph.ph-file-lock:before{content:"\e95c"}.ph.ph-flask:before{content:"\e79e"}.ph.ph-folder-open:before{content:"\e256"}.ph.ph-globe:before{content:"\e288"}.ph.ph-hand-coins:before{content:"\ea8c"}.ph.ph-handshake:before{content:"\e582"}.ph.ph-hard-drives:before{content:"\e2a0"}.ph.ph-identification-card:before{content:"\e2c8"}.ph.ph-info:before{content:"\e2ce"}.ph.ph-magnifying-glass:before{content:"\e30c"}.ph.ph-magnifying-glass-plus:before{content:"\e310"}.ph.ph-megaphone:before{content:"\e324"}.ph.ph-moon:before{content:"\e330"}.ph.ph-plugs-connected:before{content:"\eb5a"}.ph.ph-prohibit:before{content:"\e3de"}.ph.ph-puzzle-piece:before{content:"\e596"}.ph.ph-robot:before{content:"\e762"}.ph.ph-rocket-launch:before{content:"\e3fe"}.ph.ph-shield-check:before{content:"\e40c"}.ph.ph-stack:before{content:"\e466"}.ph.ph-sun:before{content:"\e472"}.ph.ph-toggle-right:before{content:"\e676"}.ph.ph-user-check:before{content:"\eafa"}.ph.ph-video-camera:before{content:"\e4da"}.ph.ph-warning-circle:before{content:"\e4e2"}.ph.ph-waveform:before{content:"\e802"}.ph.ph-webhooks-logo:before{content:"\ecae"}.ph.ph-x:before{content:"\e4f6"}
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url(data:font/woff;base64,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) format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph-fill {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Fill" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-right:before{content:"\e06c"}.ph-fill.ph-arrow-up-right:before{content:"\e092"}.ph-fill.ph-arrows-clockwise:before{content:"\e094"}.ph-fill.ph-arrows-out-simple:before{content:"\e0a6"}.ph-fill.ph-bank:before{content:"\e0b4"}.ph-fill.ph-brain:before{content:"\e74e"}.ph-fill.ph-buildings:before{content:"\e102"}.ph-fill.ph-chart-bar:before{content:"\e150"}.ph-fill.ph-chart-line-up:before{content:"\e156"}.ph-fill.ph-chat-circle-text:before{content:"\e16e"}.ph-fill.ph-code:before{content:"\e1bc"}.ph-fill.ph-coins:before{content:"\e78e"}.ph-fill.ph-cpu:before{content:"\e610"}.ph-fill.ph-cube:before{content:"\e1da"}.ph-fill.ph-desktop:before{content:"\e560"}.ph-fill.ph-eraser:before{content:"\e21e"}.ph-fill.ph-file-lock:before{content:"\e95c"}.ph-fill.ph-flask:before{content:"\e79e"}.ph-fill.ph-folder-open:before{content:"\e256"}.ph-fill.ph-globe:before{content:"\e288"}.ph-fill.ph-hand-coins:before{content:"\ea8c"}.ph-fill.ph-handshake:before{content:"\e582"}.ph-fill.ph-hard-drives:before{content:"\e2a0"}.ph-fill.ph-identification-card:before{content:"\e2c8"}.ph-fill.ph-info:before{content:"\e2ce"}.ph-fill.ph-magnifying-glass:before{content:"\e30c"}.ph-fill.ph-magnifying-glass-plus:before{content:"\e310"}.ph-fill.ph-megaphone:before{content:"\e324"}.ph-fill.ph-moon:before{content:"\e330"}.ph-fill.ph-plugs-connected:before{content:"\eb5a"}.ph-fill.ph-prohibit:before{content:"\e3de"}.ph-fill.ph-puzzle-piece:before{content:"\e596"}.ph-fill.ph-robot:before{content:"\e762"}.ph-fill.ph-rocket-launch:before{content:"\e3fe"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-stack:before{content:"\e466"}.ph-fill.ph-sun:before{content:"\e472"}.ph-fill.ph-toggle-right:before{content:"\e676"}.ph-fill.ph-user-check:before{content:"\eafa"}.ph-fill.ph-video-camera:before{content:"\e4da"}.ph-fill.ph-warning-circle:before{content:"\e4e2"}.ph-fill.ph-waveform:before{content:"\e802"}.ph-fill.ph-webhooks-logo:before{content:"\ecae"}.ph-fill.ph-x:before{content:"\e4f6"}</style>
+    <style>
+        /* ===== БРЕНД: меняются только эти две переменные (каналы RGB через пробел) ===== */
+        :root { --accent: 194 24 91; --accent-2: 245 158 11; }
+
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
+            --border-color: #E2E8F0; --node-stroke: #CBD5E1;
+        }
+        html.dark {
+            --bg-page: #0B0D13; --bg-surface: #131722; --bg-elevated: #1C2230;
+            --bg-glass: rgba(19, 23, 34, 0.88);
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B;
+            --border-color: rgba(255, 255, 255, 0.08); --node-stroke: #334155;
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color .25s ease, color .25s ease; overflow-x: hidden;
+        }
+        .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-color); transition: all .2s ease; }
+        .surface-elevated { background-color: var(--bg-elevated); border: 1px solid var(--border-color); }
+        .glass-nav { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top, 0px); }
+        .text-secondary { color: var(--text-muted); }
+        .text-tertiary { color: var(--text-soft); }
+
+        .flow-node { cursor: pointer; transition: all .2s ease; }
+        .flow-node:hover { transform: translateY(-2px); }
+        .flow-node.active-node rect { stroke: rgb(var(--accent)) !important; stroke-width: 2.5px; }
+
+        .interactive-card { cursor: pointer; position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease; }
+        .interactive-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); box-shadow: 0 10px 26px -10px rgb(var(--accent) / .22); }
+        .interactive-card:active { transform: translateY(0); }
+        .interactive-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+        .interactive-card .detail-hint { opacity: .65; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+        .interactive-card:hover .detail-hint { opacity: 1; color: rgb(var(--accent)); transform: translateX(2px); }
+
+        dialog#detailModal::backdrop { background: rgba(8, 11, 18, .78); backdrop-filter: blur(6px); }
+        dialog#detailModal[open] { animation: modalPop .2s cubic-bezier(.16,1,.3,1); }
+        @keyframes modalPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent via-rose-500 to-accent2 flex items-center justify-center shadow-md shadow-accent/25 shrink-0">
+                    <span id="brandLogo" class="font-display font-black text-white text-base tracking-tighter"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="brandTitle" class="font-display font-bold text-sm tracking-tight truncate"></span>
+                        <span id="brandDate" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30 shrink-0"></span>
+                    </div>
+                    <p id="brandSubtitle" class="text-[11px] text-secondary hidden sm:block truncate"></p>
+                </div>
+            </a>
+            <nav id="topNav" class="hidden lg:flex items-center gap-1 text-xs font-medium"></nav>
+            <button id="themeToggle" type="button" class="p-2 rounded-xl surface-elevated hover:border-accent/50 transition-all flex items-center gap-1.5 text-xs font-medium shrink-0" title="Переключить тему">
+                <i id="themeIcon" class="ph ph-sun text-base text-amber-400"></i>
+                <span id="themeText" class="hidden sm:inline font-mono text-[11px]">DARK</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20 pb-16"></main>
+
+    <dialog id="detailModal" class="w-full max-w-2xl rounded-2xl surface-card text-[var(--text-main)] p-0 shadow-2xl border border-[var(--border-color)] overflow-hidden">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modalBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-accent/15 text-accent font-semibold border border-accent/30"></span>
+                        <span id="modalCounter" class="text-[11px] font-mono text-tertiary"></span>
+                    </div>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-xl surface-elevated hover:border-accent/50 flex items-center justify-center text-secondary hover:text-[var(--text-main)] transition-colors shrink-0" title="Закрыть (Esc)">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="py-4 space-y-4 max-h-[68vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelSummary" class="text-[10px] font-mono uppercase text-accent font-bold mb-1"></div>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+                </div>
+                <div id="modalSplit" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold mb-1.5">
+                            <i class="ph-fill ph-user-check text-sm"></i> <span id="modalLabelClient"></span>
+                        </div>
+                        <p id="modalClientValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-accent/5 border border-accent/20">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-accent font-bold mb-1.5">
+                            <i class="ph-fill ph-coins text-sm"></i> <span id="modalLabelCompany"></span>
+                        </div>
+                        <p id="modalCompanyValue" class="text-xs text-secondary leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalBulletsBox" class="p-3.5 rounded-xl surface-elevated">
+                    <div id="modalLabelBullets" class="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 font-bold mb-2"></div>
+                    <ul id="modalBullets" class="space-y-1.5 text-xs text-secondary"></ul>
+                </div>
+            </div>
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="prevModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all"><i class="ph ph-arrow-left"></i> Предыдущая</button>
+                    <button id="nextModalBtn" type="button" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-accent/40 text-xs font-medium flex items-center gap-1 transition-all">Следующая <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-accent hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 transition-opacity">
+                    <span>Официальный источник</span> <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+/* =====================================================================
+   ДАННЫЕ СТРАНИЦЫ — единственное, что меняется от визуала к визуалу.
+   Схема: references/data-schema.md. Всё ниже PAGE_END — движок.
+   ===================================================================== */
+/*PAGE_START*/
+const H = 'https://www.polygraf.ai/';
+const PO = 'https://www.polygraf.ai/platform-overview/';
+const API = 'https://www.polygraf.ai/api-agents/';
+const PR = 'https://www.polygraf.ai/partner/';
+const MG = 'https://www.polygraf.ai/meeting-guard/';
+const SL = 'https://www.polygraf.ai/secure-llm-chat/';
+const AB = 'https://www.polygraf.ai/about/';
+const CS = 'https://www.polygraf.ai/news/polygraf-ai-and-carahsoft-partnership/';
+const AZ = 'https://www.polygraf.ai/news/polygraf-ai-signs-mou-with-azerbaijan/';
+
+const PAGE = {
+  title: 'Polygraf AI: экосистема, интеграции и бизнес-модель',
+  logo: 'PG',
+  brand: 'POLYGRAF AI · AiBC PLANE',
+  subtitle: 'AI Security · Governance · Deepfake Defense — визуальный BA-разбор',
+  date: '05.12.2026',
+  heroNote: 'Срез на 05.12.2026 · Цифры сайта — заявления компании · Клик по карточке = детали',
+  h1: 'Polygraf AI: как четыре слоя защиты AI сходятся в одно on-prem ядро',
+  defaultUrl: H,
+  labels: {
+    summary: 'Суть и продуктовая механика',
+    client: 'Что получает клиент / партнёр',
+    company: 'Монетизация и выгода Polygraf',
+    bullets: 'Ключевые особенности, условия и ограничения'
+  },
+  hero: { group: 'model', items: [
+    { icon: 'hard-drives', color: 'accent', kicker: 'Локальное ядро', label: 'On-prem SLM без GPU',
+      modal: { badge: 'Формула 1 · Локальное исполнение',
+        title: 'Малые языковые модели работают внутри контура клиента',
+        summary: 'Детекция и политика исполняются специализированными малыми моделями (SLM) в контейнере у клиента. Сайт заявляет ноль внешних API-вызовов и совместимость с air-gap.',
+        client: 'Данные не покидают инфраструктуру; хватает обычного x86-сервера без закупки GPU.',
+        company: 'Открывает рынки, куда облачные AI-фильтры не допускаются: оборона, госсектор, финансы, медицина.',
+        bullets: ['Развёртывание: on-prem, private cloud, Azure, GCP, AWS, edge (NVIDIA, Intel).', 'Минимальные требования — скромный CPU и RAM, без GPU.', 'Библиотека из 17 специализированных моделей.', 'Все цифры производительности — заявления компании.'],
+        url: PO } },
+    { icon: 'stack', color: 'emerald', kicker: 'Одна политика', label: '4 слоя → 1 дашборд',
+      modal: { badge: 'Формула 2 · Покрытие всех поверхностей',
+        title: 'OS, API, коммуникации и документы под одной политикой',
+        summary: 'Desktop Overlay, Secure LLM, Meeting Guard и Secret Marker перехватывают данные на своих слоях и отчитываются в общий Governance Dashboard.',
+        client: 'Одна консоль и одна модель политик вместо нескольких точечных DLP-инструментов.',
+        company: 'Принцип «Deploy one, deploy all»: первый слой уже несёт рантайм, IdP и дашборд, остальные продаются как расширение.',
+        bullets: ['Политики задаются на уровне организации, отдела, группы и пользователя.', 'Режим fail-open или fail-closed при недоступности сервиса.', 'Компания заявляет, что большинство конкурентов закрывают одну поверхность.'],
+        url: PO } },
+    { icon: 'handshake', color: 'amber', kicker: 'Канальная модель', label: 'SI + OEM + Carahsoft',
+      modal: { badge: 'Формула 3 · Продажи через партнёров',
+        title: 'Четыре партнёрских трека и госагрегатор',
+        summary: 'Интеграторы (MSP/MSSP), реферальные партнёры, технологические OEM-партнёры и стартап-экосистема; для госсектора США — Carahsoft как Master Government Aggregator.',
+        client: 'Партнёр получает white-label, сервисную выручку, OEM-доступ к микросервисам или комиссию.',
+        company: 'Масштабирование без собственной большой sales-команды и доступ к госконтрактам.',
+        bullets: ['Онбординг: заявка → discovery-звонок → enablement-спринт.', 'Carahsoft — с ноября 2026, через контракты SEWP V, TIPS, OMNIA.', 'Маркетплейс партнёров был анонсирован на Q1 2026, на дату среза ссылки нет.'],
+        url: PR } }
+  ] },
+  sections: [
+    { id: 'model', nav: 'Модель', title: 'Модель: архитектура и потоки ценности', hint: 'Клик по узлу схемы открывает разбор',
+      blocks: [
+        { type: 'valueflow',
+          nodes: {
+            L: { kicker: '1. ОРГАНИЗАЦИЯ-КЛИЕНТ', title: 'Сотрудники и SOC', sub: 'AI · звонки · файлы', color: 'emerald',
+              line: 'Сотрудники пользуются AI, безопасность получает контроль и отчёты.',
+              modal: { badge: 'Схема · Клиент', title: 'Организация-клиент: сотрудники, CISO, комплаенс',
+                summary: 'Сотрудники отправляют промпты, участвуют в звонках и делятся файлами; Polygraf перехватывает эти действия. CISO и комплаенс видят события в одной консоли.',
+                client: 'Сотрудники продолжают работать в привычных инструментах; служба безопасности получает видимость shadow AI.',
+                company: 'Лицензия на платформу или использование (токены, страницы, минуты встреч).',
+                bullets: ['Сайт заявляет, что большинство AI-инструментов не нужно перенастраивать.', 'Пользователи импортируются из IdP.', 'Целевые отрасли: финансы, медицина, оборона, страхование, госсектор.'], url: PO } },
+            C: { kicker: '2. ЯДРО POLYGRAF', title: 'AiBC Control Plane', sub: 'SLM · политики · дашборд', color: 'accent',
+              line: 'Локальные модели применяют единую политику ко всем слоям.',
+              modal: { badge: 'Схема · Ядро', title: 'AI Behavioral Control Plane (AiBC)',
+                summary: 'Контейнерное ядро с библиотекой малых моделей, движком политик и Governance Dashboard. Подключается к IdP и получает обновления из защищённого реестра.',
+                client: 'Единая политика, аудит-трейл каждого срабатывания и отчётность по регуляторным рамкам.',
+                company: 'Ядро — главный актив: на нём строятся все продукты и OEM-лицензии.',
+                bullets: ['Задержка применения политики заявлена как менее 100 мс.', 'Ежемесячные обновления моделей и threat intel.', 'Автоматическое или ручное получение обновлений.'], url: PO } },
+            T: { kicker: '3. РЕГУЛЯТОРЫ', title: 'Комплаенс-рамки', sub: 'GDPR · HIPAA · IL2–IL6 · EU AI Act', color: 'sky',
+              line: 'Регуляторные требования — главный драйвер покупки.',
+              modal: { badge: 'Схема · Регуляторы', title: 'Регуляторный контур и сертификации',
+                summary: 'Сайт перечисляет ISO/IEC 27001:2022, SOC 2 Type II, готовность IL2–IL6 и NIST RMF, а также соответствие HIPAA, GDPR, PCI-DSS, EU AI Act, CPRA, FERPA.',
+                client: 'Готовые политики под рамки и аудит-отчёты для проверок.',
+                company: 'Регуляторное давление превращает AI-безопасность из «хорошо бы» в обязательную статью бюджета.',
+                bullets: ['Партнёрская страница пишет SOC 2 Type I и II, главная — Type II.', 'Отчёты доступны через Trust Center (не открывался).', 'Есть страницы по EU AI Act, GDPR, HIPAA, CPRA, Utah AI Policy Act.'], url: H } },
+            B: { kicker: '4. ПАРТНЁРЫ', title: 'SI · OEM · реселлеры', sub: 'MSSP · Carahsoft · рефералы', color: 'amber',
+              line: 'Партнёры продают, внедряют и встраивают ядро.',
+              modal: { badge: 'Схема · Партнёры', title: 'Партнёрский канал',
+                summary: 'Интеграторы разворачивают и сопровождают платформу, OEM-партнёры встраивают микросервисы в свои продукты, реферальные партнёры приводят клиентов.',
+                client: 'Сервисная выручка, white-label и MDR-допродажи.',
+                company: 'Повторяющаяся выручка от лицензий и охват без расширения штата.',
+                bullets: ['Четыре трека партнёрства.', 'Сертификация инженеров «Polygraf Certified Integration Specialist».', 'Одна непроизводственная лицензия на партнёра для демо.'], url: PR } },
+            R: { kicker: '5. СТЕК КЛИЕНТА', title: 'LLM · встречи · SIEM', sub: 'ChatGPT · Zoom · Splunk · K8s', color: 'indigo',
+              line: 'Платформа встраивается в уже существующие системы.',
+              modal: { badge: 'Схема · Стек', title: 'Внешние системы, к которым подключается Polygraf',
+                summary: 'Внешние LLM (через прокси Secure LLM), видеосвязь Zoom/Teams/Meet (бот Meeting Guard), SIEM Splunk и Sentinel, IdP и контейнерные платформы.',
+                client: 'Не нужно менять существующий стек — защита ставится поверх.',
+                company: 'Чем больше точек интеграции, тем выше стоимость замены (switching cost).',
+                bullets: ['REST API, вебхуки, syslog-потоки.', 'AD/LDAP, SAML, OIDC, SCIM.', 'Kubernetes, Docker, AKS, GKE, EKS, ECS, Lambda.'], url: PR } }
+          },
+          edges: {
+            LC: { label: 'Промпты, звонки, файлы', color: 'emerald' },
+            CL: { label: 'Маскировка, алерты', color: 'accent' },
+            CT: { label: 'Аудит-трейл, отчёты', color: 'sky' },
+            TR: { label: 'Требования к данным', color: 'sky' },
+            CB: { label: 'Лицензии · OEM', color: 'amber' },
+            BR: { label: 'Внедрение в стек', color: 'amber' },
+            CR: { label: 'API · вебхуки · SIEM' }
+          } },
+        { type: 'pillars', cols: 4, items: [
+          { icon: 'plugs-connected', color: 'accent', kicker: 'Как связаны продукты', title: 'Общее ядро и одна консоль', tags: ['Единая политика', 'Общий IdP', 'Один дашборд'],
+            modal: { badge: 'Модель · Связность', title: 'Как продукты связаны между собой',
+              summary: 'Все четыре слоя используют общий движок SLM, общий IdP-коннектор и отчитываются в Governance Dashboard. Privacy API — тот же движок для внешних разработчиков.',
+              client: 'Один набор правил и одна точка аудита для всех каналов утечки.',
+              company: 'Каждый следующий слой продаётся дешевле в усилиях, чем первый.',
+              bullets: ['Desktop Overlay — OS-уровень.', 'Secure LLM — API-уровень.', 'Meeting Guard — коммуникации.', 'Secret Marker — документы.'], url: PO } },
+          { icon: 'hand-coins', color: 'amber', kicker: 'Кто за что платит', title: 'Лицензия, токены, минуты', tags: ['Enterprise-лицензия', 'Usage-based API', 'Поминутно'],
+            modal: { badge: 'Модель · Монетизация', title: 'Кто и за что платит',
+              summary: 'Предприятия платят за платформенную лицензию по запросу; разработчики — подписку и объём токенов или страниц; Meeting Guard — минуты анализа. Партнёры получают долю.',
+              client: 'Можно начать бесплатно или с небольшой подписки и расти по объёму.',
+              company: 'Смесь годовых контрактов и usage-выручки.',
+              bullets: ['Privacy-инструменты доступны только в Enterprise-плане.', 'Contextual API дороже Standard.', 'Цены Enterprise не публикуются.'], url: API } },
+          { icon: 'shield-check', color: 'emerald', kicker: 'Сильные стороны', title: 'Локально, легко, объяснимо', tags: ['Без GPU', 'Air-gap', 'Аудит-трейл'],
+            modal: { badge: 'Модель · Преимущества', title: 'Сильные стороны для покупателя и интегратора',
+              summary: 'Локальное исполнение, лёгкие требования к железу, объяснимые срабатывания и широкий список сертификаций.',
+              client: 'Быстрый пилот без закупки оборудования и без выноса данных.',
+              company: 'Короче цикл продаж в регулируемых отраслях.',
+              bullets: ['Каждый алерт с криминалистическим аудит-трейлом.', 'Заявленная задержка менее 100 мс.', 'Признание Gartner (Guardian Agents) и IDC.'], url: PR } },
+          { icon: 'warning-circle', color: 'rose', kicker: 'Аудит BA: пробелы', title: 'Закрытая документация', tags: ['Нет docs-портала', 'Цифры расходятся', 'Устаревшие даты'],
+            modal: { badge: 'Модель · Пробелы', title: 'Аудит BA: что мешает интеграции',
+              summary: 'Публичной документации API нет: кнопка «Get API now» ведёт в приложение регистрации. Ключевые цифры расходятся между страницами.',
+              client: 'Разработчик не может оценить интеграцию до звонка с продажами.',
+              company: 'Риск потерять самостоятельных разработчиков и доверие на security-ревью.',
+              bullets: ['Число типов PII: 27, 35+ и 45+ на разных страницах.', 'Точность: до 90,2%, 98% и до 98,7%.', 'Время развёртывания: менее часа и около двух часов.', 'Маркетплейс «Coming Q1 2026» на дату среза не запущен.'], url: API } }
+        ] }
+      ] },
+    { id: 'products', nav: 'Продукты', title: 'Продуктовая матрица', hint: 'Фильтр по типу · клик открывает разбор',
+      blocks: [
+        { type: 'matrix', cols: 4,
+          filters: [
+            { key: 'platform', label: 'Платформа', color: 'accent' },
+            { key: 'api', label: 'API для разработчиков', short: 'API', color: 'sky' },
+            { key: 'detect', label: 'Детекция AI и дипфейков', short: 'Детекция', color: 'purple' },
+            { key: 'privacy', label: 'Privacy-инструменты', short: 'Privacy', color: 'emerald' }
+          ],
+          items: [
+            { cat: 'platform', icon: 'chart-bar', title: 'Governance Dashboard', tagline: 'Одна консоль для всех AI-событий', tags: ['Алерты', 'Отчёты', 'Политики'],
+              modal: { badge: 'Платформа · Консоль', title: 'Governance Dashboard', summary: 'Центральная консоль, куда отчитываются все слои: алерты в реальном времени, комплаенс-отчёты, управление политиками.', client: 'Видимость использования AI по всей организации.', company: 'Точка удержания: дашборд связывает все купленные слои.', bullets: ['Политики по отделам и пользователям.', 'Свои сущности, пороги и действия на политику.', 'Готовые рамки: HIPAA, GDPR, PCI-DSS, SOC 2, ISO 27001, NIST AI RMF.'], url: PO } },
+            { cat: 'platform', icon: 'desktop', title: 'Desktop Overlay', tagline: 'Перехват ввода на уровне ОС', tags: ['OS-слой', 'Shadow AI'],
+              modal: { badge: 'Платформа · OS', title: 'Desktop Overlay', summary: 'Перехватывает текстовый ввод до того, как он покинет рабочую станцию, во всех приложениях.', client: 'Контроль неутверждённых AI-инструментов без блокировки сотрудников.', company: 'Закрывает проблему shadow AI — частый первый триггер покупки.', bullets: ['Работает поверх любых приложений.', 'Сайт: на большинстве поверхностей агент не нужен; для OS-слоя детали не раскрыты.', 'Данные о буфере обмена тоже проходят через контроль.'], url: PO } },
+            { cat: 'platform', icon: 'robot', title: 'Secure LLM', tagline: 'PII-файрвол для каждого вызова LLM', tags: ['Маскировка', 'Восстановление', 'Прокси'],
+              modal: { badge: 'Платформа · API-слой', title: 'Secure LLM — защищённое общение с любой моделью', summary: 'Маскирует PII, PHI, PCI и конфиденциальные данные в промптах и восстанавливает их в ответе модели. Работает как прозрачный прокси.', client: 'Можно пользоваться ChatGPT, Claude и другими моделями без раскрытия данных.', company: 'Входит в Enterprise-план; основа для OEM-интеграций.', bullets: ['8 контролей на вход: prompt injection, невидимый текст, запрет кода и др.', '8 контролей на выход: токсичность, bias, copyright, JSON-валидатор и др.', 'Заявлено: данные не хранятся и не переиспользуются.'], url: SL } },
+            { cat: 'platform', icon: 'video-camera', title: 'Meeting Guard', tagline: 'Дипфейки и утечки во встречах', tags: ['Zoom', 'Teams', 'Meet'],
+              modal: { badge: 'Платформа · Коммуникации', title: 'Meeting Guard', summary: 'Бот подключается к Zoom, Teams или Google Meet и по каждому спикеру в реальном времени ищет дипфейк-голос, AI-сгенерированную речь и PII.', client: 'Защита найма, переговоров и финансовых звонков от подмены собеседника.', company: 'Отдельная воронка: бесплатный тариф → поминутная оплата → Enterprise.', bullets: ['Бот виден участникам и объявляет о себе при входе.', 'Поддерживает Zoom E2EE как авторизованный участник.', 'Ретроспективный анализ архивных записей.', 'Облако — за минуты, on-prem — за недели.'], url: MG } },
+            { cat: 'platform', icon: 'file-lock', title: 'Secret Marker', tagline: 'Сканирование файлов перед отправкой', tags: ['Документы', 'Редакция'],
+              modal: { badge: 'Платформа · Документы', title: 'Secret Marker', summary: 'Документный слой платформы: сканирует файлы и редактирует скрытые персональные данные до того, как ими поделятся.', client: 'Меньше риск случайной отправки файла с PII.', company: 'Доводит покрытие до всех четырёх слоёв.', bullets: ['Описан только на странице Platform Overview.', 'Связан с File System Scan и Document Redactor.', 'Детали форматов на сайте не раскрыты.'], url: PO } },
+            { cat: 'platform', icon: 'cpu', title: 'SLM Library', tagline: '17 специализированных моделей on-prem', tags: ['Без облака', 'Без GPU'],
+              modal: { badge: 'Платформа · Движок', title: 'Библиотека малых языковых моделей', summary: 'Набор специализированных моделей, которые работают локально и обеспечивают детекцию для всех продуктов.', client: 'Точность без выноса данных в облако.', company: 'Собственная технология — основа дифференциации и патентов.', bullets: ['Компания имеет патент USPTO на определение источника контента.', 'Обновления моделей ежемесячно.', 'Работают на x86.'], url: PO } },
+            { cat: 'api', icon: 'code', title: 'Standard Privacy API', tagline: 'Детекция и редакция 35+ типов PII', tags: ['Текст', 'Документы', 'REST'],
+              modal: { badge: 'API · Standard', title: 'Standard Privacy API (Text / Document)', summary: 'REST API для обнаружения и маскировки базовых персональных данных в тексте и документах.', client: 'Встроить приватность в своё приложение без собственной ML-команды.', company: 'Подписка на пользователя плюс оплата за объём токенов или страниц.', bullets: ['Самостоятельная регистрация в app.polygraf.ai.', 'Заявлены SDK для разработчиков; языки не указаны.', 'Публичной документации эндпоинтов нет.'], url: API } },
+            { cat: 'api', icon: 'brain', title: 'Contextual Privacy API', tagline: 'Контекстная детекция и свои правила', tags: ['Биометрия', 'Финансы', 'Гео'],
+              modal: { badge: 'API · Contextual', title: 'Contextual Privacy API', summary: 'Расширенный API: понимает контекст (отличает пациента от общего упоминания имени), покрывает биометрию, финансы и геоданные, поддерживает свои правила редакции.', client: 'Выше точность и гибкие правила для чувствительных отраслей.', company: 'Более высокая ставка за объём, чем у Standard.', bullets: ['Настраиваемая строгость по типу данных.', 'Расширенный анализ документов.', 'Подходит для медицины и финансов.'], url: API } },
+            { cat: 'detect', icon: 'magnifying-glass', title: 'AI Detector', tagline: 'Определяет AI-текст и модель-источник', tags: ['Confidence score'],
+              modal: { badge: 'Детекция · Текст', title: 'AI Detector', summary: 'Определяет, был ли текст создан AI, и какой моделью, с оценкой уверенности.', client: 'Проверка подлинности контента, заявок, документов.', company: 'Отдельный продукт и движок для Meeting Guard.', bullets: ['Родственные инструменты: AI Highlighter, Humanized Text Detector.', 'Также Copyright и Plagiarism Detector.', 'Компания — участник C2PA.'], url: 'https://www.polygraf.ai/ai-detector/' } },
+            { cat: 'detect', icon: 'waveform', title: 'Vexon Voice Detector', tagline: 'Синтетический голос и AI-аудио', tags: ['Дипфейк-голос'],
+              modal: { badge: 'Детекция · Аудио', title: 'Vexon Voice Detector', summary: 'Обнаруживает синтетические голоса и AI-сгенерированное аудио.', client: 'Защита от голосового мошенничества (vishing).', company: 'Голосовой движок переиспользуется в Meeting Guard.', bullets: ['Есть white paper о смишинге и вишинге с дипфейками.', 'Работает как отдельный инструмент анализа.', 'Точность на странице не указана.'], url: 'https://www.polygraf.ai/vexon-voice-detector/' } },
+            { cat: 'privacy', icon: 'folder-open', title: 'File System Scan', tagline: 'Поиск PII в файловых хранилищах', tags: ['Риск-оценка', 'Отчёты'],
+              modal: { badge: 'Privacy · Сканирование', title: 'File System Scan', summary: 'Сканирует файловую систему на PII и оценивает риск каждого файла или папки.', client: 'Карта чувствительных данных для аудита.', company: 'Только в Enterprise-плане — довод для апгрейда.', bullets: ['Детальные отчёты по риску.', 'Подходит для подготовки к проверкам GDPR и HIPAA.', 'Описание на сайте совпадает с Document Redactor.'], url: 'https://www.polygraf.ai/file-system-scan/' } },
+            { cat: 'privacy', icon: 'eraser', title: 'Document Redactor и Anonymizer', tagline: 'Редакция документов и анонимизация датасетов', tags: ['Редакция', 'Датасеты'],
+              modal: { badge: 'Privacy · Редакция', title: 'Document Redactor и Data Based Anonymizer', summary: 'Редакция чувствительных данных в документах и анонимизация наборов данных с сохранением полезности.', client: 'Безопасная передача данных партнёрам и в аналитику.', company: 'Расширяет Enterprise-пакет.', bullets: ['Только в Enterprise-плане.', 'Анонимизация сохраняет структуру данных.', 'На странице Document Redactor повторяет текст File System Scan — похоже на ошибку сайта.'], url: 'https://www.polygraf.ai/document-redactor/' } }
+          ] }
+      ] },
+    { id: 'monetization', nav: 'Монетизация', title: 'Монетизация и партнёрские правила', hint: 'Лестница — от бесплатного входа до OEM',
+      blocks: [
+        { type: 'split', left: { span: 7, blocks: [
+          { type: 'ladder', title: 'Как Polygraf растит выручку с клиента', axis: 'Рост чека ↑', steps: [
+            { title: '1. Вход = 0', sub: 'Meeting Guard Free', color: 'emerald', level: 10, text: 'Бесплатный тариф для небольшой команды с ограничением минут.',
+              modal: { badge: 'Лестница · Вход', title: 'Бесплатный Meeting Guard', summary: 'Бесплатно навсегда, без карты: небольшая команда, ограниченный объём минут, базовая детекция, автоподключение из календаря.', client: 'Попробовать на реальных звонках без закупки.', company: 'Дешёвый лид в воронку Business и Enterprise.', bullets: ['Google Meet, Teams, Zoom.', 'Базовые движки детекции.', 'Лимит минут в месяц.'], url: MG } },
+            { title: '2. Подписка API', sub: 'Базовая плата за пользователя', color: 'sky', level: 22, text: 'Небольшая ежемесячная подписка открывает API.',
+              modal: { badge: 'Лестница · Подписка', title: 'Базовая подписка Privacy API', summary: 'Фиксированная плата за пользователя в месяц, после которой действует ставка за объём.', client: 'Низкий порог входа для разработчиков.', company: 'Предсказуемая минимальная выручка с аккаунта.', bullets: ['Покупка через app.polygraf.ai.', 'Сайт пишет «Start free», но условия бесплатного старта не описаны.', 'Ставки опубликованы на странице APIs.'], url: API } },
+            { title: '3. Объём Standard', sub: 'Токены и страницы', color: 'sky', level: 36, text: 'Оплата за миллион токенов или сотню страниц.',
+              modal: { badge: 'Лестница · Usage', title: 'Standard API: плата за объём', summary: 'Текстовые запросы тарифицируются за токены, документы — за страницы.', client: 'Платишь только за использованное.', company: 'Выручка растёт вместе с нагрузкой клиента.', bullets: ['Text Query API и Document Query API.', 'Одинаковая ставка для текста и документов.', 'Подходит для базовой PII-редакции.'], url: API } },
+            { title: '4. Объём Contextual', sub: 'Повышенная ставка', color: 'indigo', level: 50, text: 'Контекстная детекция стоит дороже Standard.',
+              modal: { badge: 'Лестница · Премиум-API', title: 'Contextual API: повышенная ставка', summary: 'Та же модель оплаты за объём, но по более высокой ставке за контекстную точность и свои правила.', client: 'Меньше ложных срабатываний.', company: 'Апсейл внутри API без нового договора.', bullets: ['Биометрия, финансы, геоданные.', 'Настраиваемые правила.', 'Документный анализ.'], url: API } },
+            { title: '5. Business', sub: 'Поминутно, места включены', color: 'amber', level: 62, text: 'Meeting Guard Business тарифицируется по минутам анализа.',
+              modal: { badge: 'Лестница · Business', title: 'Meeting Guard Business', summary: 'Оплата по фактическим минутам анализа; число мест не ограничено, добавлена продвинутая детекция и редакция записей.', client: 'Нет платы за места — удобно для больших команд.', company: 'Выручка привязана к объёму звонков.', bullets: ['Неограниченные политики, инциденты, отчёты.', 'Редакция PII в сохранённых записях.', 'Отмечен как самый популярный тариф.'], url: MG } },
+            { title: '6. Enterprise', sub: 'Платформа по договору', color: 'accent', level: 82, highlight: true, text: 'Годовой контракт: все слои, SSO/SCIM, SIEM, on-prem.',
+              modal: { badge: 'Лестница · Enterprise', title: 'Enterprise-платформа', summary: 'Годовая цена по объёму; включает SSO, SCIM, экспорт аудита, SIEM-стриминг, API, свои ключи шифрования, закрепление региона, privacy-инструменты.', client: 'Полный контроль и соответствие требованиям регуляторов.', company: 'Основная выручка и самый длинный контракт.', bullets: ['Цена только по запросу.', 'Именной контакт и онбординг.', 'DPA, security review, отчёты пентестов.'], url: MG } },
+            { title: '7. OEM и white-label', sub: 'Партнёр встраивает ядро', color: 'purple', level: 95, highlight: true, text: 'Revenue share или usage-модель с вендорами и MSSP.',
+              modal: { badge: 'Лестница · OEM', title: 'OEM-лицензия и white-label', summary: 'Технологические партнёры вызывают микросервисы Polygraf в своём интерфейсе; интеграторы разворачивают модели под своим SOC-брендом.', client: 'Партнёр получает готовую AI-безопасность в своём продукте.', company: 'Многолетняя повторяющаяся выручка через чужие продажи.', bullets: ['Revenue share или usage-based договор.', 'Допродажа MDR через интеграторов.', 'Проценты не публикуются.'], url: PR } }
+          ] } ] },
+          right: { span: 5, blocks: [
+            { type: 'rules', title: 'Партнёрские правила', style: 'tinted', items: [
+              { color: 'amber', kicker: 'Certified Referral', cta: 'Комиссия', title: 'Многолетняя комиссия', text: 'Процент от чистой выручки по каждому приведённому клиенту, выплаты ежемесячно.',
+                modal: { badge: 'Правило · Рефералы', title: 'Комиссия реферального партнёра', summary: 'Партнёр получает процент от чистой выручки за софт по каждому конвертированному клиенту в течение нескольких лет (36 месяцев на дату среза).', client: 'Пассивный доход за рекомендацию.', company: 'Лиды без затрат на продажи до факта оплаты.', bullets: ['Выплата ежемесячно, через 30 дней после оплаты счёта клиентом.', 'При годовой предоплате — всё равно помесячно.', 'Процент не публикуется.'], url: PR } },
+              { color: 'purple', kicker: 'Technology / OEM', cta: 'Доля', title: 'Revenue share за встраивание', text: 'Вендоры фрода и privacy-платформ встраивают микросервисы Polygraf.',
+                modal: { badge: 'Правило · OEM', title: 'OEM-модель', summary: 'Партнёр вызывает микросервисы Polygraf в своём UI и делится выручкой или платит по использованию.', client: 'Быстрый выход на рынок AI-безопасности под своим брендом.', company: 'Дистрибуция внутри чужих продуктов.', bullets: ['Интеграторы рассчитываются с Polygraf напрямую.', 'Листинг на маркетплейсе обещан, но не запущен.', 'Условия — по договору.'], url: PR } }
+            ] },
+            { type: 'rules', title: 'Операционные правила платформы', items: [
+              { icon: 'toggle-right', color: 'sky', title: 'Fail-open / fail-closed', text: 'Клиент выбирает, блокировать ли AI при сбое сервиса.',
+                modal: { badge: 'Правило · Отказоустойчивость', title: 'Режим при недоступности', summary: 'Платформа настраивается на пропуск трафика или блокировку, если сервис недоступен.', client: 'Баланс между безопасностью и непрерывностью работы.', company: 'Снимает главное возражение против инлайн-контроля.', bullets: ['Выбирается в настройках.', 'Описано в FAQ Platform Overview.', 'Детали логирования в режиме fail-open не раскрыты.'], url: PO } },
+              { icon: 'arrows-clockwise', color: 'sky', title: 'Ежемесячные обновления', text: 'Модели и threat intel через защищённый реестр контейнеров.',
+                modal: { badge: 'Правило · Обновления', title: 'Обновления моделей', summary: 'Новые модели и данные об угрозах поставляются раз в месяц через защищённый реестр; партнёр выбирает авто- или ручное получение.', client: 'Контроль над изменениями в продакшене.', company: 'Регулярная ценность оправдывает продление лицензии.', bullets: ['Подходит для изолированных сред.', 'Ручной режим — для строгих change-процессов.', 'Описано в FAQ партнёров.'], url: PR } },
+              { icon: 'flask', color: 'emerald', title: 'Sandbox для партнёров', text: 'Одна непроизводственная лицензия или API-доступ для демо и POC.',
+                modal: { badge: 'Правило · Песочница', title: 'Лицензия для демо и POC', summary: 'Каждый активный партнёр получает одну непроизводственную лицензию или API-доступ для обучения и демонстраций.', client: 'Можно показать клиенту продукт без затрат.', company: 'Ускоряет пилоты через партнёров.', bullets: ['Только для внутреннего использования.', 'Выдаётся после одобрения партнёрства.', 'Объём песочницы не указан.'], url: PR } },
+              { icon: 'prohibit', color: 'emerald', title: 'No-Training policy', text: 'Данные встреч не используются для обучения моделей.',
+                modal: { badge: 'Правило · Данные', title: 'Политика «без обучения»', summary: 'Meeting Guard не использует данные клиентов для обучения моделей; хранение настраивается, есть автоудаление и on-prem хранилище.', client: 'Уверенность, что переговоры не станут обучающими данными.', company: 'Требование регулируемых клиентов закрыто политикой.', bullets: ['Шифрование данных в покое.', 'Свои окна хранения.', 'Enterprise: нулевое хранение и свои ключи.'], url: MG } }
+            ] }
+          ] } }
+      ] },
+    { id: 'flows', nav: 'Входы и потоки', title: 'Точки входа и процессные потоки', hint: 'Акций на сайте нет — показаны способы начать',
+      blocks: [
+        { type: 'campaigns', cols: 4, items: [
+          { color: 'emerald', kicker: 'Бесплатно · Навсегда', title: 'Meeting Guard Free', text: 'Без карты, на реальных звонках.',
+            modal: { badge: 'Вход · Free', title: 'Бесплатный старт Meeting Guard', summary: 'Постоянный бесплатный тариф — главный самостоятельный вход в продукты Polygraf.', client: 'Нулевой риск для оценки.', company: 'Самая дешёвая точка привлечения.', bullets: ['Регистрация без карты.', 'Ограничение по команде и минутам.', 'Это постоянный тариф, а не акция.'], url: MG } },
+          { color: 'sky', kicker: 'Self-serve · API', title: 'Start free, upgrade anytime', text: 'Регистрация в app.polygraf.ai и оплата за объём.',
+            modal: { badge: 'Вход · API', title: 'Самостоятельный старт API', summary: 'Разработчик регистрируется в приложении и платит подписку плюс объём.', client: 'Быстрый доступ без звонка с продажами.', company: 'Низкая стоимость привлечения разработчиков.', bullets: ['Документация до регистрации недоступна.', 'Условия бесплатного объёма не описаны.', 'Кнопки Buy Now ведут в то же приложение.'], url: API } },
+          { color: 'amber', kicker: 'Демо · 30 минут', title: 'Enterprise-демо', text: 'Основной вход в платформу — через форму и звонок.',
+            modal: { badge: 'Вход · Демо', title: '30-минутное демо платформы', summary: 'Форма на Platform Overview обещает за 30 минут ответы по GDPR, HIPAA и вопросам совета директоров.', client: 'Персональная оценка рисков.', company: 'Квалификация сделки на входе.', bullets: ['Форма: имя, почта, компания, должность, размер.', 'Есть калькулятор AI-рисков на отдельном поддомене (не открывался).', 'Цены не публикуются.'], url: PO } },
+          { color: 'purple', kicker: 'Партнёрам · 2 минуты', title: 'Partner Program', text: 'Заявка, звонок, сертификация и запуск.',
+            modal: { badge: 'Вход · Партнёры', title: 'Вход в партнёрскую программу', summary: 'Короткая форма с выбором трека, звонок с канальной командой и enablement-спринт.', client: 'Новая линейка продуктов для портфеля партнёра.', company: 'Расширение охвата.', bullets: ['Discovery-звонок в течение 48 часов.', 'Запуск заявлен за несколько дней.', 'Стартап-трек — со стартап-ценами.'], url: PR } }
+        ] },
+        { type: 'flows', cols: 3, items: [
+          { color: 'accent', tag: 'Поток 1 · API-слой', title: 'Промпт через Secure LLM',
+            steps: ['Сотрудник пишет промпт', 'Прокси перехватывает', 'SLM ищет PII', { text: 'Шлюз: политика отдела?', gate: true }, 'Маскировка и отправка в LLM', 'Восстановление в ответе', 'Событие в дашборд'],
+            modal: { badge: 'Поток · Secure LLM', title: 'Путь промпта через Secure LLM', summary: 'Промпт проходит входные контроли, маскируется, уходит во внешнюю модель, ответ проверяется выходными контролями и демаскируется.', client: 'Сотрудник видит нормальный ответ, модель — только маски.', company: 'Каждое событие фиксируется — ценность для аудита.', bullets: ['Шлюз: политика отдела решает — маскировать, блокировать или пропустить.', 'Выходные контроли: токсичность, bias, copyright.', 'Порядок шагов — анализ по описанию на сайте.'], url: H } },
+          { color: 'amber', tag: 'Поток 2 · Коммуникации', title: 'Звонок с Meeting Guard',
+            steps: ['Автоподключение из календаря', 'Бот объявляет о себе', 'Три движка анализа', { text: 'Шлюз: риск выше порога?', gate: true }, 'Алерт и вебхук в SIEM', 'Отчёт и транскрипт'],
+            modal: { badge: 'Поток · Meeting Guard', title: 'Защищённая встреча', summary: 'Бот входит в звонок, анализирует каждого спикера тремя движками и при превышении порогов шлёт алерты в реальном времени и в стек безопасности.', client: 'Подмена собеседника замечается во время звонка.', company: 'Поминутная тарификация.', bullets: ['Движки: дипфейк-голос, AI-контент, PII.', 'Свои правила алертов с уровнями важности.', 'Вебхуки и кастомные интеграции.'], url: MG } },
+          { color: 'purple', tag: 'Поток 3 · Партнёр', title: 'Запуск интегратора',
+            steps: ['Заявка и выбор трека', 'Discovery-звонок', { text: 'Шлюз: одобрение', gate: true }, 'Enablement-спринт', 'Сертификация инженеров', 'Sandbox и первый клиент'],
+            modal: { badge: 'Поток · Партнёр', title: 'Онбординг интегратора', summary: 'От заявки до первого клиента: звонок, одобрение, установка и сертификация.', client: 'Партнёр быстро получает продаваемое решение.', company: 'Сертифицированные инженеры снижают нагрузку на поддержку.', bullets: ['Certified Partner — двухчасовой воркшоп.', 'SI — от нескольких дней до недель.', 'Сертификат Certified Integration Specialist.'], url: PR } }
+        ] }
+      ] },
+    { id: 'integrations', nav: 'Интеграции', title: 'API, интеграции и партнёры', hint: 'Технический слой, затем партнёрские контуры',
+      blocks: [
+        { type: 'bento', title: 'Технические точки интеграции', cols: 4, items: [
+          { icon: 'code', color: 'sky', title: 'REST Privacy API', mono: true, tags: ['REST', 'SDK', 'text/docs'],
+            modal: { badge: 'Интеграция · API', title: 'REST API приватности', summary: 'Детекция и редакция через REST; заявлены SDK.', client: 'Встраивание в свои приложения.', company: 'Usage-выручка.', bullets: ['Аутентификация не описана публично.', 'Rate limits не опубликованы.', 'Доступ через app.polygraf.ai.'], url: API } },
+          { icon: 'webhooks-logo', color: 'sky', title: 'Вебхуки', mono: true, tags: ['alerts', 'metadata'],
+            modal: { badge: 'Интеграция · Webhooks', title: 'Webhook API Meeting Guard', summary: 'Алерты и метаданные встреч отправляются вебхуками в стек безопасности.', client: 'Алерты в существующих процессах SOC.', company: 'Глубже интеграция — выше удержание.', bullets: ['Формат payload не опубликован.', 'Для крупных клиентов — кастомные интеграции.', 'SIEM-стриминг на Enterprise.'], url: MG } },
+          { icon: 'chart-line-up', color: 'sky', title: 'SIEM / SOC', mono: true, tags: ['Splunk', 'Sentinel', 'syslog'],
+            modal: { badge: 'Интеграция · SIEM', title: 'Splunk, Microsoft Sentinel, syslog', summary: 'Детекции встраиваются в дашборды SOC через приложения Splunk/Sentinel и syslog.', client: 'Не нужна новая консоль для аналитиков.', company: 'Продажа MSSP, которые живут в SIEM.', bullets: ['Упомянуто в FAQ партнёров.', 'Конкретные приложения в маркетплейсах SIEM не проверялись.', 'Плюс REST API.'], url: PR } },
+          { icon: 'identification-card', color: 'sky', title: 'Identity', mono: true, tags: ['AD/LDAP', 'SAML', 'OIDC', 'SCIM'],
+            modal: { badge: 'Интеграция · IdP', title: 'Подключение к провайдерам идентификации', summary: 'Импорт пользователей и групп для политик по отделам.', client: 'Политики сразу ложатся на оргструктуру.', company: 'Быстрое развёртывание.', bullets: ['AD/LDAP, SAML, OIDC.', 'SSO и SCIM в Meeting Guard Enterprise.', 'RBAC в Meeting Guard.'], url: PO } },
+          { icon: 'cube', color: 'sky', title: 'Контейнеры', mono: true, tags: ['K8s', 'Docker', 'EKS', 'AKS', 'GKE'],
+            modal: { badge: 'Интеграция · Runtime', title: 'Развёртывание как контейнер', summary: 'Платформа поставляется контейнером для любых сред, включая air-gap и edge.', client: 'Свой выбор инфраструктуры.', company: 'Одна сборка на все среды.', bullets: ['ECS, Lambda, Container Apps, Cloud Run.', 'VMware, OpenStack.', 'Edge: NVIDIA, Intel.'], url: H } },
+          { icon: 'video-camera', color: 'sky', title: 'Видеосвязь', mono: true, tags: ['Zoom', 'Teams', 'Meet', 'E2EE'],
+            modal: { badge: 'Интеграция · Встречи', title: 'Zoom, Teams, Google Meet', summary: 'Бот Meeting Guard подключается к звонкам без установки ПО.', client: 'Работает там, где проходят встречи.', company: 'Охват любых платформ видеосвязи.', bullets: ['Автоподключение из календаря.', 'Zoom E2EE — как авторизованный участник.', 'Загрузка архивных записей.'], url: MG } },
+          { icon: 'robot', color: 'sky', title: 'Внешние LLM', mono: true, tags: ['ChatGPT', 'Claude', 'proxy'],
+            modal: { badge: 'Интеграция · LLM', title: 'Прокси перед внешними моделями', summary: 'Secure LLM стоит между пользователем и любой моделью и маскирует данные.', client: 'Свобода выбора модели.', company: 'Не зависит от конкретного вендора LLM.', bullets: ['Прозрачный прокси.', 'Входные и выходные контроли.', 'Список поддерживаемых провайдеров не опубликован.'], url: SL } },
+          { icon: 'chat-circle-text', color: 'sky', title: 'Slack и email', mono: true, tags: ['Slack', 'Email'],
+            modal: { badge: 'Интеграция · Каналы', title: 'Политики для Slack и почты', summary: 'Главная страница перечисляет Slack и email среди защищаемых каналов.', client: 'Единые правила для чатов и почты.', company: 'Расширение покрытия за пределы AI-инструментов.', bullets: ['Способ подключения не описан.', 'Неясно: агент, приложение или шлюз.', 'Пробел для документации.'], url: H } }
+        ] },
+        { type: 'bento', title: 'Партнёрские контуры', cols: 3, items: [
+          { icon: 'buildings', color: 'amber', title: 'System Integrators', tags: ['MSP', 'MSSP', 'white-label'], text: 'Разворачивают и сопровождают Polygraf, в том числе под своим брендом.',
+            foot: ['Партнёру: сервисная выручка, MDR', 'Polygraf: лицензии и охват'],
+            modal: { badge: 'Партнёры · SI', title: 'Интеграторы (MSP/MSSP)', summary: 'Встраивают Secure LLM, Anti-Fraud и Intelligence в свои управляемые услуги.', client: 'Новые услуги и white-label.', company: 'Масштаб внедрений.', bullets: ['Выручка — сервисные платежи.', 'Расчёты с Polygraf напрямую.', 'Enablement от дней до недель.'], url: PR } },
+          { icon: 'puzzle-piece', color: 'purple', title: 'Technology / OEM', tags: ['Fraud', 'Privacy', 'Audit'], text: 'Вендоры встраивают микросервисы Polygraf в свои продукты.',
+            foot: ['Партнёру: AI-функции под своим брендом', 'Polygraf: revenue share'],
+            modal: { badge: 'Партнёры · OEM', title: 'Технологические партнёры', summary: 'Privacy-платформы, вендоры фрод-детекции и аудиторы.', client: 'Готовая технология.', company: 'Дистрибуция внутри чужих продуктов.', bullets: ['OEM-лицензия.', 'Revenue share или usage.', 'Обещанный маркетплейс.'], url: PR } },
+          { icon: 'megaphone', color: 'emerald', title: 'Certified Referral', tags: ['Консалтинг', 'Обзоры', 'Аффилиаты'], text: 'Приводят клиентов и получают комиссию.',
+            foot: ['Партнёру: многолетняя комиссия', 'Polygraf: лиды'],
+            modal: { badge: 'Партнёры · Рефералы', title: 'Сертифицированные реферальные партнёры', summary: 'Консультанты, лидеры кибербезопасности, сайты обзоров и аффилиаты.', client: 'Комиссия с выручки.', company: 'Лиды без затрат до оплаты.', bullets: ['Сертификация после двухчасового воркшопа.', 'Ежемесячные выплаты.', 'Процент не опубликован.'], url: PR } },
+          { icon: 'bank', color: 'sky', title: 'Carahsoft', tags: ['Госсектор США', 'SEWP V', 'TIPS', 'OMNIA'], text: 'Master Government Aggregator с ноября 2026.',
+            foot: ['Госзаказчику: закупка по контрактам', 'Polygraf: доступ к госрынку'],
+            modal: { badge: 'Партнёры · Госсектор', title: 'Carahsoft — госагрегатор', summary: 'Carahsoft продаёт решения Polygraf госсектору США через своих реселлеров и контрактные механизмы.', client: 'Упрощённая закупка для агентств.', company: 'Выход на федеральный и местный уровни.', bullets: ['Объявлено 2 ноября 2026.', 'NASA SEWP V, TIPS, OMNIA Partners.', 'Единственный партнёр, названный на странице Partners.'], url: CS } },
+          { icon: 'globe', color: 'indigo', title: 'IDDA, Азербайджан', tags: ['MOU', 'Центр AI', 'Баку'], text: 'Региональный центр компетенций AI через дочернюю Polygraf Labs.',
+            foot: ['Региону: таланты и AI-безопасность', 'Polygraf: база для экспансии'],
+            modal: { badge: 'Партнёры · Регион', title: 'MOU с Агентством инноваций и цифрового развития', summary: 'Меморандум о создании регионального центра компетенций AI в Баку, подготовке инженеров и коммерциализации AI-безопасности.', client: 'Локальные компетенции и доступ к технологии.', company: 'Плацдарм для Центральной Азии и Ближнего Востока.', bullets: ['Объявлено в июле 2026.', 'Исполнитель — дочерняя Polygraf Labs.', 'MOU — намерение, а не контракт.'], url: AZ } },
+          { icon: 'rocket-launch', color: 'rose', title: 'Альянсы и стартапы', tags: ['NVIDIA Inception', 'Intel Alliance', 'Стартап-трек'], text: 'Технологические альянсы и трек для акселераторов и фондов.',
+            foot: ['Партнёру: стартап-цены', 'Polygraf: ранние клиенты'],
+            modal: { badge: 'Партнёры · Альянсы', title: 'Технологические альянсы и стартап-трек', summary: 'Участие в NVIDIA Inception и Intel Alliance; отдельный трек для акселераторов, инкубаторов и VC.', client: 'Портфельные компании получают защиту по доступной цене.', company: 'Ранние логотипы и экосистема.', bullets: ['Логотипы альянса на сайте без названий.', 'Членство C2PA.', 'Цены стартап-трека не опубликованы.'], url: H } }
+        ] }
+      ] }
+  ],
+  sources: [
+    { title: 'Компания и платформа', links: [
+      { text: 'Главная', url: H }, { text: 'About', url: AB }, { text: 'Platform Overview', url: PO }, { text: 'Our Solutions', url: 'https://www.polygraf.ai/our-solutions/' } ] },
+    { title: 'Продукты и API', links: [
+      { text: 'Secure LLM Chat', url: SL }, { text: 'Meeting Guard', url: MG }, { text: 'APIs и цены', url: API }, { text: 'AI Detector', url: 'https://www.polygraf.ai/ai-detector/' }, { text: 'Vexon Voice Detector', url: 'https://www.polygraf.ai/vexon-voice-detector/' } ] },
+    { title: 'Партнёры и новости', links: [
+      { text: 'Партнёрская программа и FAQ', url: PR }, { text: 'Carahsoft (2 нояб. 2026)', url: CS }, { text: 'MOU с IDDA (июль 2026)', url: AZ } ] }
+  ],
+  sourcesTitle: 'Источники (срез 05.12.2026). Все метрики — заявления компании; Trust Center, условия, тексты кейсов и app.polygraf.ai не открывались. Порядок шагов в потоках и выгоды компании — аналитика.'
+};
+/*PAGE_END*/
+
+/* ============================ ДВИЖОК ============================ */
+const COLORS = {
+    accent:  { text: 'text-accent', icon: 'text-accent', chip: 'bg-accent/15 text-accent', tint: 'bg-accent/10 border border-accent/30', bar: 'bg-accent', lborder: 'border-accent', ring: 'border border-accent/40', hex: 'rgb(var(--accent))' },
+    emerald: { text: 'text-emerald-600 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400', chip: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', tint: 'bg-emerald-500/10 border border-emerald-500/30', bar: 'bg-emerald-500', lborder: 'border-emerald-500', ring: 'border border-emerald-500/40', hex: '#10B981' },
+    amber:   { text: 'text-amber-600 dark:text-amber-400', icon: 'text-amber-500 dark:text-amber-400', chip: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', tint: 'bg-amber-500/10 border border-amber-500/30', bar: 'bg-amber-500', lborder: 'border-amber-500', ring: 'border border-amber-500/40', hex: '#F59E0B' },
+    sky:     { text: 'text-sky-600 dark:text-sky-400', icon: 'text-sky-500 dark:text-sky-400', chip: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', tint: 'bg-sky-500/10 border border-sky-500/30', bar: 'bg-sky-400', lborder: 'border-sky-500', ring: 'border border-sky-500/40', hex: '#38BDF8' },
+    indigo:  { text: 'text-indigo-600 dark:text-indigo-400', icon: 'text-indigo-500 dark:text-indigo-400', chip: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', tint: 'bg-indigo-500/10 border border-indigo-500/30', bar: 'bg-indigo-400', lborder: 'border-indigo-500', ring: 'border border-indigo-500/40', hex: '#818CF8' },
+    purple:  { text: 'text-purple-600 dark:text-purple-400', icon: 'text-purple-500 dark:text-purple-400', chip: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', tint: 'bg-purple-500/10 border border-purple-500/30', bar: 'bg-purple-500', lborder: 'border-purple-500', ring: 'border border-purple-500/40', hex: '#A855F7' },
+    rose:    { text: 'text-rose-600 dark:text-rose-400', icon: 'text-rose-500 dark:text-rose-400', chip: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', tint: 'bg-rose-500/10 border border-rose-500/30', bar: 'bg-rose-500', lborder: 'border-rose-500', ring: 'border border-rose-500/40', hex: '#F43F5E' },
+    slate:   { text: 'text-slate-600 dark:text-slate-400', icon: 'text-slate-500 dark:text-slate-400', chip: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', tint: 'bg-slate-500/10 border border-slate-500/30', bar: 'bg-slate-400', lborder: 'border-slate-500', ring: 'border border-slate-500/40', hex: '#94A3B8' }
+};
+const SPANS = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8', 9: 'lg:col-span-9', 12: 'lg:col-span-12' };
+const GRID = { 1: 'grid-cols-1', 2: 'grid-cols-1 sm:grid-cols-2', 3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', 4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' };
+const HERO_GRID = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = c => COLORS[c] || COLORS.accent;
+const icon = (name, cls = '') => name ? `<i class="ph-fill ph-${esc(name)} ${cls}"></i>` : '';
+const tags = (list, mono = false) => (list && list.length)
+    ? `<div class="flex flex-wrap gap-1.5 text-[11px]${mono ? ' font-mono' : ''}">${list.map(t => `<span class="px-2 py-0.5 rounded surface-elevated text-secondary">${esc(t)}</span>`).join('')}</div>` : '';
+
+const MODAL_DB = {};
+const GROUP_LISTS = {};
+const AFTER_RENDER = [];
+let autoId = 0;
+function reg(item, group) {
+    const id = item.id || `${group}-${++autoId}`;
+    item.id = id;
+    MODAL_DB[id] = Object.assign({ title: item.title || item.label || '' }, item.modal || {});
+    (GROUP_LISTS[group] = GROUP_LISTS[group] || []).push(id);
+    return `data-modal-id="${esc(id)}" data-modal-group="${esc(group)}" tabindex="0" role="button"`;
+}
+
+const BLOCKS = {
+    /* Схема потоков ценности: 5 узлов фиксированной раскладки L-C-T-B-R */
+    valueflow(b, g) {
+        const POS = { L: [20, 88, 170, 100], C: [350, 88, 175, 100], T: [565, 12, 175, 78], B: [565, 186, 175, 78], R: [770, 88, 170, 100] };
+        const EDGES = {
+            LC: ['M 195 115 L 345 115', 270, 105], CL: ['M 345 160 L 195 160', 270, 178],
+            CT: ['M 445 85 L 445 52 L 560 52', 495, 42], TR: ['M 745 52 L 845 52 L 845 85', 805, 42],
+            CB: ['M 445 190 L 445 228 L 560 228', 490, 246], BR: ['M 745 228 L 845 228 L 845 190', 805, 246],
+            CR: ['M 525 138 L 765 138', 645, 130]
+        };
+        const used = new Set();
+        let edges = '';
+        for (const [k, e] of Object.entries(b.edges || {})) {
+            if (!EDGES[k]) continue;
+            const [d, tx, ty] = EDGES[k];
+            const dashed = k === 'CR' || e.dashed;
+            const c = e.color || (dashed ? 'accent' : 'slate');
+            used.add(c);
+            const stroke = dashed ? '#64748B' : col(c).hex;
+            edges += `<path d="${d}" style="stroke:${stroke};fill:none" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="4 4"' : ''} marker-end="url(#arrow-${g}-${c})"/>`
+                   + `<text x="${tx}" y="${ty}" text-anchor="middle" style="fill:${dashed ? 'var(--text-muted)' : col(c).hex}" font-size="10" font-family="JetBrains Mono, monospace">${esc(e.label)}</text>`;
+        }
+        const markers = [...used].map(c => `<marker id="arrow-${g}-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" style="fill:${col(c).hex}"/></marker>`).join('');
+        const info = {};
+        let nodes = '', first = null;
+        for (const k of ['L', 'C', 'T', 'B', 'R']) {
+            const n = (b.nodes || {})[k];
+            if (!n) continue;
+            const [x, y, w, h] = POS[k];
+            const tall = h === 100;
+            if (!n.id) n.id = `${g}-node-${k}`;
+            reg(n, g);
+            info[k] = { title: n.kicker + ' · ' + n.title, line: n.line || '', id: n.id };
+            if (!first) first = k;
+            const stroke = k === 'C' ? 'rgb(var(--accent))' : (k === 'T' || k === 'B') ? col(n.color).hex : 'var(--node-stroke)';
+            nodes += `<g class="flow-node${first === k ? ' active-node' : ''}" data-node="${k}" transform="translate(${x}, ${y})">
+                <rect width="${w}" height="${h}" rx="14" style="fill:var(--bg-surface);stroke:${stroke}" stroke-width="${k === 'C' ? 2 : 1.5}"/>
+                <text x="${w / 2}" y="${tall ? 30 : 25}" text-anchor="middle" style="fill:${col(n.color).hex}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${esc(n.kicker)}</text>
+                <text x="${w / 2}" y="${tall ? 52 : 46}" text-anchor="middle" style="fill:var(--text-main)" font-size="${k === 'L' ? 13 : 12}" font-weight="700">${esc(n.title)}</text>
+                <text x="${w / 2}" y="${tall ? 72 : 64}" text-anchor="middle" style="fill:var(--text-muted)" font-size="${tall ? 11 : 10}">${esc(n.sub)}</text></g>`;
+        }
+        const boxId = 'vf-' + g;
+        AFTER_RENDER.push(() => wireValueFlow(boxId, info, first, g));
+        return `<div class="surface-card rounded-2xl p-4 sm:p-6 mb-4" id="${boxId}">
+            <div class="w-full overflow-x-auto"><svg viewBox="0 0 960 280" class="w-full min-w-[680px] h-auto select-none" font-family="Inter, sans-serif"><defs>${markers}</defs>${edges}${nodes}</svg></div>
+            <div class="mt-3 px-4 py-2.5 rounded-xl surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="font-semibold text-accent" data-vf="title"></span><span class="text-secondary" data-vf="line"></span></div>
+                <button type="button" data-vf="open" class="px-2.5 py-1 rounded-lg bg-accent/15 text-accent hover:bg-accent/25 font-mono text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0"><i class="ph ph-magnifying-glass-plus"></i> Подробнее об узле →</button>
+            </div></div>`;
+    },
+
+    /* 4 компактные карточки-опоры с тегами */
+    pillars(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => `
+            <div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 ${col(it.color).text} font-mono text-[11px] uppercase mb-1.5">
+                    <span class="flex items-center gap-1.5">${icon(it.icon, 'text-base')} ${esc(it.kicker)}</span>
+                    <span class="detail-hint text-[10px] shrink-0">Подробнее →</span>
+                </div>
+                <div class="font-display font-bold text-sm mb-2">${esc(it.title)}</div>
+                ${tags(it.tags)}
+            </div>`).join('')}</div>`;
+    },
+
+    /* Матрица карточек с фильтрами-категориями и счётчиками */
+    matrix(b, g) {
+        const fid = 'mx-' + g + '-' + (++autoId);
+        const byKey = Object.fromEntries(b.filters.map(f => [f.key, f]));
+        const count = k => b.items.filter(i => i.cat === k).length;
+        const btn = (key, label, active) => `<button type="button" data-cat="${esc(key)}" class="mx-btn px-3 py-1.5 rounded-lg text-xs transition-all ${active ? 'bg-accent text-white font-semibold' : 'surface-elevated text-secondary hover:text-[var(--text-main)] font-medium'}">${esc(label)}</button>`;
+        const filters = `<div class="flex flex-wrap gap-1.5 mb-4" data-matrix-filters="${fid}">${btn('all', `Все (${b.items.length})`, true)}${b.filters.map(f => btn(f.key, `${f.label} (${count(f.key)})`, false)).join('')}</div>`;
+        const cards = b.items.map(it => {
+            const f = byKey[it.cat] || { label: it.cat, color: 'accent' };
+            const c = col(it.color || f.color);
+            return `<div class="mx-card surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" data-category="${esc(it.cat)}" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded ${c.chip} font-semibold">${esc(f.short || f.label)}</span>
+                    <span class="detail-hint text-[10px] font-mono text-secondary flex items-center gap-1 shrink-0">Детали <i class="ph ph-arrows-out-simple"></i></span>
+                </div>
+                <div class="flex items-center gap-2 mb-1">${icon(it.icon, c.icon + ' text-lg')}<h3 class="font-display font-bold text-sm">${esc(it.title)}</h3></div>
+                ${it.tagline ? `<p class="text-[11px] ${c.text} font-medium mb-2.5">${esc(it.tagline)}</p>` : ''}
+                ${tags(it.tags)}</div></div>`;
+        }).join('');
+        AFTER_RENDER.push(() => wireMatrix(fid));
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}${filters}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4" id="${fid}">${cards}</div>`;
+    },
+
+    /* Лестница: ступени с прогресс-баром (рост маржи, зрелость, глубина вовлечения) */
+    ladder(b, g) {
+        return `<div class="surface-card rounded-2xl p-5 h-full">
+            <div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-display font-bold text-sm">${esc(b.title)}</h3>${b.axis ? `<span class="text-[10px] font-mono text-tertiary uppercase shrink-0">${esc(b.axis)}</span>` : ''}</div>
+            <div class="space-y-2.5">${b.steps.map(s => `
+                <div class="p-2.5 rounded-xl surface-elevated interactive-card ${s.highlight ? col(s.color).ring : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3" ${reg(s, g)}>
+                    <div class="sm:w-48 shrink-0">
+                        <div class="text-xs font-bold ${col(s.color).text} flex items-center gap-1.5">${esc(s.title)} <i class="ph ph-info detail-hint"></i></div>
+                        ${s.sub ? `<div class="text-[10px] text-tertiary">${esc(s.sub)}</div>` : ''}
+                    </div>
+                    <div class="flex-1">
+                        <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden mb-1"><div class="h-full ${col(s.color).bar} rounded-full" style="width:${Math.max(4, Math.min(100, s.level || 0))}%"></div></div>
+                        <div class="text-[11px] text-secondary">${esc(s.text)}</div>
+                    </div>
+                </div>`).join('')}</div></div>`;
+    },
+
+    /* Правила / механики: style 'tinted' — цветные плитки, иначе — компактные плашки с иконкой */
+    rules(b, g) {
+        const tinted = b.style === 'tinted';
+        const items = b.items.map(it => {
+            const c = col(it.color);
+            return tinted
+                ? `<div class="p-3 rounded-xl ${c.tint} interactive-card" ${reg(it, g)}>
+                     <div class="flex items-center justify-between gap-2 mb-1"><span class="text-[10px] font-mono uppercase ${c.text} font-bold">${esc(it.kicker)}</span><span class="text-xs font-mono font-bold ${c.text} shrink-0">${esc(it.cta || 'Детали')} →</span></div>
+                     <div class="text-xs font-bold mb-1">${esc(it.title)}</div><div class="text-[11px] text-secondary">${esc(it.text)}</div></div>`
+                : `<div class="p-2.5 rounded-xl surface-elevated interactive-card" ${reg(it, g)}>
+                     <div class="font-bold ${c.text} mb-0.5 flex items-center justify-between gap-2"><span>${icon(it.icon)} ${esc(it.title)}</span><span class="detail-hint text-[10px]">→</span></div>
+                     <div class="text-secondary">${esc(it.text)}</div></div>`;
+        }).join('');
+        return `<div class="surface-card rounded-2xl p-4">
+            <h3 class="font-display font-bold text-sm mb-2.5">${esc(b.title)}</h3>
+            <div class="grid ${tinted ? 'grid-cols-1 sm:grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]'}">${items}</div></div>`;
+    },
+
+    /* Архетипы акций / кампаний: плитки с цветной полосой слева */
+    campaigns(b, g) {
+        return `<div class="grid ${GRID[b.cols || 4]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-elevated interactive-card rounded-2xl p-4 border-l-4 ${c.lborder}" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase ${c.text} font-bold"><span>${esc(it.kicker)}</span><span class="detail-hint shrink-0">Детали →</span></div>
+                <div class="font-display font-bold text-sm mt-1">${esc(it.title)}</div>
+                <div class="text-xs text-secondary mt-1">${esc(it.text)}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Процессные потоки: цепочка шагов, шлюз (gate) подсвечен */
+    flows(b, g) {
+        return `<div class="grid ${GRID[b.cols || 2]} gap-3 mb-4">${b.items.map(it => {
+            const c = col(it.color);
+            const steps = it.steps.map((s, i) => {
+                const st = typeof s === 'string' ? { text: s } : s;
+                return `<span class="px-2 py-1 rounded ${st.gate ? c.chip : 'surface-elevated'}">${i + 1}. ${esc(st.text)}</span>`;
+            }).join('<span class="text-tertiary">→</span>');
+            return `<div class="surface-card interactive-card rounded-2xl p-4" ${reg(it, g)}>
+                <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase ${c.chip} font-semibold">${esc(it.tag)}</span><span class="detail-hint text-xs font-mono text-secondary hidden sm:inline">Открыть схему и узкие места →</span></div>
+                <h3 class="font-display font-bold text-sm mb-2">${esc(it.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">${steps}</div></div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Bento-карточки: интеграции, партнёры, API, конкуренты */
+    bento(b, g) {
+        return `${b.title ? `<h3 class="font-display font-bold text-sm mb-2">${esc(b.title)}</h3>` : ''}<div class="grid ${GRID[b.cols || 4]} gap-3 mb-3">${b.items.map(it => {
+            const c = col(it.color);
+            return `<div class="surface-card interactive-card rounded-2xl p-4 flex flex-col justify-between" ${reg(it, g)}><div>
+                <div class="flex items-center justify-between gap-2 ${c.text} text-xs font-bold mb-2"><span class="flex items-center gap-1.5">${icon(it.icon, 'text-lg')} ${esc(it.title)}</span><span class="detail-hint text-[10px] font-mono shrink-0">Детали →</span></div>
+                ${it.tags ? `<div class="mb-2.5">${tags(it.tags, it.mono)}</div>` : ''}
+                ${it.text ? `<p class="text-[11px] text-secondary">${esc(it.text)}</p>` : ''}</div>
+                ${it.foot ? `<div class="pt-2 mt-1 border-t border-[var(--border-color)] text-[11px] flex flex-wrap justify-between gap-x-3 gap-y-1"><span class="text-secondary">${esc(it.foot[0])}</span><span class="${c.text} font-medium">${esc(it.foot[1])}</span></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    },
+
+    /* Две колонки на сетке 12: left.span + right.span = 12 */
+    split(b, g) {
+        const side = s => `<div class="${SPANS[s.span] || ''} flex flex-col gap-3">${(s.blocks || []).map(x => renderBlock(x, g)).join('')}</div>`;
+        return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">${side(b.left)}${side(b.right)}</div>`;
+    }
+};
+
+function renderBlock(b, g) {
+    if (!BLOCKS[b.type]) { console.warn('Неизвестный тип блока', b.type); return ''; }
+    return BLOCKS[b.type](b, g);
+}
+
+function render() {
+    document.title = PAGE.title;
+    document.getElementById('brandLogo').textContent = PAGE.logo;
+    document.getElementById('brandTitle').textContent = PAGE.brand;
+    document.getElementById('brandDate').textContent = PAGE.date;
+    document.getElementById('brandSubtitle').textContent = PAGE.subtitle;
+    const L = PAGE.labels || {};
+    document.getElementById('modalLabelSummary').textContent = L.summary || 'Суть';
+    document.getElementById('modalLabelClient').textContent = L.client || 'Что получает клиент';
+    document.getElementById('modalLabelCompany').textContent = L.company || 'Выгода компании';
+    document.getElementById('modalLabelBullets').textContent = L.bullets || 'Ключевые особенности';
+
+    const navLink = (href, text) => `<a href="#${esc(href)}" class="px-2.5 py-1.5 rounded-lg hover:bg-accent/10 hover:text-accent transition-colors">${esc(text)}</a>`;
+    document.getElementById('topNav').innerHTML = PAGE.sections.map((s, i) => navLink(s.id, `${i + 1}. ${s.nav}`)).join('')
+        + (PAGE.sources && PAGE.sources.length ? navLink('sources', `${PAGE.sections.length + 1}. Источники`) : '');
+
+    let html = '';
+    const heroItems = (PAGE.hero && PAGE.hero.items) || [];
+    const heroGroup = (PAGE.hero && PAGE.hero.group) || (PAGE.sections[0] && PAGE.sections[0].id) || 'hero';
+    html += `<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-5"><div class="surface-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-elevated text-[11px] font-mono text-secondary mb-2"><span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>${esc(PAGE.heroNote)}</div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight">${esc(PAGE.h1)}</h1></div>
+        ${heroItems.length ? `<div class="grid grid-cols-1 ${HERO_GRID[Math.min(heroItems.length, 3)]} gap-2.5 lg:w-auto shrink-0">${heroItems.map(it => `
+            <div class="surface-elevated interactive-card rounded-xl px-3.5 py-2.5 flex items-center gap-2.5" ${reg(it, heroGroup)}>
+                ${icon(it.icon, col(it.color).icon + ' text-xl shrink-0')}
+                <div><div class="text-[10px] font-mono uppercase text-tertiary">${esc(it.kicker)} · Детали →</div><div class="text-xs font-bold">${esc(it.label)}</div></div>
+            </div>`).join('')}</div>` : ''}
+        </div></section>`;
+
+    PAGE.sections.forEach((s, i) => {
+        html += `<section id="${esc(s.id)}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-2">
+                <div><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${i + 1}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl">${esc(s.title)}</h2></div>
+                ${s.hint ? `<span class="text-[11px] font-mono text-secondary hidden sm:inline">${esc(s.hint)}</span>` : ''}
+            </div>
+            ${s.blocks.map(b => renderBlock(b, s.id)).join('')}
+        </section>`;
+    });
+
+    if (PAGE.sources && PAGE.sources.length) {
+        html += `<footer id="sources" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[var(--border-color)] mt-6 scroll-mt-20">
+            <div class="mb-3"><span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Раздел ${PAGE.sections.length + 1}</span>
+            <h2 class="font-display font-bold text-lg mt-0.5">${esc(PAGE.sourcesTitle || `Источники и официальные справочники (срез ${PAGE.date})`)}</h2></div>
+            <div class="grid ${GRID[Math.min(4, Math.max(2, PAGE.sources.length))]} gap-3 text-xs text-secondary">${PAGE.sources.map(grp => `
+                <div class="surface-card p-3.5 rounded-xl"><span class="font-semibold text-[var(--text-main)] block mb-1">${esc(grp.title)}</span>
+                <ul class="space-y-1 text-[11px]">${grp.links.map(l => `<li>• <a href="${esc(l.url)}" target="_blank" rel="noopener" class="hover:text-accent underline">${esc(l.text)}</a></li>`).join('')}</ul></div>`).join('')}
+            </div></footer>`;
+    }
+    document.getElementById('top').innerHTML = html;
+    AFTER_RENDER.forEach(fn => fn());
+}
+
+/* ---------- Модалка с навигацией внутри раздела ---------- */
+const $ = id => document.getElementById(id);
+const detailModal = $('detailModal');
+let currentModalId = null, currentModalGroup = null;
+
+function openDetailModal(itemId, groupName) {
+    const item = MODAL_DB[itemId];
+    if (!item) return;
+    currentModalId = itemId; currentModalGroup = groupName;
+    const list = GROUP_LISTS[groupName] || [itemId];
+    const idx = list.indexOf(itemId);
+    $('modalBadge').textContent = item.badge || '';
+    $('modalCounter').textContent = idx !== -1 ? `${idx + 1} / ${list.length}` : '';
+    $('modalTitle').textContent = item.title || '';
+    $('modalSummary').textContent = item.summary || '';
+    $('modalClientValue').textContent = item.client || '';
+    $('modalCompanyValue').textContent = item.company || '';
+    $('modalSplit').style.display = (item.client || item.company) ? '' : 'none';
+    const bullets = item.bullets || [];
+    $('modalBulletsBox').style.display = bullets.length ? '' : 'none';
+    $('modalBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2"><span class="text-accent font-bold mt-0.5">•</span><span>${esc(b)}</span></li>`).join('');
+    $('modalSourceLink').href = item.url || PAGE.defaultUrl || '#';
+    const nav = list.length > 1 ? 'visible' : 'hidden';
+    $('prevModalBtn').style.visibility = nav; $('nextModalBtn').style.visibility = nav;
+    if (!detailModal.open) detailModal.showModal();
+}
+function navigateModal(dir) {
+    const list = GROUP_LISTS[currentModalGroup] || [];
+    if (list.length <= 1) return;
+    const i = list.indexOf(currentModalId);
+    openDetailModal(list[(i + dir + list.length) % list.length], currentModalGroup);
+}
+
+function wireValueFlow(boxId, info, first, group) {
+    const box = document.getElementById(boxId);
+    if (!box || !first) return;
+    let active = first;
+    const show = k => { box.querySelector('[data-vf="title"]').textContent = info[k].title + ':'; box.querySelector('[data-vf="line"]').textContent = info[k].line; };
+    show(first);
+    box.querySelectorAll('.flow-node').forEach(node => node.addEventListener('click', () => {
+        box.querySelectorAll('.flow-node').forEach(n => n.classList.remove('active-node'));
+        node.classList.add('active-node');
+        active = node.getAttribute('data-node'); show(active);
+        openDetailModal(info[active].id, group);
+    }));
+    box.querySelector('[data-vf="open"]').addEventListener('click', () => openDetailModal(info[active].id, group));
+}
+function wireMatrix(fid) {
+    const bar = document.querySelector(`[data-matrix-filters="${fid}"]`);
+    const cards = document.querySelectorAll(`#${fid} .mx-card`);
+    const on = ['bg-accent', 'text-white', 'font-semibold'], off = ['surface-elevated', 'text-secondary', 'font-medium'];
+    bar.querySelectorAll('.mx-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.mx-btn').forEach(x => { x.classList.remove(...on); x.classList.add(...off); });
+        btn.classList.add(...on); btn.classList.remove(...off);
+        const cat = btn.getAttribute('data-cat');
+        cards.forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-category') === cat) ? 'flex' : 'none'; });
+    }));
+}
+
+render();
+
+document.querySelectorAll('[data-modal-id]').forEach(card => {
+    const open = () => openDetailModal(card.getAttribute('data-modal-id'), card.getAttribute('data-modal-group'));
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+$('prevModalBtn').addEventListener('click', () => navigateModal(-1));
+$('nextModalBtn').addEventListener('click', () => navigateModal(1));
+$('closeModalBtn').addEventListener('click', () => detailModal.close());
+detailModal.addEventListener('click', e => {
+    const r = detailModal.getBoundingClientRect();
+    if (!(r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right)) detailModal.close();
+});
+document.addEventListener('keydown', e => {
+    if (!detailModal.open) return;
+    if (e.key === 'ArrowLeft') navigateModal(-1);
+    if (e.key === 'ArrowRight') navigateModal(1);
+});
+$('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    const dark = html.classList.contains('dark');
+    $('themeIcon').className = dark ? 'ph ph-sun text-base text-amber-400' : 'ph ph-moon text-base text-slate-700';
+    $('themeText').textContent = dark ? 'DARK' : 'LIGHT';
+});
+    </script>
+</body>
+</html>
